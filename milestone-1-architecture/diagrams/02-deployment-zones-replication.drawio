@@ -1,0 +1,167 @@
+<mxfile host="app.diagrams.net" modified="2026-11-21T12:26:00.000Z" agent="NIDH-Architecture" version="24.7.17" type="device">
+  <diagram id="nidh-deployment" name="Deployment — Zones &amp; Replication">
+    <mxGraphModel dx="1680" dy="1180" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1680" pageHeight="1160" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Title Banner -->
+        <mxCell id="title" value="&lt;b&gt;NIDH Deployment Architecture: Nodes, Availability Zones, Replication &amp; Prototype Boundary (Milestone 1)&lt;/b&gt;&lt;br&gt;Production: Multi-AZ Active-Active (RPO=0, RTO≤30m) + Warm-Standby Cross-Region DR (RPO≤5m, RTO≤4h)  |  Local Prototype: Single-Host Docker Compose (k=10)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1b365d;fontColor=#ffffff;strokeColor=#0f2342;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="20" y="15" width="1640" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- PRODUCTION PRIMARY REGION -->
+        <mxCell id="prod_region" value="&lt;b&gt;PRODUCTION — Primary Regional Cloud (3 Availability Zones • Zero Single Points of Failure • Target Budget ≤ $8,000/mo)&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8f9fa;strokeColor=#2c5aa0;strokeWidth=2;verticalAlign=top;align=left;spacingLeft=12;spacingTop=6;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="20" y="80" width="1210" height="635" as="geometry" />
+        </mxCell>
+
+        <!-- Multi-AZ Edge LB -->
+        <mxCell id="prod_lb" value="&lt;b&gt;Redundant Geo-DNS (60 s TTL) + Multi-AZ TLS 1.3 Load Balancer / WAF + Dual-Pool Rate Limiter (99.99% Assumed)&lt;/b&gt;&lt;br&gt;Health-checks every zone; drains nodes cleanly during rolling / blue-green zero-downtime upgrades" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e9ecef;strokeColor=#495057;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="40" y="115" width="1170" height="55" as="geometry" />
+        </mxCell>
+
+        <!-- AZ-A -->
+        <mxCell id="az_a" value="&lt;b&gt;Availability Zone A (Independent Power / Network)&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;dashed=1;verticalAlign=top;align=center;spacingTop=6;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="40" y="190" width="370" height="505" as="geometry" />
+        </mxCell>
+        <mxCell id="aza_api" value="&lt;b&gt;Stateless API Nodes (AZ-A)&lt;/b&gt;&lt;br&gt;Ingestion API (Vacc + Sensor) • Read API&lt;br&gt;Auto-scaled; rolling restart capable" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="60" y="225" width="330" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="aza_broker" value="&lt;b&gt;Message Broker Node 1 (AZ-A)&lt;/b&gt;&lt;br&gt;Leader: P0, P3, P6, P9 | ISR Follower: others&lt;br&gt;Topics: vaccination-events + sensor-readings" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=2;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="60" y="310" width="330" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="aza_proc" value="&lt;b&gt;Stream Processors &amp; Alert Worker (AZ-A)&lt;/b&gt;&lt;br&gt;Vaccination Consumer • Sensor Consumer • Notifier" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="60" y="405" width="330" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="aza_db" value="&lt;b&gt;Operational DB Node 1 (AZ-A)&lt;/b&gt;&lt;br&gt;Consensus Quorum Member (2-of-3 write majority)&lt;br&gt;Sharded by hash(child_id) • Encrypted NVMe&lt;br&gt;+ Isolated Sensor TS Shard A (90-day hot)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#2c5aa0;strokeWidth=2;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="60" y="485" width="330" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="aza_read" value="&lt;b&gt;Cache &amp; Read-View Replica (AZ-A)&lt;/b&gt;&lt;br&gt;In-Memory Cache (15–30 s TTL) • Pre-Agg Views" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="60" y="595" width="330" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- AZ-B -->
+        <mxCell id="az_b" value="&lt;b&gt;Availability Zone B (Independent Power / Network)&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;dashed=1;verticalAlign=top;align=center;spacingTop=6;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="440" y="190" width="370" height="505" as="geometry" />
+        </mxCell>
+        <mxCell id="azb_api" value="&lt;b&gt;Stateless API Nodes (AZ-B)&lt;/b&gt;&lt;br&gt;Ingestion API (Vacc + Sensor) • Read API&lt;br&gt;Auto-scaled; rolling restart capable" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="460" y="225" width="330" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="azb_broker" value="&lt;b&gt;Message Broker Node 2 (AZ-B)&lt;/b&gt;&lt;br&gt;Leader: P1, P4, P7, P10 | ISR Follower: others&lt;br&gt;Topics: vaccination-events + sensor-readings" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=2;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="460" y="310" width="330" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="azb_proc" value="&lt;b&gt;Stream Processors &amp; Alert Worker (AZ-B)&lt;/b&gt;&lt;br&gt;Vaccination Consumer • Sensor Consumer • Notifier" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="460" y="405" width="330" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="azb_db" value="&lt;b&gt;Operational DB Node 2 (AZ-B)&lt;/b&gt;&lt;br&gt;Consensus Quorum Member (2-of-3 write majority)&lt;br&gt;Sharded by hash(child_id) • Encrypted NVMe&lt;br&gt;+ Isolated Sensor TS Shard B (90-day hot)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#2c5aa0;strokeWidth=2;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="460" y="485" width="330" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="azb_read" value="&lt;b&gt;Cache &amp; Read-View Replica (AZ-B)&lt;/b&gt;&lt;br&gt;In-Memory Cache (15–30 s TTL) • Pre-Agg Views" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="460" y="595" width="330" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- AZ-C -->
+        <mxCell id="az_c" value="&lt;b&gt;Availability Zone C (Independent Power / Network)&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;dashed=1;verticalAlign=top;align=center;spacingTop=6;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="840" y="190" width="370" height="505" as="geometry" />
+        </mxCell>
+        <mxCell id="azc_api" value="&lt;b&gt;Stateless API Nodes (AZ-C)&lt;/b&gt;&lt;br&gt;Ingestion API (Vacc + Sensor) • Read API&lt;br&gt;Auto-scaled; rolling restart capable" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="860" y="225" width="330" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="azc_broker" value="&lt;b&gt;Message Broker Node 3 (AZ-C)&lt;/b&gt;&lt;br&gt;Leader: P2, P5, P8, P11 | ISR Follower: others&lt;br&gt;Topics: vaccination-events + sensor-readings" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=2;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="860" y="310" width="330" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="azc_proc" value="&lt;b&gt;Stream Processors &amp; Alert Worker (AZ-C)&lt;/b&gt;&lt;br&gt;Vaccination Consumer • Sensor Consumer • Notifier" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="860" y="405" width="330" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="azc_db" value="&lt;b&gt;Operational DB Node 3 (AZ-C)&lt;/b&gt;&lt;br&gt;Consensus Quorum Member (2-of-3 write majority)&lt;br&gt;Sharded by hash(child_id) • Encrypted NVMe&lt;br&gt;+ Isolated Sensor TS Shard C (90-day hot)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#2c5aa0;strokeWidth=2;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="860" y="485" width="330" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="azc_read" value="&lt;b&gt;Cache &amp; Read-View Replica (AZ-C)&lt;/b&gt;&lt;br&gt;In-Memory Cache (15–30 s TTL) • Pre-Agg Views" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="860" y="595" width="330" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- Replication Arrows between AZs -->
+        <mxCell id="rep_b1" value="Sync ISR (RF=3, min=2)" style="edgeStyle=orthogonalEdgeStyle;html=1;startArrow=classic;endArrow=classic;strokeColor=#d6b656;strokeWidth=2;fontSize=9;" edge="1" parent="1" source="aza_broker" target="azb_broker">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rep_b2" value="Sync ISR (RF=3, min=2)" style="edgeStyle=orthogonalEdgeStyle;html=1;startArrow=classic;endArrow=classic;strokeColor=#d6b656;strokeWidth=2;fontSize=9;" edge="1" parent="1" source="azb_broker" target="azc_broker">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rep_d1" value="Sync Quorum (2-of-3)" style="edgeStyle=orthogonalEdgeStyle;html=1;startArrow=classic;endArrow=classic;strokeColor=#2c5aa0;strokeWidth=2;fontSize=9;" edge="1" parent="1" source="aza_db" target="azb_db">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rep_d2" value="Sync Quorum (2-of-3)" style="edgeStyle=orthogonalEdgeStyle;html=1;startArrow=classic;endArrow=classic;strokeColor=#2c5aa0;strokeWidth=2;fontSize=9;" edge="1" parent="1" source="azb_db" target="azc_db">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- SECONDARY DR REGION & BACKUPS -->
+        <mxCell id="dr_container" value="&lt;b&gt;SECONDARY DR REGION &amp; IMMUTABLE BACKUPS&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8f9fa;strokeColor=#9673a6;strokeWidth=2;verticalAlign=top;align=center;spacingTop=6;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1255" y="80" width="405" height="635" as="geometry" />
+        </mxCell>
+        <mxCell id="dr_obj" value="&lt;b&gt;Immutable Encrypted Object Storage (WORM)&lt;/b&gt;&lt;br&gt;• Daily full DB snapshots (AES-256)&lt;br&gt;• Continuous WAL archiving (≤60 s chunks)&lt;br&gt;• Cold sensor archive (&amp;gt;90 days, ~4:1 compressed)&lt;br&gt;• Protects against accidental DROP / ransomware" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1275" y="125" width="365" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="dr_standby" value="&lt;b&gt;Warm-Standby / Pilot-Light DR Region&lt;/b&gt;&lt;br&gt;&lt;i&gt;(Design target only — not tested in prototype)&lt;/i&gt;&lt;br&gt;• Async cross-region DB WAL replica (&lt;b&gt;RPO ≤ 5 min&lt;/b&gt;)&lt;br&gt;• Async broker metadata / offset checkpointing&lt;br&gt;• Pre-built container images + IaC (Terraform/Ansible)&lt;br&gt;• Promote DB + spin compute + switch DNS (&lt;b&gt;RTO ≤ 4 h&lt;/b&gt;)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;strokeWidth=2;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1275" y="290" width="365" height="175" as="geometry" />
+        </mxCell>
+        <mxCell id="dr_math" value="&lt;b&gt;Availability &amp; Resilience Summary (Calculated)&lt;/b&gt;&lt;br&gt;• Ingest critical path (LB × API × Broker): &lt;b&gt;99.98%&lt;/b&gt;&lt;br&gt;  (Target: 99.95% = 262.8 min/yr; DB decoupled!)&lt;br&gt;• Read path: &lt;b&gt;99.98%&lt;/b&gt; (Target: 99.9% = 525.6 min/yr)&lt;br&gt;• Single-AZ loss: &lt;b&gt;RPO = 0, RTO ≤ 30 min&lt;/b&gt;&lt;br&gt;• Planned upgrades: Rolling / Blue-Green (0 downtime)&lt;br&gt;• Quarterly automated backup-restore drills" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="1275" y="500" width="365" height="190" as="geometry" />
+        </mxCell>
+
+        <!-- Cross-Region Async Edges -->
+        <mxCell id="e_dr_wal" value="Async WAL + Snapshots&#xa;(RPO ≤ 5 min)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#9673a6;strokeWidth=2;dashed=1;fontSize=10;" edge="1" parent="1" source="azc_db" target="dr_standby">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_dr_bak" value="WORM Backups" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#666666;strokeWidth=1.5;dashed=1;fontSize=10;" edge="1" parent="1" source="azc_broker" target="dr_obj">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- SCALED LOCAL PROTOTYPE SECTION -->
+        <mxCell id="proto_box" value="&lt;b&gt;SCALED LOCAL PROTOTYPE — Single Host: MacBook Pro 2021 (Apple M1 Pro ARM64, 16 GB RAM, 512 GB SSD) • Docker Compose • Scale Divisor k = 10&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fffdf5;strokeColor=#d6b656;strokeWidth=2;verticalAlign=top;align=left;spacingLeft=12;spacingTop=6;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="20" y="740" width="1640" height="400" as="geometry" />
+        </mxCell>
+
+        <mxCell id="p_gen" value="&lt;b&gt;Load &amp; Fault Harness&lt;/b&gt;&lt;br&gt;• Annex A/B synthetic generator&lt;br&gt;  (k=10: 320 fac/sens, 224 tablets,&lt;br&gt;  20% hot district D001, SYN-*)&lt;br&gt;• Annex C append-only sent &amp;&lt;br&gt;  ack logs + reconciliation CLI&lt;br&gt;• Fault scripts: F1–F6 &amp; D1 (20×)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="40" y="785" width="240" height="270" as="geometry" />
+        </mxCell>
+        <mxCell id="p_api" value="&lt;b&gt;TLS Proxy + 2× Ingest API&lt;/b&gt;&lt;br&gt;• Self-signed TLS reverse proxy&lt;br&gt;• Containers: ingest-1, ingest-2&lt;br&gt;• Tests E5 rolling restart &amp; F6&lt;br&gt;• Returns 202 only after&lt;br&gt;  2-broker ISR commit" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="310" y="785" width="225" height="270" as="geometry" />
+        </mxCell>
+        <mxCell id="p_broker" value="&lt;b&gt;2× Stoppable Brokers&lt;/b&gt;&lt;br&gt;• Containers: broker-1, broker-2&lt;br&gt;• RF=2, min_insync=2, acks=all&lt;br&gt;• ≥3 partitions/topic:&lt;br&gt;  vaccination-events (hash child_id)&lt;br&gt;  sensor-readings (hash sensor_id)&lt;br&gt;• Tests F2 (broker kill) &amp; D1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=2;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="565" y="785" width="245" height="270" as="geometry" />
+        </mxCell>
+        <mxCell id="p_proc" value="&lt;b&gt;Processors &amp; Mock SMS&lt;/b&gt;&lt;br&gt;• vacc-processor container&lt;br&gt;  (dedup, conflicts, clock check)&lt;br&gt;• sensor-processor container&lt;br&gt;• Mock SMS worker → log file&lt;br&gt;• Tests F3 (kill mid-batch) &amp;&lt;br&gt;  F4 (500ms + 5% loss to DB)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="840" y="785" width="225" height="270" as="geometry" />
+        </mxCell>
+        <mxCell id="p_db" value="&lt;b&gt;3× Replicated DB Nodes&lt;/b&gt;&lt;br&gt;• Containers: db-1, db-2, db-3&lt;br&gt;• Majority quorum (2-of-3)&lt;br&gt;• Partitioned by hash(child_id)&lt;br&gt;• Reject table + audit_read_log&lt;br&gt;• Tests F1 (hard-stop node),&lt;br&gt;  F5 (network partition) &amp; D1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#2c5aa0;strokeWidth=2;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1095" y="785" width="245" height="270" as="geometry" />
+        </mxCell>
+        <mxCell id="p_read" value="&lt;b&gt;Read Path &amp; Monitoring&lt;/b&gt;&lt;br&gt;• Cache container (15–30 s TTL)&lt;br&gt;• Read API (RBAC + audit log)&lt;br&gt;• Minimal Dashboard (E3 200 VU)&lt;br&gt;• Monitoring stack: throughput,&lt;br&gt;  errors, queue lag, p50/p95/p99&lt;br&gt;• Single start command (Compose)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1370" y="785" width="270" height="270" as="geometry" />
+        </mxCell>
+
+        <!-- Prototype Flow Arrows -->
+        <mxCell id="pe1" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#333333;strokeWidth=2;" edge="1" parent="1" source="p_gen" target="p_api">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pe2" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#333333;strokeWidth=2;" edge="1" parent="1" source="p_api" target="p_broker">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pe3" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#333333;strokeWidth=2;" edge="1" parent="1" source="p_broker" target="p_proc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pe4" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#333333;strokeWidth=2;" edge="1" parent="1" source="p_proc" target="p_db">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pe5" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#9673a6;strokeWidth=2;dashed=1;" edge="1" parent="1" source="p_db" target="p_read">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Prototype Scope Caveat Strip -->
+        <mxCell id="proto_caveat" value="&lt;b&gt;Honest Scope Boundary:&lt;/b&gt; Local Docker containers on one M1 Pro laptop validate replication mechanics, fault failover (F1–F6), durability (D1), and reconciliation (Annex C), but do &lt;b&gt;NOT&lt;/b&gt; isolate host power/hardware loss or prove annual 99.95% availability. Extrapolation to national peak uses Milestone 4 measured per-node capacity + ≥30% headroom." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;align=center;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1075" width="1600" height="45" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

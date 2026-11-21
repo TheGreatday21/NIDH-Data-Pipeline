@@ -1,0 +1,118 @@
+<mxfile host="app.diagrams.net" modified="2026-11-21T12:28:00.000Z" agent="NIDH-Architecture" version="24.7.17" type="device">
+  <diagram id="nidh-failure-overload-read" name="Annotated Failure 2 — Overload &amp; Read Isolation">
+    <mxGraphModel dx="1600" dy="980" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="960" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Title -->
+        <mxCell id="title" value="&lt;b&gt;Annotated Failure Drawing #2 — Pilot Failures #3 &amp; #5: Overload / Sensor Isolation &amp; Read/Write Surge Isolation&lt;/b&gt;&lt;br&gt;Maps to Annex A E2 (Campaign Burst + 2×/3× Step-Stress) &amp; E3 (200 Concurrent Dashboard Users + 20% Single-District Skew)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1b365d;fontColor=#ffffff;strokeColor=#0f2342;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="20" y="15" width="1560" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- LEFT HALF: PILOT FAILURE #3 -->
+        <mxCell id="left_panel" value="&lt;b&gt;PART A — Pilot Failure #3: Retry Storm &amp; Sensor Starvation Prevention (Annex A E2)&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8f9fa;strokeColor=#2c5aa0;strokeWidth=2;verticalAlign=top;align=left;spacingLeft=12;spacingTop=6;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="20" y="80" width="765" height="855" as="geometry" />
+        </mxCell>
+
+        <mxCell id="l_step1" value="&lt;b&gt;Defense 1: Client Retry Shaping (No Thundering Herd)&lt;/b&gt;&lt;br&gt;2,240 tablets sync after outage/evening peak (815 rec/s plateau; 2×/3× step-stress).&lt;br&gt;• Capped exponential backoff + &lt;b&gt;full random jitter&lt;/b&gt; spreads retries smoothly.&lt;br&gt;• Every retry reuses identical UUID v4 &lt;b&gt;record_id&lt;/b&gt; → safe idempotent replay (0 duplicates)." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="45" y="125" width="715" height="100" as="geometry" />
+        </mxCell>
+
+        <mxCell id="l_step2" value="&lt;b&gt;Defense 2: Dual-Pool Edge Rate Limiter &amp; Priority Load Shedding&lt;/b&gt;&lt;br&gt;Strict bulkhead quotas at Load Balancer / API Gateway:" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=2;verticalAlign=top;spacingTop=6;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="45" y="255" width="715" height="145" as="geometry" />
+        </mxCell>
+        <mxCell id="l_pool_v" value="&lt;b&gt;Pool A: Vaccinations (PROTECTED)&lt;/b&gt;&lt;br&gt;Reserved capacity up to 1,164 rec/s (+30% headroom)&lt;br&gt;Under extreme 3× saturation: returns 429 + Retry-After&lt;br&gt;(NEVER drops already-acked batches)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#2c5aa0;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="65" y="305" width="325" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="l_pool_s" value="&lt;b&gt;Pool B: Sensors (SHED FIRST)&lt;/b&gt;&lt;br&gt;53/s normal; isolated token bucket&lt;br&gt;Under overload: shed 429 / downsample to 5-min avg&lt;br&gt;Zero CPU/socket theft from vaccinations" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="415" y="305" width="325" height="80" as="geometry" />
+        </mxCell>
+
+        <mxCell id="l_step3" value="&lt;b&gt;Defense 3: Physically Isolated Broker Topics &amp; Consumer Groups&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#adb5bd;dashed=1;verticalAlign=top;spacingTop=6;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="45" y="430" width="715" height="175" as="geometry" />
+        </mxCell>
+        <mxCell id="l_top_v" value="&lt;b&gt;Topic: vaccination-events&lt;/b&gt;&lt;br&gt;Partitioned by hash(child_id)&lt;br&gt;Dedicated Vaccination Processor pool&lt;br&gt;HPA autoscales consumers on queue lag&lt;br&gt;&lt;b&gt;Ingest p95 stays ≤ 500 ms!&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#2c5aa0;strokeWidth=2;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="65" y="470" width="315" height="115" as="geometry" />
+        </mxCell>
+        <mxCell id="l_wall_a" value="&lt;b&gt;ISOLATION&lt;br&gt;BULKHEAD&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#b85450;fontColor=#ffffff;strokeColor=#8a2b28;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="387" y="485" width="36" height="85" as="geometry" />
+        </mxCell>
+        <mxCell id="l_top_s" value="&lt;b&gt;Topic: sensor-readings&lt;/b&gt;&lt;br&gt;Partitioned by hash(sensor_id)&lt;br&gt;Dedicated Sensor Processor pool&lt;br&gt;Separate disk retention cap (3 days)&lt;br&gt;&lt;i&gt;Sensor storm stays contained here&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="430" y="470" width="310" height="115" as="geometry" />
+        </mxCell>
+
+        <mxCell id="l_step4" value="&lt;b&gt;Defense 4: Poison-Message DLQ &amp; Graceful Saturation Signals&lt;/b&gt;&lt;br&gt;• Malformed/corrupt messages route immediately to &lt;b&gt;rejected_records&lt;/b&gt; (DLQ) so one bad batch NEVER blocks a partition.&lt;br&gt;• At E2 2×/3× step-stress saturation: broker buffers bursts while queue lag rises visibly on monitoring; back-pressure returns explicit 429/503 rather than silent timeouts or OOM crashes.&lt;br&gt;• &lt;b&gt;Verify (Annex A E2 + C):&lt;/b&gt; Record saturation point, confirm vaccination latency unaffected by sensor flood, drain lag to 0, confirm Lost = 0." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="45" y="635" width="715" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="l_kpi" value="&lt;b&gt;Observed Metrics (M4 E2):&lt;/b&gt; Ingestion p95/p99 • Queue lag slope • 429 shed rate • Broker/DB CPU &amp; RAM • Zero lost acks post-drain" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e9ecef;strokeColor=#666666;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="45" y="810" width="715" height="95" as="geometry" />
+        </mxCell>
+
+        <!-- Left Arrows -->
+        <mxCell id="le1" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#2c5aa0;strokeWidth=2;" edge="1" parent="1" source="l_step1" target="l_step2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="le2" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#2c5aa0;strokeWidth=2;" edge="1" parent="1" source="l_pool_v" target="l_top_v">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="le3" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#5b8a42;strokeWidth=2;" edge="1" parent="1" source="l_pool_s" target="l_top_s">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="le4" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#b85450;strokeWidth=1.5;dashed=1;" edge="1" parent="1" source="l_top_v" target="l_step4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- RIGHT HALF: PILOT FAILURE #5 -->
+        <mxCell id="right_panel" value="&lt;b&gt;PART B — Pilot Failure #5: Read/Write Isolation Under Dashboard Surge (Annex A E3 + 20% Hot District)&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8f9fa;strokeColor=#9673a6;strokeWidth=2;verticalAlign=top;align=left;spacingLeft=12;spacingTop=6;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="815" y="80" width="765" height="855" as="geometry" />
+        </mxCell>
+
+        <mxCell id="r_write" value="&lt;b&gt;WRITE LANE (Protected Operational Cluster — Sharded by hash(child_id))&lt;/b&gt;&lt;br&gt;• Sustains E1 baseline / 815 rec/s peak even when &lt;b&gt;20% of writes target 1 hot district (D001)&lt;/b&gt;&lt;br&gt;  because hash(child_id) spreads D001 evenly across all 3 DB shards (eliminates Pilot Failure #4 too!).&lt;br&gt;• Zero ad-hoc GROUP BY or full-table dashboard scans permitted on operational write nodes." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#2c5aa0;strokeWidth=2;fontSize=11;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="840" y="125" width="715" height="115" as="geometry" />
+        </mxCell>
+
+        <mxCell id="r_wall" value="&lt;b&gt;▬▬▬ CQRS ISOLATION BOUNDARY: NO PUBLIC OR ANALYST QUERIES HIT WRITE SHARDS ▬▬▬&lt;/b&gt;&lt;br&gt;Async incremental view refresh updates pre-aggregated summaries every 15–30 s (within ≤ 60 s visibility SLA)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#b85450;fontColor=#ffffff;strokeColor=#8a2b28;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="840" y="268" width="715" height="48" as="geometry" />
+        </mxCell>
+
+        <mxCell id="r_views" value="&lt;b&gt;Pre-Aggregated Read Views &amp; Dedicated Analytical Read Replicas&lt;/b&gt;&lt;br&gt;• mv_national_summary (1 compact row per vaccine/day) • mv_district_daily_coverage (150 districts)&lt;br&gt;• mv_facility_activity (indexed by district_id, facility_id, report_date) • Statement timeout + cursor pagination" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;strokeWidth=2;fontSize=11;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="840" y="345" width="715" height="90" as="geometry" />
+        </mxCell>
+
+        <mxCell id="r_cache" value="&lt;b&gt;Multi-Tier Hot-Key Cache (70% of E3 Load)&lt;/b&gt;&lt;br&gt;• Edge / In-Memory Cache: 15–30 s TTL&lt;br&gt;• &lt;b&gt;Single-flight request coalescing:&lt;/b&gt; on cache expiry,&lt;br&gt;  only 1 request refreshes DB (prevents stampede!)&lt;br&gt;• ≥95% cache hit rate cuts 1,334 req/s → ≤67/s&lt;br&gt;• Optional key-salting if national summary saturates" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=2;fontSize=11;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="840" y="470" width="345" height="150" as="geometry" />
+        </mxCell>
+
+        <mxCell id="r_rbac" value="&lt;b&gt;RBAC Read API &amp; Audit (30% Facility Queries)&lt;/b&gt;&lt;br&gt;• &lt;b&gt;DISTRICT_OFFICER:&lt;/b&gt; forced WHERE district_id = claim&lt;br&gt;• &lt;b&gt;NATIONAL_ANALYST:&lt;/b&gt; all aggregates, paginated&lt;br&gt;• Every read appends to &lt;b&gt;audit_read_log&lt;/b&gt;&lt;br&gt;• Bounded page sizes (max 100 rows) + query caps&lt;br&gt;• Read replicas autoscale independently of writes" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="1210" y="470" width="345" height="150" as="geometry" />
+        </mxCell>
+
+        <mxCell id="r_users" value="&lt;b&gt;Concurrent Read Surge (National: 20,000 Public + 500 Analysts | Annex A E3: 200 Virtual Users)&lt;/b&gt;&lt;br&gt;70% Hot National / District Summary Queries (Cache Hit → p95 &amp;lt; 50 ms)  +  30% Facility Queries (View Hit → p95 ≤ 2 s)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="840" y="655" width="715" height="80" as="geometry" />
+        </mxCell>
+
+        <mxCell id="r_kpi" value="&lt;b&gt;Verification Criteria (Annex A E3):&lt;/b&gt;&lt;br&gt;1. Run 200 virtual users (70% hot summaries / 30% facility queries) for 10 min concurrently with E1 baseline writes.&lt;br&gt;2. Compare E1 write p95 latency &lt;i&gt;with&lt;/i&gt; vs. &lt;i&gt;without&lt;/i&gt; E3 read surge: write p95 remains ≤ 500 ms (minimal interference).&lt;br&gt;3. Confirm dashboard p95 ≤ 2 s, new records visible ≤ 60 s, RBAC district scoping enforced, and audit_read_log populated." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e9ecef;strokeColor=#666666;fontSize=11;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="840" y="765" width="715" height="140" as="geometry" />
+        </mxCell>
+
+        <!-- Right Arrows -->
+        <mxCell id="re1" value="Async View Refresh" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#9673a6;strokeWidth=2;dashed=1;fontSize=10;" edge="1" parent="1" source="r_write" target="r_views">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="re2" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#d6b656;strokeWidth=2;" edge="1" parent="1" source="r_views" target="r_cache">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="re3" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#9673a6;strokeWidth=2;" edge="1" parent="1" source="r_views" target="r_rbac">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="re4" value="70% Hot Summaries" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#d6b656;strokeWidth=2;fontSize=10;" edge="1" parent="1" source="r_cache" target="r_users">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="re5" value="30% Facility Queries" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#9673a6;strokeWidth=2;fontSize=10;" edge="1" parent="1" source="r_rbac" target="r_users">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
