@@ -51,5 +51,5 @@ docker ps -a --filter "name=nidh-" && docker volume ls --filter "name=milestone-
 
 I, **Kawooma Elijah Kaizzi**, hereby declare that all synthetic datasets, database volumes, message-broker volumes, containers, temporary credentials/certificates, and logs created for the National Immunisation Data Hub (NIDH) examination have been securely deleted in accordance with Annex B, and that no real patient, caregiver, facility, or Ministry of Health data was ever accessed or stored.
 
-**Signature:** \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_  
-**Date:** \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+**Signature:** kawoomaelijahkaizzims  
+**Date:** 10/12/2026
