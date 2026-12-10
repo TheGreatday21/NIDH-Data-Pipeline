@@ -1,0 +1,107 @@
+claim,value,label,source_path,where_used
+National Facilities count,3200,[Assumed (Brief)],milestone-1-architecture/01-capacity-estimate.md,"Report 1.0, 2.0"
+National Districts count,150,[Assumed (Brief)],milestone-4-experiments/README.md,"Report 1.0, 2.0"
+National evening sync tablet count,2240,[Assumed (Brief)],milestone-1-architecture/01-capacity-estimate.md,Report 2.0
+National normal daily vaccination rate (rec/s),5.79,[Calculated],milestone-1-architecture/01-capacity-estimate.md,Report 2.0
+National 30-min evening burst avg rate (rec/s),611.1,[Calculated],milestone-1-architecture/01-capacity-estimate.md,Report 2.0
+National campaign plateau rate (rec/s),815,[Calculated],milestone-1-architecture/01-capacity-estimate.md,Report 2.0
+D001 dominant District traffic share (%),20,[Assumed (Brief)],milestone-4-experiments/README.md,"Report 1.0, 2.0"
+National Cold-Chain Reading rate (/s across 3200 sensors),53.33,[Calculated],milestone-1-architecture/01-capacity-estimate.md,Report 2.0
+k=10 scaled baseline vaccination rate (rec/s),61.1,[Calculated],milestone-4-experiments/README.md,Report 2.0
+k=10 scaled tablet / sensor counts,224 / 320,[Calculated],milestone-1-architecture/01-capacity-estimate.md,Report 2.0
+Write ingestion p95 SLA ceiling (ms),500,[Assumed (Brief)],milestone-1-architecture/03-ack-and-dr-summary.md,"Report 2.2, 4.2"
+Dashboard read p95 SLA ceiling (ms),2000,[Assumed (Brief)],milestone-1-architecture/05-failure-scenarios.md,"Report 2.2, 4.2"
+Coverage View maximum staleness SLA (s),60,[Assumed (Brief)],milestone-1-architecture/05-failure-scenarios.md,Report 2.2
+Monthly cloud budget ceiling (USD),8000,[Assumed (Brief)],milestone-2-tool-selection/04-monthly-cost-model.md,"Report 1.0, 2.2, 4.5"
+Local prototype infrastructure spend (USD/mo),0.00,[Measured],milestone-5-rebuild/00-ledger/COST.md,"Report 1.0, 4.1"
+CockroachDB Enterprise Trial remaining days on 2026-12-06,20,[Assumed],Student confirmation (2026-12-06) + crdb_readonly.txt,Report 3.3
+Core-SQL schema tables count (8 core + 3 Coverage Views),11,[Measured],milestone-3-prototype/db/init.sql,"Report 3.1, 3.3"
+Compose defined services (post-opt),18,[Measured],milestone-3-prototype/docker-compose.yml,"Report 1.0, 4.1"
+Compose steady-state containers (post-opt),16,[Measured],milestone-5-rebuild/00-ledger/inspection/docker_compose_ps.txt,Report 4.1
+Pre-opt steady-state running containers,15,[Measured],milestone-5-rebuild/00-ledger/ARCHITECTURE.md,"Report 1.0, 4.1"
+CockroachDB runtime cache flag (MiB),192,[Measured],milestone-5-rebuild/00-ledger/inspection/docker_args.txt,"Report 3.2, 4.1"
+Live 2026-12-06 cluster memory footprint (MiB),4335.36,[Measured],milestone-5-rebuild/00-ledger/inspection/docker_stats.txt,Report 4.1
+Live 2026-12-06 stored vaccination_events rows,453854,[Measured],milestone-5-rebuild/00-ledger/inspection/crdb_readonly.txt,Report 4.1
+M3 legacy narrative idle RAM (no raw log),3472.5,[Measured (legacy M3 doc; raw log NOT FOUND)],docs/decision-log.md,"Report 4.1, 5.1"
+"M3 legacy narrative cold start (no raw log, s)",16.3,[Measured (legacy M3 doc; raw log NOT FOUND)],docs/decision-log.md,"Report 4.1, 5.1"
+Total unique official Vaccination Events (E1-E6+D1),556070,[Calculated],milestone-5-rebuild/00-ledger/RESULTS.md,"Report 1.0, 4.2"
+"Total official Cold-Chain Readings (E1,E3,E4,E5)",25700,[Calculated],milestone-5-rebuild/00-ledger/RESULTS.md,"Report 1.0, 4.2"
+Total unique events including opt_*,632120,[Calculated],milestone-5-rebuild/00-ledger/RESULTS.md,Report 4.2
+E1 mean vaccination throughput (rec/s),61.11,[Calculated],milestone-5-rebuild/00-ledger/results.csv,Report 4.2
+E1 mean write p95 latency (ms),52.92,[Calculated],milestone-5-rebuild/00-ledger/results.csv,Report 4.2
+E1 avg cluster mean CPU (%),112.8,[Calculated],milestone-5-rebuild/00-ledger/results.csv,Report 4.2
+E1 avg cluster peak RAM (MiB),4863.7,[Calculated],milestone-5-rebuild/00-ledger/results.csv,Report 4.2
+E1R1 p95 latency (ms),56.37,[Measured],milestone-5-rebuild/00-ledger/results.csv,Report Fig 1
+E1R2 p95 latency (ms),48.79,[Measured],milestone-5-rebuild/00-ledger/results.csv,Report Fig 1
+E1R3 p95 latency (ms),53.59,[Measured],milestone-5-rebuild/00-ledger/results.csv,Report Fig 1
+E3 concurrent write throughput (rec/s),61.14,[Measured],milestone-5-rebuild/00-ledger/results.csv,Report 4.2
+E3 concurrent write p95 latency (ms),104.03,[Measured],milestone-5-rebuild/00-ledger/results.csv,Report 4.2
+E3 concurrent write p99 latency (ms),258.85,[Measured],milestone-5-rebuild/00-ledger/results.csv,Report 4.2
+E3 dashboard read total OK requests,145230,[Measured],milestone-5-rebuild/00-ledger/results.csv,Report 4.2
+E3 dashboard read throughput (req/s),241.47,[Measured],milestone-5-rebuild/00-ledger/results.csv,Report 4.2
+E3 Valkey cache hit ratio (%),99.82,[Measured],milestone-5-rebuild/00-ledger/results.csv,Report 4.2
+E3 overall read p95 latency (ms),75.6,[Measured],milestone-5-rebuild/00-ledger/results.csv,Report 4.2
+E3 cluster peak RAM (MiB),5100.6,[Measured],milestone-5-rebuild/00-ledger/results.csv,Report 4.2
+E5 rolling restart throughput (rec/s),61.09,[Measured],milestone-5-rebuild/00-ledger/results.csv,Report 4.2
+E5 rolling restart write p95 latency (ms),51.62,[Measured],milestone-5-rebuild/00-ledger/results.csv,Report 4.2
+E5 rolling restart peak vacc_lag,126,[Measured],milestone-5-rebuild/00-ledger/results.csv,Report 4.2
+E4_F1 acked Vaccination Events,44000,[Measured],milestone-5-rebuild/00-ledger/results.csv,Report 4.2
+E4_F1 write p95 latency (ms),50.78,[Measured],milestone-5-rebuild/00-ledger/results.csv,Report 4.2
+E4_F1 peak vacc_lag,694,[Measured],milestone-5-rebuild/00-ledger/results.csv,Report 4.2
+E4_F5 acked Vaccination Events (2 DB nodes),44000,[Measured],milestone-5-rebuild/00-ledger/results.csv,Report 4.2
+E4_F5 write p95 latency (ms),46.97,[Measured],milestone-5-rebuild/00-ledger/results.csv,Report 4.2
+E4_F5 peak vacc_lag,96,[Measured],milestone-5-rebuild/00-ledger/results.csv,Report 4.2
+E4_F2 acked Vaccination Events (2 DB nodes),44000,[Measured],milestone-5-rebuild/00-ledger/results.csv,Report 4.2
+E4_F2 write p95 latency (ms),57.94,[Measured],milestone-5-rebuild/00-ledger/results.csv,Report 4.2
+E4_F2 write p99 latency (ms),1344.1,[Measured],milestone-5-rebuild/00-ledger/results.csv,Report 4.2
+E4_F2 max write latency spike (ms),8705.95,[Measured],milestone-5-rebuild/00-ledger/results.csv,Report 4.2
+E4_F2 Cold-Chain Reading request errors,1,[Measured],milestone-5-rebuild/00-ledger/results.csv,Report 4.2
+E4_F2 peak vacc_lag,385,[Measured],milestone-5-rebuild/00-ledger/results.csv,Report 4.2
+E6 Profile Conflicts matched policy,100,[Measured],milestone-5-rebuild/00-ledger/results.csv,Report 4.2
+E6 unique DB rows,2700,[Measured],milestone-5-rebuild/00-ledger/results.csv,Report 4.2
+D1 surviving post-ACK broker-1 kill DB rows,20,[Measured],milestone-5-rebuild/00-ledger/results.csv,Report 4.2
+D1 ack latency median (ms),41.84,[Calculated],milestone-5-rebuild/00-ledger/results.csv,Report 4.2
+D1 ack latency max (ms),822.44,[Measured],milestone-5-rebuild/00-ledger/results.csv,Report 4.2
+E2 grand total Vaccination Events,237850,[Measured],milestone-5-rebuild/00-ledger/results.csv,"Report 4.2, 4.3"
+E2 30-min campaign burst total,115600,[Measured],milestone-5-rebuild/00-ledger/results.csv,"Report 4.2, 4.3"
+E2 step_3x achieved rate (rec/s),244.5,[Measured],milestone-5-rebuild/00-ledger/results.csv,Report 4.3
+E2 step_3x ingest p95 (ms),55.79,[Measured],milestone-5-rebuild/00-ledger/results.csv,"Report 4.2, 4.3"
+E2 step_3x peak vacc_lag (2 DB),23600,[Measured],milestone-5-rebuild/00-ledger/results.csv,Report 4.3
+E2 step_3x average sink drain rate (rec/s),165.83,[Calculated],milestone-5-rebuild/00-ledger/results.csv,Report 4.3
+E2 post-step lag drain duration (s),180,[Measured],milestone-4-experiments/results/e2_campaign_burst/kafka_lag.csv,Report 4.3
+E2 peak nidh-db-2 CPU (%),292.91,[Measured],milestone-5-rebuild/00-ledger/results.csv,Report 4.3
+opt_e2_step3x Nov 30 primary peak lag (3 DB),20868,[Measured],milestone-5-rebuild/00-ledger/results.csv,Report 4.3
+"opt_e2_step3x lag change vs E2 (%, not like-for-like)",-11.58,[Calculated],milestone-5-rebuild/00-ledger/RESULTS.md,Report 4.3
+opt_e2_step3x average sink drain rate (rec/s),174.93,[Calculated],milestone-5-rebuild/00-ledger/results.csv,Report 4.3
+opt_e2_step3x post-step drain duration (s),128,[Measured],milestone-4-experiments/results/opt_e2_step3x/kafka_lag.csv,Report 4.3
+opt_e2_step3x ingest p95 (ms),69.64,[Measured],milestone-5-rebuild/00-ledger/results.csv,Report 4.3
+opt_e2_step3x peak nidh-db-2 CPU (%),331.34,[Measured],milestone-5-rebuild/00-ledger/results.csv,Report 4.3
+Stage 1.5 s15_opt_e6_regression unique rows,2700,"[Measured, supplementary re-run, 2026-12-06, 3 live DB nodes]",milestone-5-rebuild/00-ledger/results.csv,Report 4.4
+Stage 1.5 s15_opt_e2_step3x ingest p95 (ms),38.62,"[Measured, supplementary re-run, 2026-12-06, 3 live DB nodes]",milestone-5-rebuild/00-ledger/results.csv,Report 4.4
+Stage 1.5 s15_opt_e2_step3x peak lag (fresh vols),164,"[Measured, supplementary re-run, 2026-12-06, 3 live DB nodes]",milestone-5-rebuild/00-ledger/results.csv,Report 4.4
+Stage 1.5 s15_opt_e2_step3x cluster peak CPU (%),313.9,"[Measured, supplementary re-run, 2026-12-06, 3 live DB nodes]",milestone-5-rebuild/00-ledger/results.csv,Report 4.4
+Stage 1.5 s15_e4_F1 write p95 (ms),48.88,"[Measured, supplementary re-run, 2026-12-06, 2..3 live DB nodes]",milestone-5-rebuild/00-ledger/results.csv,Report 4.4
+Stage 1.5 s15_e4_F1 peak vacc_lag,177,"[Measured, supplementary re-run, 2026-12-06, 2..3 live DB nodes]",milestone-5-rebuild/00-ledger/results.csv,Report 4.4
+Stage 1.5 s15_e4_F5 clean 3->2->3 write p95 (ms),45.43,"[Measured, supplementary re-run, 2026-12-06, 2..3 live DB nodes]",milestone-5-rebuild/00-ledger/results.csv,Report 4.4
+Stage 1.5 s15_e4_F5 post-alias rejoin time (s),6,"[Measured, supplementary re-run, 2026-12-06, 2..3 live DB nodes]",milestone-5-rebuild/00-ledger/rerun/RERUN_SUMMARY.md,Report 4.4
+Stage 1.5 s15_e4_F5 peak vacc_lag,260,"[Measured, supplementary re-run, 2026-12-06, 2..3 live DB nodes]",milestone-5-rebuild/00-ledger/results.csv,Report 4.4
+Stage 1.5 s15_e4_F2 3-DB write p95 (ms),50.92,"[Measured, supplementary re-run, 2026-12-06, 3 live DB nodes]",milestone-5-rebuild/00-ledger/results.csv,Report 4.4
+Stage 1.5 s15_e4_F2 3-DB write p99 (ms),4459.81,"[Measured, supplementary re-run, 2026-12-06, 3 live DB nodes]",milestone-5-rebuild/00-ledger/results.csv,Report 4.4
+Stage 1.5 s15_e4_F2 3-DB peak vacc_lag,727,"[Measured, supplementary re-run, 2026-12-06, 3 live DB nodes]",milestone-5-rebuild/00-ledger/results.csv,Report 4.4
+Dec 2 live_spike throughput (rec/s),304.7,[Measured],milestone-5-rebuild/00-ledger/results.csv,Report 4.4
+Dec 2 live_presentation summary acked,220000,[Measured],milestone-5-rebuild/00-ledger/results.csv,Report 4.4
+Prod est: CockroachDB Cloud Std 12 vCPU (USD/mo),2377.20,[Calculated],milestone-5-rebuild/00-ledger/COST.md,Report 4.5
+Prod est: Amazon MSK KRaft (USD/mo),983.52,[Calculated],milestone-5-rebuild/00-ledger/COST.md,Report 4.5
+Prod est: Amazon EKS + Graviton3 (USD/mo),706.04,[Calculated],milestone-5-rebuild/00-ledger/COST.md,Report 4.5
+Prod est: Cross-Region DR eu-west-1 (USD/mo),707.00,[Calculated],milestone-5-rebuild/00-ledger/COST.md,Report 4.5
+"Prod est: Net, ALB+WAF, NAT, KMS, CW (USD/mo)",698.40,[Calculated],milestone-5-rebuild/00-ledger/COST.md,Report 4.5
+Prod est: ElastiCache for Valkey (USD/mo),321.20,[Calculated],milestone-5-rebuild/00-ledger/COST.md,Report 4.5
+Prod est: Amazon S3 WORM + Athena (USD/mo),128.00,[Calculated],milestone-5-rebuild/00-ledger/COST.md,Report 4.5
+Prod est: Baseline monthly subtotal (USD/mo),5921.36,[Calculated],milestone-5-rebuild/00-ledger/COST.md,Report 4.5
+Prod est: 15% contingency buffer (USD/mo),888.20,[Calculated],milestone-5-rebuild/00-ledger/COST.md,Report 4.5
+Prod est: Total budget w/ 15% contingency (USD/mo),6809.56,[Calculated],milestone-5-rebuild/00-ledger/COST.md,"Report 1.0, 4.5"
+Prod est: Ceiling headroom at 12 vCPU (USD/mo),1190.44,[Calculated],milestone-5-rebuild/00-ledger/COST.md,"Report 1.0, 4.5"
+Caveat #6: 16 vCPU total monthly budget (USD/mo),7548.32,[Calculated],milestone-5-rebuild/00-ledger/COST.md,"Report 4.5, 5.2"
+"Caveat #6: 24 vCPU total monthly budget (USD/mo, OVER)",9025.84,[Calculated],milestone-5-rebuild/00-ledger/COST.md,Report 4.5
+Caveat #6: 12 vCPU EKS per-pod share at 33 pods (vCPU/pod),0.364,[Calculated],milestone-5-rebuild/00-ledger/COST.md,Report 4.5
+Caveat #6: Storage tier unit-cost ratio (3x SSD / S3 Parquet),11.54,[Calculated],milestone-5-rebuild/00-ledger/COST.md,"Report 4.5, 5.2"

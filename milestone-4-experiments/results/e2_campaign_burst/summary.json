@@ -1,0 +1,68 @@
+{
+  "mode": "e2",
+  "k": 10,
+  "burst_30min_total_records": 115600,
+  "grand_total_records": 237850,
+  "phases": [
+    {
+      "phase": "ramp_up",
+      "duration_sec": 300.0,
+      "target_end_rec_s": 81.5,
+      "records_acked": 14050,
+      "achieved_rec_s": 46.83,
+      "p50_ms": 36.05,
+      "p95_ms": 48.94,
+      "p99_ms": 59.05,
+      "shed_429": 0,
+      "errors": 0
+    },
+    {
+      "phase": "plateau_1x",
+      "duration_sec": 900.0,
+      "target_end_rec_s": 81.5,
+      "records_acked": 73350,
+      "achieved_rec_s": 81.5,
+      "p50_ms": 34.06,
+      "p95_ms": 48.54,
+      "p99_ms": 66.06,
+      "shed_429": 0,
+      "errors": 0
+    },
+    {
+      "phase": "ramp_down",
+      "duration_sec": 600.0,
+      "target_end_rec_s": 12.2,
+      "records_acked": 28200,
+      "achieved_rec_s": 47.0,
+      "p50_ms": 35.3,
+      "p95_ms": 48.28,
+      "p99_ms": 61.66,
+      "shed_429": 0,
+      "errors": 0
+    },
+    {
+      "phase": "step_2x",
+      "duration_sec": 300.0,
+      "target_end_rec_s": 163.0,
+      "records_acked": 48900,
+      "achieved_rec_s": 163.0,
+      "p50_ms": 30.94,
+      "p95_ms": 44.97,
+      "p99_ms": 63.23,
+      "shed_429": 0,
+      "errors": 0
+    },
+    {
+      "phase": "step_3x",
+      "duration_sec": 300.0,
+      "target_end_rec_s": 244.5,
+      "records_acked": 73350,
+      "achieved_rec_s": 244.5,
+      "p50_ms": 31.21,
+      "p95_ms": 55.79,
+      "p99_ms": 99.85,
+      "shed_429": 0,
+      "errors": 0
+    }
+  ]
+}

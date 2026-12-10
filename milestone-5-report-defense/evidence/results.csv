@@ -1,0 +1,778 @@
+experiment,metric,value,label,live_db_nodes,source_path
+d1_durability,iterations,20,[Measured],3,milestone-4-experiments/results/d1_durability/summary.json
+d1_durability,acked_count,20,[Measured],3,milestone-4-experiments/results/d1_durability/summary.json
+d1_durability,ack_latency_min_ms,21.94,[Measured],3,milestone-4-experiments/results/d1_durability/summary.json
+d1_durability,ack_latency_median_ms,41.84,[Calculated],3,milestone-4-experiments/results/d1_durability/summary.json
+d1_durability,ack_latency_max_ms,822.44,[Measured],3,milestone-4-experiments/results/d1_durability/summary.json
+d1_durability,reconcile_final_kafka_lag,0,[Measured],3,milestone-4-experiments/results/d1_durability/reconciliation.json
+d1_durability,reconcile_sent_unique_ids,20,[Measured],3,milestone-4-experiments/results/d1_durability/reconciliation.json
+d1_durability,reconcile_acked_valid_unique_ids,20,[Measured],3,milestone-4-experiments/results/d1_durability/reconciliation.json
+d1_durability,reconcile_db_total_rows,20,[Measured],3,milestone-4-experiments/results/d1_durability/reconciliation.json
+d1_durability,reconcile_lost_acknowledged_ids,0,[Measured],3,milestone-4-experiments/results/d1_durability/reconciliation.json
+d1_durability,reconcile_phantom_ids,0,[Measured],3,milestone-4-experiments/results/d1_durability/reconciliation.json
+d1_durability,reconcile_logical_duplicate_record_ids,0,[Measured],3,milestone-4-experiments/results/d1_durability/reconciliation.json
+d1_durability,reconcile_logical_duplicate_doses,0,[Measured],3,milestone-4-experiments/results/d1_durability/reconciliation.json
+d1_durability,reconcile_expected_rejects_unaccounted,0,[Measured],3,milestone-4-experiments/results/d1_durability/reconciliation.json
+d1_durability,max_vacc_lag,1,[Measured],3,milestone-4-experiments/results/d1_durability/kafka_lag.csv
+d1_durability,end_vacc_lag,0,[Measured],3,milestone-4-experiments/results/d1_durability/kafka_lag.csv
+d1_durability,max_sensor_lag,0,[Measured],3,milestone-4-experiments/results/d1_durability/kafka_lag.csv
+d1_durability,end_sensor_lag,0,[Measured],3,milestone-4-experiments/results/d1_durability/kafka_lag.csv
+d1_durability,min_live_db_nodes,3,[Measured],3,milestone-4-experiments/results/d1_durability/kafka_lag.csv
+d1_durability,max_live_db_nodes,3,[Measured],3,milestone-4-experiments/results/d1_durability/kafka_lag.csv
+d1_durability,samples,14,[Measured],3,milestone-4-experiments/results/d1_durability/docker_stats.csv
+d1_durability,containers_seen,13,[Measured],3,milestone-4-experiments/results/d1_durability/docker_stats.csv
+d1_durability,peak_total_mem_mib,4347.5,[Measured],3,milestone-4-experiments/results/d1_durability/docker_stats.csv
+d1_durability,mean_total_mem_mib,4148.5,[Measured],3,milestone-4-experiments/results/d1_durability/docker_stats.csv
+d1_durability,peak_total_cpu_pct,244.9,[Measured],3,milestone-4-experiments/results/d1_durability/docker_stats.csv
+d1_durability,mean_total_cpu_pct,56.9,[Measured],3,milestone-4-experiments/results/d1_durability/docker_stats.csv
+d1_durability,db1_max_cpu_pct,65.08,[Measured],3,milestone-4-experiments/results/d1_durability/docker_stats.csv
+d1_durability,db2_max_cpu_pct,116.21,[Measured],3,milestone-4-experiments/results/d1_durability/docker_stats.csv
+d1_durability,db3_max_cpu_pct,30.77,[Measured],3,milestone-4-experiments/results/d1_durability/docker_stats.csv
+d1_durability,broker1_max_cpu_pct,20.81,[Measured],3,milestone-4-experiments/results/d1_durability/docker_stats.csv
+d1_durability,read_api_max_cpu_pct,6.76,[Measured],3,milestone-4-experiments/results/d1_durability/docker_stats.csv
+d1_durability,ingest2_max_cpu_pct,7.48,[Measured],3,milestone-4-experiments/results/d1_durability/docker_stats.csv
+e1_run1,duration_sec,600.77,[Measured],3,milestone-4-experiments/results/e1_run1/summary.json
+e1_run1,vacc_records_acked,36700,[Measured],3,milestone-4-experiments/results/e1_run1/summary.json
+e1_run1,d001_share_pct,20.06,[Measured],3,milestone-4-experiments/results/e1_run1/summary.json
+e1_run1,vacc_throughput_rec_s,61.09,[Measured],3,milestone-4-experiments/results/e1_run1/summary.json
+e1_run1,vacc_batches_ok,734,[Measured],3,milestone-4-experiments/results/e1_run1/summary.json
+e1_run1,vacc_batches_err,0,[Measured],3,milestone-4-experiments/results/e1_run1/summary.json
+e1_run1,vacc_batches_429,0,[Measured],3,milestone-4-experiments/results/e1_run1/summary.json
+e1_run1,vacc_total_retries,0,[Measured],3,milestone-4-experiments/results/e1_run1/summary.json
+e1_run1,error_rate_pct,0.0,[Measured],3,milestone-4-experiments/results/e1_run1/summary.json
+e1_run1,sensor_readings_acked,2995,[Measured],3,milestone-4-experiments/results/e1_run1/summary.json
+e1_run1,sensor_errors,0,[Measured],3,milestone-4-experiments/results/e1_run1/summary.json
+e1_run1,latency_p50_ms,35.73,[Measured],3,milestone-4-experiments/results/e1_run1/summary.json
+e1_run1,latency_p95_ms,56.37,[Measured],3,milestone-4-experiments/results/e1_run1/summary.json
+e1_run1,latency_p99_ms,101.28,[Measured],3,milestone-4-experiments/results/e1_run1/summary.json
+e1_run1,latency_max_ms,205.09,[Measured],3,milestone-4-experiments/results/e1_run1/summary.json
+e1_run1,reconcile_final_kafka_lag,0,[Measured],3,milestone-4-experiments/results/e1_run1/reconciliation.json
+e1_run1,reconcile_sent_unique_ids,36700,[Measured],3,milestone-4-experiments/results/e1_run1/reconciliation.json
+e1_run1,reconcile_acked_valid_unique_ids,36700,[Measured],3,milestone-4-experiments/results/e1_run1/reconciliation.json
+e1_run1,reconcile_db_total_rows,36700,[Measured],3,milestone-4-experiments/results/e1_run1/reconciliation.json
+e1_run1,reconcile_lost_acknowledged_ids,0,[Measured],3,milestone-4-experiments/results/e1_run1/reconciliation.json
+e1_run1,reconcile_phantom_ids,0,[Measured],3,milestone-4-experiments/results/e1_run1/reconciliation.json
+e1_run1,reconcile_logical_duplicate_record_ids,0,[Measured],3,milestone-4-experiments/results/e1_run1/reconciliation.json
+e1_run1,reconcile_logical_duplicate_doses,0,[Measured],3,milestone-4-experiments/results/e1_run1/reconciliation.json
+e1_run1,reconcile_expected_rejects_unaccounted,0,[Measured],3,milestone-4-experiments/results/e1_run1/reconciliation.json
+e1_run1,max_vacc_lag,98,[Measured],3,milestone-4-experiments/results/e1_run1/kafka_lag.csv
+e1_run1,end_vacc_lag,87,[Measured],3,milestone-4-experiments/results/e1_run1/kafka_lag.csv
+e1_run1,max_sensor_lag,7,[Measured],3,milestone-4-experiments/results/e1_run1/kafka_lag.csv
+e1_run1,end_sensor_lag,0,[Measured],3,milestone-4-experiments/results/e1_run1/kafka_lag.csv
+e1_run1,min_live_db_nodes,3,[Measured],3,milestone-4-experiments/results/e1_run1/kafka_lag.csv
+e1_run1,max_live_db_nodes,3,[Measured],3,milestone-4-experiments/results/e1_run1/kafka_lag.csv
+e1_run1,samples,51,[Measured],3,milestone-4-experiments/results/e1_run1/docker_stats.csv
+e1_run1,containers_seen,13,[Measured],3,milestone-4-experiments/results/e1_run1/docker_stats.csv
+e1_run1,peak_total_mem_mib,4752.7,[Measured],3,milestone-4-experiments/results/e1_run1/docker_stats.csv
+e1_run1,mean_total_mem_mib,4602.2,[Measured],3,milestone-4-experiments/results/e1_run1/docker_stats.csv
+e1_run1,peak_total_cpu_pct,329.4,[Measured],3,milestone-4-experiments/results/e1_run1/docker_stats.csv
+e1_run1,mean_total_cpu_pct,110.2,[Measured],3,milestone-4-experiments/results/e1_run1/docker_stats.csv
+e1_run1,db1_max_cpu_pct,155.54,[Measured],3,milestone-4-experiments/results/e1_run1/docker_stats.csv
+e1_run1,db2_max_cpu_pct,64.22,[Measured],3,milestone-4-experiments/results/e1_run1/docker_stats.csv
+e1_run1,db3_max_cpu_pct,44.33,[Measured],3,milestone-4-experiments/results/e1_run1/docker_stats.csv
+e1_run1,broker1_max_cpu_pct,135.0,[Measured],3,milestone-4-experiments/results/e1_run1/docker_stats.csv
+e1_run1,read_api_max_cpu_pct,13.62,[Measured],3,milestone-4-experiments/results/e1_run1/docker_stats.csv
+e1_run1,ingest2_max_cpu_pct,14.13,[Measured],3,milestone-4-experiments/results/e1_run1/docker_stats.csv
+e1_run2,duration_sec,600.14,[Measured],3,milestone-4-experiments/results/e1_run2/summary.json
+e1_run2,vacc_records_acked,36700,[Measured],3,milestone-4-experiments/results/e1_run2/summary.json
+e1_run2,d001_share_pct,20.05,[Measured],3,milestone-4-experiments/results/e1_run2/summary.json
+e1_run2,vacc_throughput_rec_s,61.15,[Measured],3,milestone-4-experiments/results/e1_run2/summary.json
+e1_run2,vacc_batches_ok,734,[Measured],3,milestone-4-experiments/results/e1_run2/summary.json
+e1_run2,vacc_batches_err,0,[Measured],3,milestone-4-experiments/results/e1_run2/summary.json
+e1_run2,vacc_batches_429,0,[Measured],3,milestone-4-experiments/results/e1_run2/summary.json
+e1_run2,vacc_total_retries,0,[Measured],3,milestone-4-experiments/results/e1_run2/summary.json
+e1_run2,error_rate_pct,0.0,[Measured],3,milestone-4-experiments/results/e1_run2/summary.json
+e1_run2,sensor_readings_acked,2990,[Measured],3,milestone-4-experiments/results/e1_run2/summary.json
+e1_run2,sensor_errors,0,[Measured],3,milestone-4-experiments/results/e1_run2/summary.json
+e1_run2,latency_p50_ms,34.5,[Measured],3,milestone-4-experiments/results/e1_run2/summary.json
+e1_run2,latency_p95_ms,48.79,[Measured],3,milestone-4-experiments/results/e1_run2/summary.json
+e1_run2,latency_p99_ms,78.77,[Measured],3,milestone-4-experiments/results/e1_run2/summary.json
+e1_run2,latency_max_ms,267.06,[Measured],3,milestone-4-experiments/results/e1_run2/summary.json
+e1_run2,reconcile_final_kafka_lag,0,[Measured],3,milestone-4-experiments/results/e1_run2/reconciliation.json
+e1_run2,reconcile_sent_unique_ids,36700,[Measured],3,milestone-4-experiments/results/e1_run2/reconciliation.json
+e1_run2,reconcile_acked_valid_unique_ids,36700,[Measured],3,milestone-4-experiments/results/e1_run2/reconciliation.json
+e1_run2,reconcile_db_total_rows,36700,[Measured],3,milestone-4-experiments/results/e1_run2/reconciliation.json
+e1_run2,reconcile_lost_acknowledged_ids,0,[Measured],3,milestone-4-experiments/results/e1_run2/reconciliation.json
+e1_run2,reconcile_phantom_ids,0,[Measured],3,milestone-4-experiments/results/e1_run2/reconciliation.json
+e1_run2,reconcile_logical_duplicate_record_ids,0,[Measured],3,milestone-4-experiments/results/e1_run2/reconciliation.json
+e1_run2,reconcile_logical_duplicate_doses,0,[Measured],3,milestone-4-experiments/results/e1_run2/reconciliation.json
+e1_run2,reconcile_expected_rejects_unaccounted,0,[Measured],3,milestone-4-experiments/results/e1_run2/reconciliation.json
+e1_run2,max_vacc_lag,95,[Measured],3,milestone-4-experiments/results/e1_run2/kafka_lag.csv
+e1_run2,end_vacc_lag,93,[Measured],3,milestone-4-experiments/results/e1_run2/kafka_lag.csv
+e1_run2,max_sensor_lag,9,[Measured],3,milestone-4-experiments/results/e1_run2/kafka_lag.csv
+e1_run2,end_sensor_lag,3,[Measured],3,milestone-4-experiments/results/e1_run2/kafka_lag.csv
+e1_run2,min_live_db_nodes,3,[Measured],3,milestone-4-experiments/results/e1_run2/kafka_lag.csv
+e1_run2,max_live_db_nodes,3,[Measured],3,milestone-4-experiments/results/e1_run2/kafka_lag.csv
+e1_run2,samples,51,[Measured],3,milestone-4-experiments/results/e1_run2/docker_stats.csv
+e1_run2,containers_seen,13,[Measured],3,milestone-4-experiments/results/e1_run2/docker_stats.csv
+e1_run2,peak_total_mem_mib,4874.7,[Measured],3,milestone-4-experiments/results/e1_run2/docker_stats.csv
+e1_run2,mean_total_mem_mib,4759.6,[Measured],3,milestone-4-experiments/results/e1_run2/docker_stats.csv
+e1_run2,peak_total_cpu_pct,441.5,[Measured],3,milestone-4-experiments/results/e1_run2/docker_stats.csv
+e1_run2,mean_total_cpu_pct,112.2,[Measured],3,milestone-4-experiments/results/e1_run2/docker_stats.csv
+e1_run2,db1_max_cpu_pct,190.57,[Measured],3,milestone-4-experiments/results/e1_run2/docker_stats.csv
+e1_run2,db2_max_cpu_pct,112.91,[Measured],3,milestone-4-experiments/results/e1_run2/docker_stats.csv
+e1_run2,db3_max_cpu_pct,132.11,[Measured],3,milestone-4-experiments/results/e1_run2/docker_stats.csv
+e1_run2,broker1_max_cpu_pct,33.4,[Measured],3,milestone-4-experiments/results/e1_run2/docker_stats.csv
+e1_run2,read_api_max_cpu_pct,9.54,[Measured],3,milestone-4-experiments/results/e1_run2/docker_stats.csv
+e1_run2,ingest2_max_cpu_pct,14.96,[Measured],3,milestone-4-experiments/results/e1_run2/docker_stats.csv
+e1_run3,duration_sec,600.7,[Measured],3,milestone-4-experiments/results/e1_run3/summary.json
+e1_run3,vacc_records_acked,36700,[Measured],3,milestone-4-experiments/results/e1_run3/summary.json
+e1_run3,d001_share_pct,19.66,[Measured],3,milestone-4-experiments/results/e1_run3/summary.json
+e1_run3,vacc_throughput_rec_s,61.1,[Measured],3,milestone-4-experiments/results/e1_run3/summary.json
+e1_run3,vacc_batches_ok,734,[Measured],3,milestone-4-experiments/results/e1_run3/summary.json
+e1_run3,vacc_batches_err,0,[Measured],3,milestone-4-experiments/results/e1_run3/summary.json
+e1_run3,vacc_batches_429,0,[Measured],3,milestone-4-experiments/results/e1_run3/summary.json
+e1_run3,vacc_total_retries,0,[Measured],3,milestone-4-experiments/results/e1_run3/summary.json
+e1_run3,error_rate_pct,0.0,[Measured],3,milestone-4-experiments/results/e1_run3/summary.json
+e1_run3,sensor_readings_acked,2995,[Measured],3,milestone-4-experiments/results/e1_run3/summary.json
+e1_run3,sensor_errors,0,[Measured],3,milestone-4-experiments/results/e1_run3/summary.json
+e1_run3,latency_p50_ms,35.3,[Measured],3,milestone-4-experiments/results/e1_run3/summary.json
+e1_run3,latency_p95_ms,53.59,[Measured],3,milestone-4-experiments/results/e1_run3/summary.json
+e1_run3,latency_p99_ms,84.54,[Measured],3,milestone-4-experiments/results/e1_run3/summary.json
+e1_run3,latency_max_ms,201.9,[Measured],3,milestone-4-experiments/results/e1_run3/summary.json
+e1_run3,reconcile_final_kafka_lag,0,[Measured],3,milestone-4-experiments/results/e1_run3/reconciliation.json
+e1_run3,reconcile_sent_unique_ids,36700,[Measured],3,milestone-4-experiments/results/e1_run3/reconciliation.json
+e1_run3,reconcile_acked_valid_unique_ids,36700,[Measured],3,milestone-4-experiments/results/e1_run3/reconciliation.json
+e1_run3,reconcile_db_total_rows,36700,[Measured],3,milestone-4-experiments/results/e1_run3/reconciliation.json
+e1_run3,reconcile_lost_acknowledged_ids,0,[Measured],3,milestone-4-experiments/results/e1_run3/reconciliation.json
+e1_run3,reconcile_phantom_ids,0,[Measured],3,milestone-4-experiments/results/e1_run3/reconciliation.json
+e1_run3,reconcile_logical_duplicate_record_ids,0,[Measured],3,milestone-4-experiments/results/e1_run3/reconciliation.json
+e1_run3,reconcile_logical_duplicate_doses,0,[Measured],3,milestone-4-experiments/results/e1_run3/reconciliation.json
+e1_run3,reconcile_expected_rejects_unaccounted,0,[Measured],3,milestone-4-experiments/results/e1_run3/reconciliation.json
+e1_run3,max_vacc_lag,101,[Measured],3,milestone-4-experiments/results/e1_run3/kafka_lag.csv
+e1_run3,end_vacc_lag,73,[Measured],3,milestone-4-experiments/results/e1_run3/kafka_lag.csv
+e1_run3,max_sensor_lag,8,[Measured],3,milestone-4-experiments/results/e1_run3/kafka_lag.csv
+e1_run3,end_sensor_lag,1,[Measured],3,milestone-4-experiments/results/e1_run3/kafka_lag.csv
+e1_run3,min_live_db_nodes,3,[Measured],3,milestone-4-experiments/results/e1_run3/kafka_lag.csv
+e1_run3,max_live_db_nodes,3,[Measured],3,milestone-4-experiments/results/e1_run3/kafka_lag.csv
+e1_run3,samples,51,[Measured],3,milestone-4-experiments/results/e1_run3/docker_stats.csv
+e1_run3,containers_seen,13,[Measured],3,milestone-4-experiments/results/e1_run3/docker_stats.csv
+e1_run3,peak_total_mem_mib,4963.8,[Measured],3,milestone-4-experiments/results/e1_run3/docker_stats.csv
+e1_run3,mean_total_mem_mib,4881.9,[Measured],3,milestone-4-experiments/results/e1_run3/docker_stats.csv
+e1_run3,peak_total_cpu_pct,344.4,[Measured],3,milestone-4-experiments/results/e1_run3/docker_stats.csv
+e1_run3,mean_total_cpu_pct,115.9,[Measured],3,milestone-4-experiments/results/e1_run3/docker_stats.csv
+e1_run3,db1_max_cpu_pct,172.58,[Measured],3,milestone-4-experiments/results/e1_run3/docker_stats.csv
+e1_run3,db2_max_cpu_pct,89.25,[Measured],3,milestone-4-experiments/results/e1_run3/docker_stats.csv
+e1_run3,db3_max_cpu_pct,74.46,[Measured],3,milestone-4-experiments/results/e1_run3/docker_stats.csv
+e1_run3,broker1_max_cpu_pct,68.22,[Measured],3,milestone-4-experiments/results/e1_run3/docker_stats.csv
+e1_run3,read_api_max_cpu_pct,12.36,[Measured],3,milestone-4-experiments/results/e1_run3/docker_stats.csv
+e1_run3,ingest2_max_cpu_pct,14.52,[Measured],3,milestone-4-experiments/results/e1_run3/docker_stats.csv
+e2_campaign_burst,burst_30min_total_records,115600,[Measured],2,milestone-4-experiments/results/e2_campaign_burst/summary.json
+e2_campaign_burst,grand_total_records,237850,[Measured],2,milestone-4-experiments/results/e2_campaign_burst/summary.json
+e2_campaign_burst,ramp_up_duration_sec,300.0,[Measured],2,milestone-4-experiments/results/e2_campaign_burst/summary.json
+e2_campaign_burst,ramp_up_records_acked,14050,[Measured],2,milestone-4-experiments/results/e2_campaign_burst/summary.json
+e2_campaign_burst,ramp_up_achieved_rec_s,46.83,[Measured],2,milestone-4-experiments/results/e2_campaign_burst/summary.json
+e2_campaign_burst,ramp_up_p50_ms,36.05,[Measured],2,milestone-4-experiments/results/e2_campaign_burst/summary.json
+e2_campaign_burst,ramp_up_p95_ms,48.94,[Measured],2,milestone-4-experiments/results/e2_campaign_burst/summary.json
+e2_campaign_burst,ramp_up_p99_ms,59.05,[Measured],2,milestone-4-experiments/results/e2_campaign_burst/summary.json
+e2_campaign_burst,ramp_up_shed_429,0,[Measured],2,milestone-4-experiments/results/e2_campaign_burst/summary.json
+e2_campaign_burst,ramp_up_errors,0,[Measured],2,milestone-4-experiments/results/e2_campaign_burst/summary.json
+e2_campaign_burst,plateau_1x_duration_sec,900.0,[Measured],2,milestone-4-experiments/results/e2_campaign_burst/summary.json
+e2_campaign_burst,plateau_1x_records_acked,73350,[Measured],2,milestone-4-experiments/results/e2_campaign_burst/summary.json
+e2_campaign_burst,plateau_1x_achieved_rec_s,81.5,[Measured],2,milestone-4-experiments/results/e2_campaign_burst/summary.json
+e2_campaign_burst,plateau_1x_p50_ms,34.06,[Measured],2,milestone-4-experiments/results/e2_campaign_burst/summary.json
+e2_campaign_burst,plateau_1x_p95_ms,48.54,[Measured],2,milestone-4-experiments/results/e2_campaign_burst/summary.json
+e2_campaign_burst,plateau_1x_p99_ms,66.06,[Measured],2,milestone-4-experiments/results/e2_campaign_burst/summary.json
+e2_campaign_burst,plateau_1x_shed_429,0,[Measured],2,milestone-4-experiments/results/e2_campaign_burst/summary.json
+e2_campaign_burst,plateau_1x_errors,0,[Measured],2,milestone-4-experiments/results/e2_campaign_burst/summary.json
+e2_campaign_burst,ramp_down_duration_sec,600.0,[Measured],2,milestone-4-experiments/results/e2_campaign_burst/summary.json
+e2_campaign_burst,ramp_down_records_acked,28200,[Measured],2,milestone-4-experiments/results/e2_campaign_burst/summary.json
+e2_campaign_burst,ramp_down_achieved_rec_s,47.0,[Measured],2,milestone-4-experiments/results/e2_campaign_burst/summary.json
+e2_campaign_burst,ramp_down_p50_ms,35.3,[Measured],2,milestone-4-experiments/results/e2_campaign_burst/summary.json
+e2_campaign_burst,ramp_down_p95_ms,48.28,[Measured],2,milestone-4-experiments/results/e2_campaign_burst/summary.json
+e2_campaign_burst,ramp_down_p99_ms,61.66,[Measured],2,milestone-4-experiments/results/e2_campaign_burst/summary.json
+e2_campaign_burst,ramp_down_shed_429,0,[Measured],2,milestone-4-experiments/results/e2_campaign_burst/summary.json
+e2_campaign_burst,ramp_down_errors,0,[Measured],2,milestone-4-experiments/results/e2_campaign_burst/summary.json
+e2_campaign_burst,step_2x_duration_sec,300.0,[Measured],2,milestone-4-experiments/results/e2_campaign_burst/summary.json
+e2_campaign_burst,step_2x_records_acked,48900,[Measured],2,milestone-4-experiments/results/e2_campaign_burst/summary.json
+e2_campaign_burst,step_2x_achieved_rec_s,163.0,[Measured],2,milestone-4-experiments/results/e2_campaign_burst/summary.json
+e2_campaign_burst,step_2x_p50_ms,30.94,[Measured],2,milestone-4-experiments/results/e2_campaign_burst/summary.json
+e2_campaign_burst,step_2x_p95_ms,44.97,[Measured],2,milestone-4-experiments/results/e2_campaign_burst/summary.json
+e2_campaign_burst,step_2x_p99_ms,63.23,[Measured],2,milestone-4-experiments/results/e2_campaign_burst/summary.json
+e2_campaign_burst,step_2x_shed_429,0,[Measured],2,milestone-4-experiments/results/e2_campaign_burst/summary.json
+e2_campaign_burst,step_2x_errors,0,[Measured],2,milestone-4-experiments/results/e2_campaign_burst/summary.json
+e2_campaign_burst,step_3x_duration_sec,300.0,[Measured],2,milestone-4-experiments/results/e2_campaign_burst/summary.json
+e2_campaign_burst,step_3x_records_acked,73350,[Measured],2,milestone-4-experiments/results/e2_campaign_burst/summary.json
+e2_campaign_burst,step_3x_achieved_rec_s,244.5,[Measured],2,milestone-4-experiments/results/e2_campaign_burst/summary.json
+e2_campaign_burst,step_3x_p50_ms,31.21,[Measured],2,milestone-4-experiments/results/e2_campaign_burst/summary.json
+e2_campaign_burst,step_3x_p95_ms,55.79,[Measured],2,milestone-4-experiments/results/e2_campaign_burst/summary.json
+e2_campaign_burst,step_3x_p99_ms,99.85,[Measured],2,milestone-4-experiments/results/e2_campaign_burst/summary.json
+e2_campaign_burst,step_3x_shed_429,0,[Measured],2,milestone-4-experiments/results/e2_campaign_burst/summary.json
+e2_campaign_burst,step_3x_errors,0,[Measured],2,milestone-4-experiments/results/e2_campaign_burst/summary.json
+e2_campaign_burst,step_3x_sink_drain_rec_s_calc,165.83,[Calculated],2,milestone-4-experiments/results/e2_campaign_burst/summary.json + milestone-4-experiments/results/e2_campaign_burst/kafka_lag.csv
+e2_campaign_burst,reconcile_final_kafka_lag,0,[Measured],2,milestone-4-experiments/results/e2_campaign_burst/reconciliation.json
+e2_campaign_burst,reconcile_sent_unique_ids,237850,[Measured],2,milestone-4-experiments/results/e2_campaign_burst/reconciliation.json
+e2_campaign_burst,reconcile_acked_valid_unique_ids,237850,[Measured],2,milestone-4-experiments/results/e2_campaign_burst/reconciliation.json
+e2_campaign_burst,reconcile_db_total_rows,237850,[Measured],2,milestone-4-experiments/results/e2_campaign_burst/reconciliation.json
+e2_campaign_burst,reconcile_lost_acknowledged_ids,0,[Measured],2,milestone-4-experiments/results/e2_campaign_burst/reconciliation.json
+e2_campaign_burst,reconcile_phantom_ids,0,[Measured],2,milestone-4-experiments/results/e2_campaign_burst/reconciliation.json
+e2_campaign_burst,reconcile_logical_duplicate_record_ids,0,[Measured],2,milestone-4-experiments/results/e2_campaign_burst/reconciliation.json
+e2_campaign_burst,reconcile_logical_duplicate_doses,0,[Measured],2,milestone-4-experiments/results/e2_campaign_burst/reconciliation.json
+e2_campaign_burst,reconcile_expected_rejects_unaccounted,0,[Measured],2,milestone-4-experiments/results/e2_campaign_burst/reconciliation.json
+e2_campaign_burst,max_vacc_lag,23600,[Measured],2,milestone-4-experiments/results/e2_campaign_burst/kafka_lag.csv
+e2_campaign_burst,end_vacc_lag,0,[Measured],2,milestone-4-experiments/results/e2_campaign_burst/kafka_lag.csv
+e2_campaign_burst,max_sensor_lag,0,[Measured],2,milestone-4-experiments/results/e2_campaign_burst/kafka_lag.csv
+e2_campaign_burst,end_sensor_lag,0,[Measured],2,milestone-4-experiments/results/e2_campaign_burst/kafka_lag.csv
+e2_campaign_burst,min_live_db_nodes,2,[Measured],2,milestone-4-experiments/results/e2_campaign_burst/kafka_lag.csv
+e2_campaign_burst,max_live_db_nodes,2,[Measured],2,milestone-4-experiments/results/e2_campaign_burst/kafka_lag.csv
+e2_campaign_burst,samples,222,[Measured],2,milestone-4-experiments/results/e2_campaign_burst/docker_stats.csv
+e2_campaign_burst,containers_seen,13,[Measured],2,milestone-4-experiments/results/e2_campaign_burst/docker_stats.csv
+e2_campaign_burst,peak_total_mem_mib,4791.3,[Measured],2,milestone-4-experiments/results/e2_campaign_burst/docker_stats.csv
+e2_campaign_burst,mean_total_mem_mib,4467.1,[Measured],2,milestone-4-experiments/results/e2_campaign_burst/docker_stats.csv
+e2_campaign_burst,peak_total_cpu_pct,451.6,[Measured],2,milestone-4-experiments/results/e2_campaign_burst/docker_stats.csv
+e2_campaign_burst,mean_total_cpu_pct,130.9,[Measured],2,milestone-4-experiments/results/e2_campaign_burst/docker_stats.csv
+e2_campaign_burst,db1_max_cpu_pct,18.73,[Measured],2,milestone-4-experiments/results/e2_campaign_burst/docker_stats.csv
+e2_campaign_burst,db2_max_cpu_pct,292.91,[Measured],2,milestone-4-experiments/results/e2_campaign_burst/docker_stats.csv
+e2_campaign_burst,db3_max_cpu_pct,132.51,[Measured],2,milestone-4-experiments/results/e2_campaign_burst/docker_stats.csv
+e2_campaign_burst,broker1_max_cpu_pct,115.93,[Measured],2,milestone-4-experiments/results/e2_campaign_burst/docker_stats.csv
+e2_campaign_burst,read_api_max_cpu_pct,17.89,[Measured],2,milestone-4-experiments/results/e2_campaign_burst/docker_stats.csv
+e2_campaign_burst,ingest2_max_cpu_pct,18.92,[Measured],2,milestone-4-experiments/results/e2_campaign_burst/docker_stats.csv
+e3_concurrent_users,duration_sec,600.3,[Measured],3,milestone-4-experiments/results/e3_concurrent_users/summary.json
+e3_concurrent_users,vacc_records_acked,36700,[Measured],3,milestone-4-experiments/results/e3_concurrent_users/summary.json
+e3_concurrent_users,d001_share_pct,20.12,[Measured],3,milestone-4-experiments/results/e3_concurrent_users/summary.json
+e3_concurrent_users,vacc_throughput_rec_s,61.14,[Measured],3,milestone-4-experiments/results/e3_concurrent_users/summary.json
+e3_concurrent_users,vacc_batches_ok,734,[Measured],3,milestone-4-experiments/results/e3_concurrent_users/summary.json
+e3_concurrent_users,vacc_batches_err,0,[Measured],3,milestone-4-experiments/results/e3_concurrent_users/summary.json
+e3_concurrent_users,vacc_batches_429,0,[Measured],3,milestone-4-experiments/results/e3_concurrent_users/summary.json
+e3_concurrent_users,vacc_total_retries,0,[Measured],3,milestone-4-experiments/results/e3_concurrent_users/summary.json
+e3_concurrent_users,error_rate_pct,0.0,[Measured],3,milestone-4-experiments/results/e3_concurrent_users/summary.json
+e3_concurrent_users,sensor_readings_acked,2995,[Measured],3,milestone-4-experiments/results/e3_concurrent_users/summary.json
+e3_concurrent_users,sensor_errors,0,[Measured],3,milestone-4-experiments/results/e3_concurrent_users/summary.json
+e3_concurrent_users,latency_p50_ms,33.02,[Measured],3,milestone-4-experiments/results/e3_concurrent_users/summary.json
+e3_concurrent_users,latency_p95_ms,104.03,[Measured],3,milestone-4-experiments/results/e3_concurrent_users/summary.json
+e3_concurrent_users,latency_p99_ms,258.85,[Measured],3,milestone-4-experiments/results/e3_concurrent_users/summary.json
+e3_concurrent_users,latency_max_ms,580.46,[Measured],3,milestone-4-experiments/results/e3_concurrent_users/summary.json
+e3_concurrent_users,read_vus,200,[Measured],3,milestone-4-experiments/results/e3_concurrent_users/e3_summary.json
+e3_concurrent_users,read_duration_sec,601.45,[Measured],3,milestone-4-experiments/results/e3_concurrent_users/e3_summary.json
+e3_concurrent_users,read_total_requests_ok,145230,[Measured],3,milestone-4-experiments/results/e3_concurrent_users/e3_summary.json
+e3_concurrent_users,read_total_errors,0,[Measured],3,milestone-4-experiments/results/e3_concurrent_users/e3_summary.json
+e3_concurrent_users,read_error_rate_pct,0.0,[Measured],3,milestone-4-experiments/results/e3_concurrent_users/e3_summary.json
+e3_concurrent_users,read_throughput_req_s,241.47,[Measured],3,milestone-4-experiments/results/e3_concurrent_users/e3_summary.json
+e3_concurrent_users,read_cache_hit_rate_pct,99.82,[Measured],3,milestone-4-experiments/results/e3_concurrent_users/e3_summary.json
+e3_concurrent_users,read_hot_summary_p95_ms,69.61,[Measured],3,milestone-4-experiments/results/e3_concurrent_users/e3_summary.json
+e3_concurrent_users,read_facility_query_p95_ms,88.62,[Measured],3,milestone-4-experiments/results/e3_concurrent_users/e3_summary.json
+e3_concurrent_users,read_latency_p50_ms,11.12,[Measured],3,milestone-4-experiments/results/e3_concurrent_users/e3_summary.json
+e3_concurrent_users,read_latency_p95_ms,75.6,[Measured],3,milestone-4-experiments/results/e3_concurrent_users/e3_summary.json
+e3_concurrent_users,read_latency_p99_ms,315.88,[Measured],3,milestone-4-experiments/results/e3_concurrent_users/e3_summary.json
+e3_concurrent_users,reconcile_final_kafka_lag,0,[Measured],3,milestone-4-experiments/results/e3_concurrent_users/reconciliation.json
+e3_concurrent_users,reconcile_sent_unique_ids,36700,[Measured],3,milestone-4-experiments/results/e3_concurrent_users/reconciliation.json
+e3_concurrent_users,reconcile_acked_valid_unique_ids,36700,[Measured],3,milestone-4-experiments/results/e3_concurrent_users/reconciliation.json
+e3_concurrent_users,reconcile_db_total_rows,36804,[Measured],3,milestone-4-experiments/results/e3_concurrent_users/reconciliation.json
+e3_concurrent_users,reconcile_lost_acknowledged_ids,0,[Measured],3,milestone-4-experiments/results/e3_concurrent_users/reconciliation.json
+e3_concurrent_users,reconcile_phantom_ids,0,[Measured],3,milestone-4-experiments/results/e3_concurrent_users/reconciliation.json
+e3_concurrent_users,reconcile_logical_duplicate_record_ids,0,[Measured],3,milestone-4-experiments/results/e3_concurrent_users/reconciliation.json
+e3_concurrent_users,reconcile_logical_duplicate_doses,0,[Measured],3,milestone-4-experiments/results/e3_concurrent_users/reconciliation.json
+e3_concurrent_users,reconcile_expected_rejects_unaccounted,0,[Measured],3,milestone-4-experiments/results/e3_concurrent_users/reconciliation.json
+e3_concurrent_users,reject_PROFILE_CONFLICT_SUPERSEDED,1,[Measured],3,milestone-4-experiments/results/e3_concurrent_users/reconciliation.json
+e3_concurrent_users,reject_SCHEMA_INVALID,1,[Measured],3,milestone-4-experiments/results/e3_concurrent_users/reconciliation.json
+e3_concurrent_users,reject_LOGICAL_DUPLICATE_DOSE,1,[Measured],3,milestone-4-experiments/results/e3_concurrent_users/reconciliation.json
+e3_concurrent_users,max_vacc_lag,365,[Measured],3,milestone-4-experiments/results/e3_concurrent_users/kafka_lag.csv
+e3_concurrent_users,end_vacc_lag,56,[Measured],3,milestone-4-experiments/results/e3_concurrent_users/kafka_lag.csv
+e3_concurrent_users,max_sensor_lag,8,[Measured],3,milestone-4-experiments/results/e3_concurrent_users/kafka_lag.csv
+e3_concurrent_users,end_sensor_lag,5,[Measured],3,milestone-4-experiments/results/e3_concurrent_users/kafka_lag.csv
+e3_concurrent_users,min_live_db_nodes,3,[Measured],3,milestone-4-experiments/results/e3_concurrent_users/kafka_lag.csv
+e3_concurrent_users,max_live_db_nodes,3,[Measured],3,milestone-4-experiments/results/e3_concurrent_users/kafka_lag.csv
+e3_concurrent_users,samples,51,[Measured],3,milestone-4-experiments/results/e3_concurrent_users/docker_stats.csv
+e3_concurrent_users,containers_seen,13,[Measured],3,milestone-4-experiments/results/e3_concurrent_users/docker_stats.csv
+e3_concurrent_users,peak_total_mem_mib,5100.6,[Measured],3,milestone-4-experiments/results/e3_concurrent_users/docker_stats.csv
+e3_concurrent_users,mean_total_mem_mib,5003.1,[Measured],3,milestone-4-experiments/results/e3_concurrent_users/docker_stats.csv
+e3_concurrent_users,peak_total_cpu_pct,518.8,[Measured],3,milestone-4-experiments/results/e3_concurrent_users/docker_stats.csv
+e3_concurrent_users,mean_total_cpu_pct,350.3,[Measured],3,milestone-4-experiments/results/e3_concurrent_users/docker_stats.csv
+e3_concurrent_users,db1_max_cpu_pct,258.89,[Measured],3,milestone-4-experiments/results/e3_concurrent_users/docker_stats.csv
+e3_concurrent_users,db2_max_cpu_pct,95.02,[Measured],3,milestone-4-experiments/results/e3_concurrent_users/docker_stats.csv
+e3_concurrent_users,db3_max_cpu_pct,65.8,[Measured],3,milestone-4-experiments/results/e3_concurrent_users/docker_stats.csv
+e3_concurrent_users,broker1_max_cpu_pct,119.28,[Measured],3,milestone-4-experiments/results/e3_concurrent_users/docker_stats.csv
+e3_concurrent_users,read_api_max_cpu_pct,76.77,[Measured],3,milestone-4-experiments/results/e3_concurrent_users/docker_stats.csv
+e3_concurrent_users,ingest2_max_cpu_pct,21.82,[Measured],3,milestone-4-experiments/results/e3_concurrent_users/docker_stats.csv
+e4_F1,duration_sec,720.1,[Measured],2->3,milestone-4-experiments/results/e4_F1/summary.json
+e4_F1,vacc_records_acked,44000,[Measured],2->3,milestone-4-experiments/results/e4_F1/summary.json
+e4_F1,d001_share_pct,19.98,[Measured],2->3,milestone-4-experiments/results/e4_F1/summary.json
+e4_F1,vacc_throughput_rec_s,61.1,[Measured],2->3,milestone-4-experiments/results/e4_F1/summary.json
+e4_F1,vacc_batches_ok,880,[Measured],2->3,milestone-4-experiments/results/e4_F1/summary.json
+e4_F1,vacc_batches_err,0,[Measured],2->3,milestone-4-experiments/results/e4_F1/summary.json
+e4_F1,vacc_batches_429,0,[Measured],2->3,milestone-4-experiments/results/e4_F1/summary.json
+e4_F1,vacc_total_retries,0,[Measured],2->3,milestone-4-experiments/results/e4_F1/summary.json
+e4_F1,error_rate_pct,0.0,[Measured],2->3,milestone-4-experiments/results/e4_F1/summary.json
+e4_F1,sensor_readings_acked,3590,[Measured],2->3,milestone-4-experiments/results/e4_F1/summary.json
+e4_F1,sensor_errors,0,[Measured],2->3,milestone-4-experiments/results/e4_F1/summary.json
+e4_F1,latency_p50_ms,34.19,[Measured],2->3,milestone-4-experiments/results/e4_F1/summary.json
+e4_F1,latency_p95_ms,50.78,[Measured],2->3,milestone-4-experiments/results/e4_F1/summary.json
+e4_F1,latency_p99_ms,71.71,[Measured],2->3,milestone-4-experiments/results/e4_F1/summary.json
+e4_F1,latency_max_ms,130.41,[Measured],2->3,milestone-4-experiments/results/e4_F1/summary.json
+e4_F1,reconcile_final_kafka_lag,0,[Measured],2->3,milestone-4-experiments/results/e4_F1/reconciliation.json
+e4_F1,reconcile_sent_unique_ids,44000,[Measured],2->3,milestone-4-experiments/results/e4_F1/reconciliation.json
+e4_F1,reconcile_acked_valid_unique_ids,44000,[Measured],2->3,milestone-4-experiments/results/e4_F1/reconciliation.json
+e4_F1,reconcile_db_total_rows,44000,[Measured],2->3,milestone-4-experiments/results/e4_F1/reconciliation.json
+e4_F1,reconcile_lost_acknowledged_ids,0,[Measured],2->3,milestone-4-experiments/results/e4_F1/reconciliation.json
+e4_F1,reconcile_phantom_ids,0,[Measured],2->3,milestone-4-experiments/results/e4_F1/reconciliation.json
+e4_F1,reconcile_logical_duplicate_record_ids,0,[Measured],2->3,milestone-4-experiments/results/e4_F1/reconciliation.json
+e4_F1,reconcile_logical_duplicate_doses,0,[Measured],2->3,milestone-4-experiments/results/e4_F1/reconciliation.json
+e4_F1,reconcile_expected_rejects_unaccounted,0,[Measured],2->3,milestone-4-experiments/results/e4_F1/reconciliation.json
+e4_F1,max_vacc_lag,694,[Measured],2->3,milestone-4-experiments/results/e4_F1/kafka_lag.csv
+e4_F1,end_vacc_lag,0,[Measured],2->3,milestone-4-experiments/results/e4_F1/kafka_lag.csv
+e4_F1,max_sensor_lag,30,[Measured],2->3,milestone-4-experiments/results/e4_F1/kafka_lag.csv
+e4_F1,end_sensor_lag,0,[Measured],2->3,milestone-4-experiments/results/e4_F1/kafka_lag.csv
+e4_F1,min_live_db_nodes,2,[Measured],2->3,milestone-4-experiments/results/e4_F1/kafka_lag.csv
+e4_F1,max_live_db_nodes,3,[Measured],2->3,milestone-4-experiments/results/e4_F1/kafka_lag.csv
+e4_F1,samples,62,[Measured],2->3,milestone-4-experiments/results/e4_F1/docker_stats.csv
+e4_F1,containers_seen,13,[Measured],2->3,milestone-4-experiments/results/e4_F1/docker_stats.csv
+e4_F1,peak_total_mem_mib,4626.4,[Measured],2->3,milestone-4-experiments/results/e4_F1/docker_stats.csv
+e4_F1,mean_total_mem_mib,4299.8,[Measured],2->3,milestone-4-experiments/results/e4_F1/docker_stats.csv
+e4_F1,peak_total_cpu_pct,277.1,[Measured],2->3,milestone-4-experiments/results/e4_F1/docker_stats.csv
+e4_F1,mean_total_cpu_pct,115.5,[Measured],2->3,milestone-4-experiments/results/e4_F1/docker_stats.csv
+e4_F1,db1_max_cpu_pct,105.79,[Measured],2->3,milestone-4-experiments/results/e4_F1/docker_stats.csv
+e4_F1,db2_max_cpu_pct,114.32,[Measured],2->3,milestone-4-experiments/results/e4_F1/docker_stats.csv
+e4_F1,db3_max_cpu_pct,107.19,[Measured],2->3,milestone-4-experiments/results/e4_F1/docker_stats.csv
+e4_F1,broker1_max_cpu_pct,82.83,[Measured],2->3,milestone-4-experiments/results/e4_F1/docker_stats.csv
+e4_F1,read_api_max_cpu_pct,12.35,[Measured],2->3,milestone-4-experiments/results/e4_F1/docker_stats.csv
+e4_F1,ingest2_max_cpu_pct,14.19,[Measured],2->3,milestone-4-experiments/results/e4_F1/docker_stats.csv
+e4_F1,fault_id,F1,[Measured],2->3,milestone-4-experiments/results/e4_F1/fault_timeline.json
+e4_F1,fault_hold_sec,120,[Measured],2->3,milestone-4-experiments/results/e4_F1/fault_timeline.json
+e4_F2,duration_sec,720.26,[Measured],2,milestone-4-experiments/results/e4_F2/summary.json
+e4_F2,vacc_records_acked,44000,[Measured],2,milestone-4-experiments/results/e4_F2/summary.json
+e4_F2,d001_share_pct,19.91,[Measured],2,milestone-4-experiments/results/e4_F2/summary.json
+e4_F2,vacc_throughput_rec_s,61.09,[Measured],2,milestone-4-experiments/results/e4_F2/summary.json
+e4_F2,vacc_batches_ok,880,[Measured],2,milestone-4-experiments/results/e4_F2/summary.json
+e4_F2,vacc_batches_err,0,[Measured],2,milestone-4-experiments/results/e4_F2/summary.json
+e4_F2,vacc_batches_429,0,[Measured],2,milestone-4-experiments/results/e4_F2/summary.json
+e4_F2,vacc_total_retries,0,[Measured],2,milestone-4-experiments/results/e4_F2/summary.json
+e4_F2,error_rate_pct,0.0,[Measured],2,milestone-4-experiments/results/e4_F2/summary.json
+e4_F2,sensor_readings_acked,3550,[Measured],2,milestone-4-experiments/results/e4_F2/summary.json
+e4_F2,sensor_errors,1,[Measured],2,milestone-4-experiments/results/e4_F2/summary.json
+e4_F2,latency_p50_ms,35.49,[Measured],2,milestone-4-experiments/results/e4_F2/summary.json
+e4_F2,latency_p95_ms,57.94,[Measured],2,milestone-4-experiments/results/e4_F2/summary.json
+e4_F2,latency_p99_ms,1344.1,[Measured],2,milestone-4-experiments/results/e4_F2/summary.json
+e4_F2,latency_max_ms,8705.95,[Measured],2,milestone-4-experiments/results/e4_F2/summary.json
+e4_F2,reconcile_final_kafka_lag,0,[Measured],2,milestone-4-experiments/results/e4_F2/reconciliation.json
+e4_F2,reconcile_sent_unique_ids,44000,[Measured],2,milestone-4-experiments/results/e4_F2/reconciliation.json
+e4_F2,reconcile_acked_valid_unique_ids,44000,[Measured],2,milestone-4-experiments/results/e4_F2/reconciliation.json
+e4_F2,reconcile_db_total_rows,44000,[Measured],2,milestone-4-experiments/results/e4_F2/reconciliation.json
+e4_F2,reconcile_lost_acknowledged_ids,0,[Measured],2,milestone-4-experiments/results/e4_F2/reconciliation.json
+e4_F2,reconcile_phantom_ids,0,[Measured],2,milestone-4-experiments/results/e4_F2/reconciliation.json
+e4_F2,reconcile_logical_duplicate_record_ids,0,[Measured],2,milestone-4-experiments/results/e4_F2/reconciliation.json
+e4_F2,reconcile_logical_duplicate_doses,0,[Measured],2,milestone-4-experiments/results/e4_F2/reconciliation.json
+e4_F2,reconcile_expected_rejects_unaccounted,0,[Measured],2,milestone-4-experiments/results/e4_F2/reconciliation.json
+e4_F2,max_vacc_lag,385,[Measured],2,milestone-4-experiments/results/e4_F2/kafka_lag.csv
+e4_F2,end_vacc_lag,0,[Measured],2,milestone-4-experiments/results/e4_F2/kafka_lag.csv
+e4_F2,max_sensor_lag,8,[Measured],2,milestone-4-experiments/results/e4_F2/kafka_lag.csv
+e4_F2,end_sensor_lag,0,[Measured],2,milestone-4-experiments/results/e4_F2/kafka_lag.csv
+e4_F2,min_live_db_nodes,2,[Measured],2,milestone-4-experiments/results/e4_F2/kafka_lag.csv
+e4_F2,max_live_db_nodes,2,[Measured],2,milestone-4-experiments/results/e4_F2/kafka_lag.csv
+e4_F2,samples,67,[Measured],2,milestone-4-experiments/results/e4_F2/docker_stats.csv
+e4_F2,containers_seen,13,[Measured],2,milestone-4-experiments/results/e4_F2/docker_stats.csv
+e4_F2,peak_total_mem_mib,4939.6,[Measured],2,milestone-4-experiments/results/e4_F2/docker_stats.csv
+e4_F2,mean_total_mem_mib,4637.9,[Measured],2,milestone-4-experiments/results/e4_F2/docker_stats.csv
+e4_F2,peak_total_cpu_pct,400.7,[Measured],2,milestone-4-experiments/results/e4_F2/docker_stats.csv
+e4_F2,mean_total_cpu_pct,108.1,[Measured],2,milestone-4-experiments/results/e4_F2/docker_stats.csv
+e4_F2,db1_max_cpu_pct,71.86,[Measured],2,milestone-4-experiments/results/e4_F2/docker_stats.csv
+e4_F2,db2_max_cpu_pct,205.11,[Measured],2,milestone-4-experiments/results/e4_F2/docker_stats.csv
+e4_F2,db3_max_cpu_pct,141.02,[Measured],2,milestone-4-experiments/results/e4_F2/docker_stats.csv
+e4_F2,broker1_max_cpu_pct,219.21,[Measured],2,milestone-4-experiments/results/e4_F2/docker_stats.csv
+e4_F2,read_api_max_cpu_pct,14.13,[Measured],2,milestone-4-experiments/results/e4_F2/docker_stats.csv
+e4_F2,ingest2_max_cpu_pct,198.64,[Measured],2,milestone-4-experiments/results/e4_F2/docker_stats.csv
+e4_F2,fault_id,F2,[Measured],2,milestone-4-experiments/results/e4_F2/fault_timeline.json
+e4_F2,fault_hold_sec,120,[Measured],2,milestone-4-experiments/results/e4_F2/fault_timeline.json
+e4_F5,duration_sec,720.33,[Measured],2,milestone-4-experiments/results/e4_F5/summary.json
+e4_F5,vacc_records_acked,44000,[Measured],2,milestone-4-experiments/results/e4_F5/summary.json
+e4_F5,d001_share_pct,20.02,[Measured],2,milestone-4-experiments/results/e4_F5/summary.json
+e4_F5,vacc_throughput_rec_s,61.08,[Measured],2,milestone-4-experiments/results/e4_F5/summary.json
+e4_F5,vacc_batches_ok,880,[Measured],2,milestone-4-experiments/results/e4_F5/summary.json
+e4_F5,vacc_batches_err,0,[Measured],2,milestone-4-experiments/results/e4_F5/summary.json
+e4_F5,vacc_batches_429,0,[Measured],2,milestone-4-experiments/results/e4_F5/summary.json
+e4_F5,vacc_total_retries,0,[Measured],2,milestone-4-experiments/results/e4_F5/summary.json
+e4_F5,error_rate_pct,0.0,[Measured],2,milestone-4-experiments/results/e4_F5/summary.json
+e4_F5,sensor_readings_acked,3590,[Measured],2,milestone-4-experiments/results/e4_F5/summary.json
+e4_F5,sensor_errors,0,[Measured],2,milestone-4-experiments/results/e4_F5/summary.json
+e4_F5,latency_p50_ms,33.33,[Measured],2,milestone-4-experiments/results/e4_F5/summary.json
+e4_F5,latency_p95_ms,46.97,[Measured],2,milestone-4-experiments/results/e4_F5/summary.json
+e4_F5,latency_p99_ms,59.71,[Measured],2,milestone-4-experiments/results/e4_F5/summary.json
+e4_F5,latency_max_ms,145.57,[Measured],2,milestone-4-experiments/results/e4_F5/summary.json
+e4_F5,reconcile_final_kafka_lag,0,[Measured],2,milestone-4-experiments/results/e4_F5/reconciliation.json
+e4_F5,reconcile_sent_unique_ids,44000,[Measured],2,milestone-4-experiments/results/e4_F5/reconciliation.json
+e4_F5,reconcile_acked_valid_unique_ids,44000,[Measured],2,milestone-4-experiments/results/e4_F5/reconciliation.json
+e4_F5,reconcile_db_total_rows,44000,[Measured],2,milestone-4-experiments/results/e4_F5/reconciliation.json
+e4_F5,reconcile_lost_acknowledged_ids,0,[Measured],2,milestone-4-experiments/results/e4_F5/reconciliation.json
+e4_F5,reconcile_phantom_ids,0,[Measured],2,milestone-4-experiments/results/e4_F5/reconciliation.json
+e4_F5,reconcile_logical_duplicate_record_ids,0,[Measured],2,milestone-4-experiments/results/e4_F5/reconciliation.json
+e4_F5,reconcile_logical_duplicate_doses,0,[Measured],2,milestone-4-experiments/results/e4_F5/reconciliation.json
+e4_F5,reconcile_expected_rejects_unaccounted,0,[Measured],2,milestone-4-experiments/results/e4_F5/reconciliation.json
+e4_F5,max_vacc_lag,96,[Measured],2,milestone-4-experiments/results/e4_F5/kafka_lag.csv
+e4_F5,end_vacc_lag,0,[Measured],2,milestone-4-experiments/results/e4_F5/kafka_lag.csv
+e4_F5,max_sensor_lag,9,[Measured],2,milestone-4-experiments/results/e4_F5/kafka_lag.csv
+e4_F5,end_sensor_lag,0,[Measured],2,milestone-4-experiments/results/e4_F5/kafka_lag.csv
+e4_F5,min_live_db_nodes,2,[Measured],2,milestone-4-experiments/results/e4_F5/kafka_lag.csv
+e4_F5,max_live_db_nodes,2,[Measured],2,milestone-4-experiments/results/e4_F5/kafka_lag.csv
+e4_F5,samples,67,[Measured],2,milestone-4-experiments/results/e4_F5/docker_stats.csv
+e4_F5,containers_seen,13,[Measured],2,milestone-4-experiments/results/e4_F5/docker_stats.csv
+e4_F5,peak_total_mem_mib,4880.9,[Measured],2,milestone-4-experiments/results/e4_F5/docker_stats.csv
+e4_F5,mean_total_mem_mib,4582.6,[Measured],2,milestone-4-experiments/results/e4_F5/docker_stats.csv
+e4_F5,peak_total_cpu_pct,173.5,[Measured],2,milestone-4-experiments/results/e4_F5/docker_stats.csv
+e4_F5,mean_total_cpu_pct,71.8,[Measured],2,milestone-4-experiments/results/e4_F5/docker_stats.csv
+e4_F5,db1_max_cpu_pct,51.7,[Measured],2,milestone-4-experiments/results/e4_F5/docker_stats.csv
+e4_F5,db2_max_cpu_pct,120.84,[Measured],2,milestone-4-experiments/results/e4_F5/docker_stats.csv
+e4_F5,db3_max_cpu_pct,34.34,[Measured],2,milestone-4-experiments/results/e4_F5/docker_stats.csv
+e4_F5,broker1_max_cpu_pct,26.27,[Measured],2,milestone-4-experiments/results/e4_F5/docker_stats.csv
+e4_F5,read_api_max_cpu_pct,7.54,[Measured],2,milestone-4-experiments/results/e4_F5/docker_stats.csv
+e4_F5,ingest2_max_cpu_pct,9.55,[Measured],2,milestone-4-experiments/results/e4_F5/docker_stats.csv
+e4_F5,fault_id,F5,[Measured],2,milestone-4-experiments/results/e4_F5/fault_timeline.json
+e4_F5,fault_hold_sec,120,[Measured],2,milestone-4-experiments/results/e4_F5/fault_timeline.json
+e5_planned_downtime,duration_sec,600.77,[Measured],3,milestone-4-experiments/results/e5_planned_downtime/summary.json
+e5_planned_downtime,vacc_records_acked,36700,[Measured],3,milestone-4-experiments/results/e5_planned_downtime/summary.json
+e5_planned_downtime,d001_share_pct,20.01,[Measured],3,milestone-4-experiments/results/e5_planned_downtime/summary.json
+e5_planned_downtime,vacc_throughput_rec_s,61.09,[Measured],3,milestone-4-experiments/results/e5_planned_downtime/summary.json
+e5_planned_downtime,vacc_batches_ok,734,[Measured],3,milestone-4-experiments/results/e5_planned_downtime/summary.json
+e5_planned_downtime,vacc_batches_err,0,[Measured],3,milestone-4-experiments/results/e5_planned_downtime/summary.json
+e5_planned_downtime,vacc_batches_429,0,[Measured],3,milestone-4-experiments/results/e5_planned_downtime/summary.json
+e5_planned_downtime,vacc_total_retries,0,[Measured],3,milestone-4-experiments/results/e5_planned_downtime/summary.json
+e5_planned_downtime,error_rate_pct,0.0,[Measured],3,milestone-4-experiments/results/e5_planned_downtime/summary.json
+e5_planned_downtime,sensor_readings_acked,2995,[Measured],3,milestone-4-experiments/results/e5_planned_downtime/summary.json
+e5_planned_downtime,sensor_errors,0,[Measured],3,milestone-4-experiments/results/e5_planned_downtime/summary.json
+e5_planned_downtime,latency_p50_ms,33.98,[Measured],3,milestone-4-experiments/results/e5_planned_downtime/summary.json
+e5_planned_downtime,latency_p95_ms,51.62,[Measured],3,milestone-4-experiments/results/e5_planned_downtime/summary.json
+e5_planned_downtime,latency_p99_ms,71.19,[Measured],3,milestone-4-experiments/results/e5_planned_downtime/summary.json
+e5_planned_downtime,latency_max_ms,1447.67,[Measured],3,milestone-4-experiments/results/e5_planned_downtime/summary.json
+e5_planned_downtime,reconcile_final_kafka_lag,0,[Measured],3,milestone-4-experiments/results/e5_planned_downtime/reconciliation.json
+e5_planned_downtime,reconcile_sent_unique_ids,36700,[Measured],3,milestone-4-experiments/results/e5_planned_downtime/reconciliation.json
+e5_planned_downtime,reconcile_acked_valid_unique_ids,36700,[Measured],3,milestone-4-experiments/results/e5_planned_downtime/reconciliation.json
+e5_planned_downtime,reconcile_db_total_rows,36700,[Measured],3,milestone-4-experiments/results/e5_planned_downtime/reconciliation.json
+e5_planned_downtime,reconcile_lost_acknowledged_ids,0,[Measured],3,milestone-4-experiments/results/e5_planned_downtime/reconciliation.json
+e5_planned_downtime,reconcile_phantom_ids,0,[Measured],3,milestone-4-experiments/results/e5_planned_downtime/reconciliation.json
+e5_planned_downtime,reconcile_logical_duplicate_record_ids,0,[Measured],3,milestone-4-experiments/results/e5_planned_downtime/reconciliation.json
+e5_planned_downtime,reconcile_logical_duplicate_doses,0,[Measured],3,milestone-4-experiments/results/e5_planned_downtime/reconciliation.json
+e5_planned_downtime,reconcile_expected_rejects_unaccounted,0,[Measured],3,milestone-4-experiments/results/e5_planned_downtime/reconciliation.json
+e5_planned_downtime,max_vacc_lag,126,[Measured],3,milestone-4-experiments/results/e5_planned_downtime/kafka_lag.csv
+e5_planned_downtime,end_vacc_lag,0,[Measured],3,milestone-4-experiments/results/e5_planned_downtime/kafka_lag.csv
+e5_planned_downtime,max_sensor_lag,8,[Measured],3,milestone-4-experiments/results/e5_planned_downtime/kafka_lag.csv
+e5_planned_downtime,end_sensor_lag,0,[Measured],3,milestone-4-experiments/results/e5_planned_downtime/kafka_lag.csv
+e5_planned_downtime,min_live_db_nodes,3,[Measured],3,milestone-4-experiments/results/e5_planned_downtime/kafka_lag.csv
+e5_planned_downtime,max_live_db_nodes,3,[Measured],3,milestone-4-experiments/results/e5_planned_downtime/kafka_lag.csv
+e5_planned_downtime,samples,51,[Measured],3,milestone-4-experiments/results/e5_planned_downtime/docker_stats.csv
+e5_planned_downtime,containers_seen,13,[Measured],3,milestone-4-experiments/results/e5_planned_downtime/docker_stats.csv
+e5_planned_downtime,peak_total_mem_mib,4864.7,[Measured],3,milestone-4-experiments/results/e5_planned_downtime/docker_stats.csv
+e5_planned_downtime,mean_total_mem_mib,4787.0,[Measured],3,milestone-4-experiments/results/e5_planned_downtime/docker_stats.csv
+e5_planned_downtime,peak_total_cpu_pct,252.3,[Measured],3,milestone-4-experiments/results/e5_planned_downtime/docker_stats.csv
+e5_planned_downtime,mean_total_cpu_pct,99.3,[Measured],3,milestone-4-experiments/results/e5_planned_downtime/docker_stats.csv
+e5_planned_downtime,db1_max_cpu_pct,146.18,[Measured],3,milestone-4-experiments/results/e5_planned_downtime/docker_stats.csv
+e5_planned_downtime,db2_max_cpu_pct,47.36,[Measured],3,milestone-4-experiments/results/e5_planned_downtime/docker_stats.csv
+e5_planned_downtime,db3_max_cpu_pct,40.98,[Measured],3,milestone-4-experiments/results/e5_planned_downtime/docker_stats.csv
+e5_planned_downtime,broker1_max_cpu_pct,15.68,[Measured],3,milestone-4-experiments/results/e5_planned_downtime/docker_stats.csv
+e5_planned_downtime,read_api_max_cpu_pct,9.18,[Measured],3,milestone-4-experiments/results/e5_planned_downtime/docker_stats.csv
+e5_planned_downtime,ingest2_max_cpu_pct,8.0,[Measured],3,milestone-4-experiments/results/e5_planned_downtime/docker_stats.csv
+e5_planned_downtime,rolling_duration_sec,600,[Measured],3,milestone-4-experiments/results/e5_planned_downtime/rolling_timeline.json
+e6_duplicates_conflicts,normal_batches,100,[Measured],3,milestone-4-experiments/results/e6_duplicates_conflicts/summary.json
+e6_duplicates_conflicts,resent_3pct,3,[Measured],3,milestone-4-experiments/results/e6_duplicates_conflicts/summary.json
+e6_duplicates_conflicts,replayed_500_times,3,[Measured],3,milestone-4-experiments/results/e6_duplicates_conflicts/summary.json
+e6_duplicates_conflicts,conflicting_children,100,[Measured],3,milestone-4-experiments/results/e6_duplicates_conflicts/summary.json
+e6_duplicates_conflicts,reconcile_final_kafka_lag,0,[Measured],3,milestone-4-experiments/results/e6_duplicates_conflicts/reconciliation.json
+e6_duplicates_conflicts,reconcile_sent_unique_ids,2700,[Measured],3,milestone-4-experiments/results/e6_duplicates_conflicts/reconciliation.json
+e6_duplicates_conflicts,reconcile_acked_valid_unique_ids,2700,[Measured],3,milestone-4-experiments/results/e6_duplicates_conflicts/reconciliation.json
+e6_duplicates_conflicts,reconcile_db_total_rows,2700,[Measured],3,milestone-4-experiments/results/e6_duplicates_conflicts/reconciliation.json
+e6_duplicates_conflicts,reconcile_lost_acknowledged_ids,0,[Measured],3,milestone-4-experiments/results/e6_duplicates_conflicts/reconciliation.json
+e6_duplicates_conflicts,reconcile_phantom_ids,0,[Measured],3,milestone-4-experiments/results/e6_duplicates_conflicts/reconciliation.json
+e6_duplicates_conflicts,reconcile_logical_duplicate_record_ids,0,[Measured],3,milestone-4-experiments/results/e6_duplicates_conflicts/reconciliation.json
+e6_duplicates_conflicts,reconcile_logical_duplicate_doses,0,[Measured],3,milestone-4-experiments/results/e6_duplicates_conflicts/reconciliation.json
+e6_duplicates_conflicts,reconcile_expected_rejects_unaccounted,0,[Measured],3,milestone-4-experiments/results/e6_duplicates_conflicts/reconciliation.json
+e6_duplicates_conflicts,e6_conflicts_checked,100,[Measured],3,milestone-4-experiments/results/e6_duplicates_conflicts/reconciliation.json
+e6_duplicates_conflicts,e6_conflicts_matched_policy,100,[Measured],3,milestone-4-experiments/results/e6_duplicates_conflicts/reconciliation.json
+e6_duplicates_conflicts,reject_PROFILE_CONFLICT_SUPERSEDED,100,[Measured],3,milestone-4-experiments/results/e6_duplicates_conflicts/reconciliation.json
+e6_duplicates_conflicts,max_vacc_lag,2440,[Measured],3,milestone-4-experiments/results/e6_duplicates_conflicts/kafka_lag.csv
+e6_duplicates_conflicts,end_vacc_lag,0,[Measured],3,milestone-4-experiments/results/e6_duplicates_conflicts/kafka_lag.csv
+e6_duplicates_conflicts,max_sensor_lag,0,[Measured],3,milestone-4-experiments/results/e6_duplicates_conflicts/kafka_lag.csv
+e6_duplicates_conflicts,end_sensor_lag,0,[Measured],3,milestone-4-experiments/results/e6_duplicates_conflicts/kafka_lag.csv
+e6_duplicates_conflicts,min_live_db_nodes,3,[Measured],3,milestone-4-experiments/results/e6_duplicates_conflicts/kafka_lag.csv
+e6_duplicates_conflicts,max_live_db_nodes,3,[Measured],3,milestone-4-experiments/results/e6_duplicates_conflicts/kafka_lag.csv
+e6_duplicates_conflicts,samples,3,[Measured],3,milestone-4-experiments/results/e6_duplicates_conflicts/docker_stats.csv
+e6_duplicates_conflicts,containers_seen,13,[Measured],3,milestone-4-experiments/results/e6_duplicates_conflicts/docker_stats.csv
+e6_duplicates_conflicts,peak_total_mem_mib,4813.1,[Measured],3,milestone-4-experiments/results/e6_duplicates_conflicts/docker_stats.csv
+e6_duplicates_conflicts,mean_total_mem_mib,4764.5,[Measured],3,milestone-4-experiments/results/e6_duplicates_conflicts/docker_stats.csv
+e6_duplicates_conflicts,peak_total_cpu_pct,366.7,[Measured],3,milestone-4-experiments/results/e6_duplicates_conflicts/docker_stats.csv
+e6_duplicates_conflicts,mean_total_cpu_pct,261.9,[Measured],3,milestone-4-experiments/results/e6_duplicates_conflicts/docker_stats.csv
+e6_duplicates_conflicts,db1_max_cpu_pct,154.11,[Measured],3,milestone-4-experiments/results/e6_duplicates_conflicts/docker_stats.csv
+e6_duplicates_conflicts,db2_max_cpu_pct,39.49,[Measured],3,milestone-4-experiments/results/e6_duplicates_conflicts/docker_stats.csv
+e6_duplicates_conflicts,db3_max_cpu_pct,56.37,[Measured],3,milestone-4-experiments/results/e6_duplicates_conflicts/docker_stats.csv
+e6_duplicates_conflicts,broker1_max_cpu_pct,129.03,[Measured],3,milestone-4-experiments/results/e6_duplicates_conflicts/docker_stats.csv
+e6_duplicates_conflicts,read_api_max_cpu_pct,6.23,[Measured],3,milestone-4-experiments/results/e6_duplicates_conflicts/docker_stats.csv
+e6_duplicates_conflicts,ingest2_max_cpu_pct,1.83,[Measured],3,milestone-4-experiments/results/e6_duplicates_conflicts/docker_stats.csv
+live_presentation,duration_sec,3600.94,[Measured],NOT_RECORDED,milestone-4-experiments/results/live_presentation/summary.json
+live_presentation,vacc_records_acked,220000,[Measured],NOT_RECORDED,milestone-4-experiments/results/live_presentation/summary.json
+live_presentation,d001_share_pct,19.94,[Measured],NOT_RECORDED,milestone-4-experiments/results/live_presentation/summary.json
+live_presentation,vacc_throughput_rec_s,61.1,[Measured],NOT_RECORDED,milestone-4-experiments/results/live_presentation/summary.json
+live_presentation,vacc_batches_ok,4400,[Measured],NOT_RECORDED,milestone-4-experiments/results/live_presentation/summary.json
+live_presentation,vacc_batches_err,0,[Measured],NOT_RECORDED,milestone-4-experiments/results/live_presentation/summary.json
+live_presentation,vacc_batches_429,0,[Measured],NOT_RECORDED,milestone-4-experiments/results/live_presentation/summary.json
+live_presentation,vacc_total_retries,0,[Measured],NOT_RECORDED,milestone-4-experiments/results/live_presentation/summary.json
+live_presentation,error_rate_pct,0.0,[Measured],NOT_RECORDED,milestone-4-experiments/results/live_presentation/summary.json
+live_presentation,sensor_readings_acked,17945,[Measured],NOT_RECORDED,milestone-4-experiments/results/live_presentation/summary.json
+live_presentation,sensor_errors,0,[Measured],NOT_RECORDED,milestone-4-experiments/results/live_presentation/summary.json
+live_presentation,latency_p50_ms,35.38,[Measured],NOT_RECORDED,milestone-4-experiments/results/live_presentation/summary.json
+live_presentation,latency_p95_ms,61.84,[Measured],NOT_RECORDED,milestone-4-experiments/results/live_presentation/summary.json
+live_presentation,latency_p99_ms,148.26,[Measured],NOT_RECORDED,milestone-4-experiments/results/live_presentation/summary.json
+live_presentation,latency_max_ms,1280.78,[Measured],NOT_RECORDED,milestone-4-experiments/results/live_presentation/summary.json
+live_spike,duration_sec,45.13,[Measured],NOT_RECORDED,milestone-4-experiments/results/live_spike/summary.json
+live_spike,vacc_records_acked,13750,[Measured],NOT_RECORDED,milestone-4-experiments/results/live_spike/summary.json
+live_spike,d001_share_pct,20.29,[Measured],NOT_RECORDED,milestone-4-experiments/results/live_spike/summary.json
+live_spike,vacc_throughput_rec_s,304.7,[Measured],NOT_RECORDED,milestone-4-experiments/results/live_spike/summary.json
+live_spike,vacc_batches_ok,275,[Measured],NOT_RECORDED,milestone-4-experiments/results/live_spike/summary.json
+live_spike,vacc_batches_err,0,[Measured],NOT_RECORDED,milestone-4-experiments/results/live_spike/summary.json
+live_spike,vacc_batches_429,0,[Measured],NOT_RECORDED,milestone-4-experiments/results/live_spike/summary.json
+live_spike,vacc_total_retries,0,[Measured],NOT_RECORDED,milestone-4-experiments/results/live_spike/summary.json
+live_spike,error_rate_pct,0.0,[Measured],NOT_RECORDED,milestone-4-experiments/results/live_spike/summary.json
+live_spike,sensor_readings_acked,1170,[Measured],NOT_RECORDED,milestone-4-experiments/results/live_spike/summary.json
+live_spike,sensor_errors,0,[Measured],NOT_RECORDED,milestone-4-experiments/results/live_spike/summary.json
+live_spike,latency_p50_ms,33.61,[Measured],NOT_RECORDED,milestone-4-experiments/results/live_spike/summary.json
+live_spike,latency_p95_ms,93.71,[Measured],NOT_RECORDED,milestone-4-experiments/results/live_spike/summary.json
+live_spike,latency_p99_ms,290.07,[Measured],NOT_RECORDED,milestone-4-experiments/results/live_spike/summary.json
+live_spike,latency_max_ms,449.26,[Measured],NOT_RECORDED,milestone-4-experiments/results/live_spike/summary.json
+opt_e2_step3x,duration_sec,300.01,[Measured],3,milestone-4-experiments/results/opt_e2_step3x/summary.json
+opt_e2_step3x,records_acked,73350,[Measured],3,milestone-4-experiments/results/opt_e2_step3x/summary.json
+opt_e2_step3x,achieved_rec_s,244.49,[Measured],3,milestone-4-experiments/results/opt_e2_step3x/summary.json
+opt_e2_step3x,p50_ms,32.69,[Measured],3,milestone-4-experiments/results/opt_e2_step3x/summary.json
+opt_e2_step3x,p95_ms,69.64,[Measured],3,milestone-4-experiments/results/opt_e2_step3x/summary.json
+opt_e2_step3x,p99_ms,150.91,[Measured],3,milestone-4-experiments/results/opt_e2_step3x/summary.json
+opt_e2_step3x,shed_429,0,[Measured],3,milestone-4-experiments/results/opt_e2_step3x/summary.json
+opt_e2_step3x,errors,0,[Measured],3,milestone-4-experiments/results/opt_e2_step3x/summary.json
+opt_e2_step3x,sink_drain_rec_s_calc,174.93,[Calculated],3,milestone-4-experiments/results/opt_e2_step3x/summary.json + milestone-4-experiments/results/opt_e2_step3x/kafka_lag.csv
+opt_e2_step3x,reconcile_final_kafka_lag,0,[Measured],3,milestone-4-experiments/results/opt_e2_step3x/reconciliation.json
+opt_e2_step3x,reconcile_sent_unique_ids,73350,[Measured],3,milestone-4-experiments/results/opt_e2_step3x/reconciliation.json
+opt_e2_step3x,reconcile_acked_valid_unique_ids,73350,[Measured],3,milestone-4-experiments/results/opt_e2_step3x/reconciliation.json
+opt_e2_step3x,reconcile_db_total_rows,73350,[Measured],3,milestone-4-experiments/results/opt_e2_step3x/reconciliation.json
+opt_e2_step3x,reconcile_lost_acknowledged_ids,0,[Measured],3,milestone-4-experiments/results/opt_e2_step3x/reconciliation.json
+opt_e2_step3x,reconcile_phantom_ids,0,[Measured],3,milestone-4-experiments/results/opt_e2_step3x/reconciliation.json
+opt_e2_step3x,reconcile_logical_duplicate_record_ids,0,[Measured],3,milestone-4-experiments/results/opt_e2_step3x/reconciliation.json
+opt_e2_step3x,reconcile_logical_duplicate_doses,0,[Measured],3,milestone-4-experiments/results/opt_e2_step3x/reconciliation.json
+opt_e2_step3x,reconcile_expected_rejects_unaccounted,0,[Measured],3,milestone-4-experiments/results/opt_e2_step3x/reconciliation.json
+opt_e2_step3x,max_vacc_lag,20868,[Measured],3,milestone-4-experiments/results/opt_e2_step3x/kafka_lag.csv
+opt_e2_step3x,end_vacc_lag,0,[Measured],3,milestone-4-experiments/results/opt_e2_step3x/kafka_lag.csv
+opt_e2_step3x,max_sensor_lag,0,[Measured],3,milestone-4-experiments/results/opt_e2_step3x/kafka_lag.csv
+opt_e2_step3x,end_sensor_lag,0,[Measured],3,milestone-4-experiments/results/opt_e2_step3x/kafka_lag.csv
+opt_e2_step3x,min_live_db_nodes,3,[Measured],3,milestone-4-experiments/results/opt_e2_step3x/kafka_lag.csv
+opt_e2_step3x,max_live_db_nodes,3,[Measured],3,milestone-4-experiments/results/opt_e2_step3x/kafka_lag.csv
+opt_e2_step3x,samples,32,[Measured],3,milestone-4-experiments/results/opt_e2_step3x/docker_stats.csv
+opt_e2_step3x,containers_seen,13,[Measured],3,milestone-4-experiments/results/opt_e2_step3x/docker_stats.csv
+opt_e2_step3x,peak_total_mem_mib,4880.9,[Measured],3,milestone-4-experiments/results/opt_e2_step3x/docker_stats.csv
+opt_e2_step3x,mean_total_mem_mib,4731.7,[Measured],3,milestone-4-experiments/results/opt_e2_step3x/docker_stats.csv
+opt_e2_step3x,peak_total_cpu_pct,614.0,[Measured],3,milestone-4-experiments/results/opt_e2_step3x/docker_stats.csv
+opt_e2_step3x,mean_total_cpu_pct,384.0,[Measured],3,milestone-4-experiments/results/opt_e2_step3x/docker_stats.csv
+opt_e2_step3x,db1_max_cpu_pct,182.77,[Measured],3,milestone-4-experiments/results/opt_e2_step3x/docker_stats.csv
+opt_e2_step3x,db2_max_cpu_pct,331.34,[Measured],3,milestone-4-experiments/results/opt_e2_step3x/docker_stats.csv
+opt_e2_step3x,db3_max_cpu_pct,153.57,[Measured],3,milestone-4-experiments/results/opt_e2_step3x/docker_stats.csv
+opt_e2_step3x,broker1_max_cpu_pct,121.34,[Measured],3,milestone-4-experiments/results/opt_e2_step3x/docker_stats.csv
+opt_e2_step3x,read_api_max_cpu_pct,35.17,[Measured],3,milestone-4-experiments/results/opt_e2_step3x/docker_stats.csv
+opt_e2_step3x,ingest2_max_cpu_pct,40.99,[Measured],3,milestone-4-experiments/results/opt_e2_step3x/docker_stats.csv
+opt_e6_regression,normal_batches,100,[Measured],NOT_RECORDED,milestone-4-experiments/results/opt_e6_regression/summary.json
+opt_e6_regression,resent_3pct,3,[Measured],NOT_RECORDED,milestone-4-experiments/results/opt_e6_regression/summary.json
+opt_e6_regression,replayed_500_times,3,[Measured],NOT_RECORDED,milestone-4-experiments/results/opt_e6_regression/summary.json
+opt_e6_regression,conflicting_children,100,[Measured],NOT_RECORDED,milestone-4-experiments/results/opt_e6_regression/summary.json
+opt_e6_regression,reconcile_final_kafka_lag,0,[Measured],NOT_RECORDED,milestone-4-experiments/results/opt_e6_regression/reconciliation.json
+opt_e6_regression,reconcile_sent_unique_ids,2700,[Measured],NOT_RECORDED,milestone-4-experiments/results/opt_e6_regression/reconciliation.json
+opt_e6_regression,reconcile_acked_valid_unique_ids,2700,[Measured],NOT_RECORDED,milestone-4-experiments/results/opt_e6_regression/reconciliation.json
+opt_e6_regression,reconcile_db_total_rows,2700,[Measured],NOT_RECORDED,milestone-4-experiments/results/opt_e6_regression/reconciliation.json
+opt_e6_regression,reconcile_lost_acknowledged_ids,0,[Measured],NOT_RECORDED,milestone-4-experiments/results/opt_e6_regression/reconciliation.json
+opt_e6_regression,reconcile_phantom_ids,0,[Measured],NOT_RECORDED,milestone-4-experiments/results/opt_e6_regression/reconciliation.json
+opt_e6_regression,reconcile_logical_duplicate_record_ids,0,[Measured],NOT_RECORDED,milestone-4-experiments/results/opt_e6_regression/reconciliation.json
+opt_e6_regression,reconcile_logical_duplicate_doses,0,[Measured],NOT_RECORDED,milestone-4-experiments/results/opt_e6_regression/reconciliation.json
+opt_e6_regression,reconcile_expected_rejects_unaccounted,0,[Measured],NOT_RECORDED,milestone-4-experiments/results/opt_e6_regression/reconciliation.json
+opt_e6_regression,e6_conflicts_checked,100,[Measured],NOT_RECORDED,milestone-4-experiments/results/opt_e6_regression/reconciliation.json
+opt_e6_regression,e6_conflicts_matched_policy,100,[Measured],NOT_RECORDED,milestone-4-experiments/results/opt_e6_regression/reconciliation.json
+opt_e6_regression,reject_PROFILE_CONFLICT_SUPERSEDED,100,[Measured],NOT_RECORDED,milestone-4-experiments/results/opt_e6_regression/reconciliation.json
+e1_aggregate,throughput_mean_rec_s,61.11,[Calculated],3,milestone-4-experiments/results/e1_run{1..3}/summary.json
+e1_aggregate,p95_mean_ms,52.92,[Calculated],3,milestone-4-experiments/results/e1_run{1..3}/summary.json
+opt_vs_e2,peak_lag_pct_change,-11.58,[Calculated],2 vs 3,"milestone-4-experiments/results/{e2_campaign_burst,opt_e2_step3x}/kafka_lag.csv"
+opt_vs_e2,drain_rate_before_rec_s,165.83,[Calculated],2,"milestone-4-experiments/results/e2_campaign_burst/{summary.json,kafka_lag.csv}"
+opt_vs_e2,drain_rate_after_rec_s,174.93,[Calculated],3,"milestone-4-experiments/results/opt_e2_step3x/{summary.json,kafka_lag.csv}"
+opt_vs_e2,drain_rate_pct_change,5.49,[Calculated],2 vs 3,"milestone-4-experiments/results/{e2_campaign_burst,opt_e2_step3x}"
+totals,official_m4_e1_e6_d1_unique_vacc_records,556070,[Calculated],2..3,"milestone-4-experiments/results/{d1,e1*,e2*,e3*,e4*,e5*,e6*}/reconciliation.json"
+totals,opt_e2_and_e6_unique_vacc_records,76050,[Calculated],3 / NOT_RECORDED,"milestone-4-experiments/results/{opt_e2_step3x,opt_e6_regression}/reconciliation.json"
+totals,live_dec2_acked_vacc_records,233750,[Calculated],NOT_RECORDED,"milestone-4-experiments/results/{live_presentation,live_spike}/summary.json"
+m3_live_demo,reconcile_final_kafka_lag,0,[Measured],NOT_RECORDED,milestone-3-prototype/data/live_demo/reconciliation.json
+m3_live_demo,reconcile_sent_unique_ids,106,[Measured],NOT_RECORDED,milestone-3-prototype/data/live_demo/reconciliation.json
+m3_live_demo,reconcile_acked_valid_unique_ids,104,[Measured],NOT_RECORDED,milestone-3-prototype/data/live_demo/reconciliation.json
+m3_live_demo,reconcile_db_total_rows,104,[Measured],NOT_RECORDED,milestone-3-prototype/data/live_demo/reconciliation.json
+m3_live_demo,reconcile_lost_acknowledged_ids,0,[Measured],NOT_RECORDED,milestone-3-prototype/data/live_demo/reconciliation.json
+m3_live_demo,reconcile_phantom_ids,0,[Measured],NOT_RECORDED,milestone-3-prototype/data/live_demo/reconciliation.json
+m3_live_demo,reconcile_logical_duplicate_doses,0,[Measured],NOT_RECORDED,milestone-3-prototype/data/live_demo/reconciliation.json
+inspection_2026_12_06,running_containers,16,[Measured],3,milestone-5-rebuild/00-ledger/inspection/docker_stats.txt
+inspection_2026_12_06,total_mem_mib,4335.36,[Calculated],3,milestone-5-rebuild/00-ledger/inspection/docker_stats.txt
+s15_opt_e6_regression,normal_batches,100,"[Measured, supplementary re-run, 2026-12-06, 3 live DB nodes]",3,milestone-5-rebuild/00-ledger/rerun/run1_opt_e6_regression/summary.json
+s15_opt_e6_regression,resent_3pct,3,"[Measured, supplementary re-run, 2026-12-06, 3 live DB nodes]",3,milestone-5-rebuild/00-ledger/rerun/run1_opt_e6_regression/summary.json
+s15_opt_e6_regression,replayed_500_times,3,"[Measured, supplementary re-run, 2026-12-06, 3 live DB nodes]",3,milestone-5-rebuild/00-ledger/rerun/run1_opt_e6_regression/summary.json
+s15_opt_e6_regression,conflicting_children,100,"[Measured, supplementary re-run, 2026-12-06, 3 live DB nodes]",3,milestone-5-rebuild/00-ledger/rerun/run1_opt_e6_regression/summary.json
+s15_opt_e6_regression,reconcile_final_kafka_lag,0,"[Measured, supplementary re-run, 2026-12-06, 3 live DB nodes]",3,milestone-5-rebuild/00-ledger/rerun/run1_opt_e6_regression/reconciliation.json
+s15_opt_e6_regression,reconcile_sent_unique_ids,2700,"[Measured, supplementary re-run, 2026-12-06, 3 live DB nodes]",3,milestone-5-rebuild/00-ledger/rerun/run1_opt_e6_regression/reconciliation.json
+s15_opt_e6_regression,reconcile_acked_valid_unique_ids,2700,"[Measured, supplementary re-run, 2026-12-06, 3 live DB nodes]",3,milestone-5-rebuild/00-ledger/rerun/run1_opt_e6_regression/reconciliation.json
+s15_opt_e6_regression,reconcile_db_total_rows,2700,"[Measured, supplementary re-run, 2026-12-06, 3 live DB nodes]",3,milestone-5-rebuild/00-ledger/rerun/run1_opt_e6_regression/reconciliation.json
+s15_opt_e6_regression,reconcile_lost_acknowledged_ids,0,"[Measured, supplementary re-run, 2026-12-06, 3 live DB nodes]",3,milestone-5-rebuild/00-ledger/rerun/run1_opt_e6_regression/reconciliation.json
+s15_opt_e6_regression,reconcile_phantom_ids,0,"[Measured, supplementary re-run, 2026-12-06, 3 live DB nodes]",3,milestone-5-rebuild/00-ledger/rerun/run1_opt_e6_regression/reconciliation.json
+s15_opt_e6_regression,reconcile_logical_duplicate_record_ids,0,"[Measured, supplementary re-run, 2026-12-06, 3 live DB nodes]",3,milestone-5-rebuild/00-ledger/rerun/run1_opt_e6_regression/reconciliation.json
+s15_opt_e6_regression,reconcile_logical_duplicate_doses,0,"[Measured, supplementary re-run, 2026-12-06, 3 live DB nodes]",3,milestone-5-rebuild/00-ledger/rerun/run1_opt_e6_regression/reconciliation.json
+s15_opt_e6_regression,reconcile_expected_rejects_unaccounted,0,"[Measured, supplementary re-run, 2026-12-06, 3 live DB nodes]",3,milestone-5-rebuild/00-ledger/rerun/run1_opt_e6_regression/reconciliation.json
+s15_opt_e6_regression,e6_conflicts_checked,100,"[Measured, supplementary re-run, 2026-12-06, 3 live DB nodes]",3,milestone-5-rebuild/00-ledger/rerun/run1_opt_e6_regression/reconciliation.json
+s15_opt_e6_regression,e6_conflicts_matched_policy,100,"[Measured, supplementary re-run, 2026-12-06, 3 live DB nodes]",3,milestone-5-rebuild/00-ledger/rerun/run1_opt_e6_regression/reconciliation.json
+s15_opt_e6_regression,reject_PROFILE_CONFLICT_SUPERSEDED,100,"[Measured, supplementary re-run, 2026-12-06, 3 live DB nodes]",3,milestone-5-rebuild/00-ledger/rerun/run1_opt_e6_regression/reconciliation.json
+s15_opt_e2_step3x,duration_sec,300.01,"[Measured, supplementary re-run, 2026-12-06, 3 live DB nodes]",3,milestone-5-rebuild/00-ledger/rerun/run1_opt_e2_step3x/summary.json
+s15_opt_e2_step3x,records_acked,73350,"[Measured, supplementary re-run, 2026-12-06, 3 live DB nodes]",3,milestone-5-rebuild/00-ledger/rerun/run1_opt_e2_step3x/summary.json
+s15_opt_e2_step3x,achieved_rec_s,244.49,"[Measured, supplementary re-run, 2026-12-06, 3 live DB nodes]",3,milestone-5-rebuild/00-ledger/rerun/run1_opt_e2_step3x/summary.json
+s15_opt_e2_step3x,p50_ms,29.45,"[Measured, supplementary re-run, 2026-12-06, 3 live DB nodes]",3,milestone-5-rebuild/00-ledger/rerun/run1_opt_e2_step3x/summary.json
+s15_opt_e2_step3x,p95_ms,38.62,"[Measured, supplementary re-run, 2026-12-06, 3 live DB nodes]",3,milestone-5-rebuild/00-ledger/rerun/run1_opt_e2_step3x/summary.json
+s15_opt_e2_step3x,p99_ms,49.66,"[Measured, supplementary re-run, 2026-12-06, 3 live DB nodes]",3,milestone-5-rebuild/00-ledger/rerun/run1_opt_e2_step3x/summary.json
+s15_opt_e2_step3x,shed_429,0,"[Measured, supplementary re-run, 2026-12-06, 3 live DB nodes]",3,milestone-5-rebuild/00-ledger/rerun/run1_opt_e2_step3x/summary.json
+s15_opt_e2_step3x,errors,0,"[Measured, supplementary re-run, 2026-12-06, 3 live DB nodes]",3,milestone-5-rebuild/00-ledger/rerun/run1_opt_e2_step3x/summary.json
+s15_opt_e2_step3x,reconcile_final_kafka_lag,0,"[Measured, supplementary re-run, 2026-12-06, 3 live DB nodes]",3,milestone-5-rebuild/00-ledger/rerun/run1_opt_e2_step3x/reconciliation.json
+s15_opt_e2_step3x,reconcile_sent_unique_ids,73350,"[Measured, supplementary re-run, 2026-12-06, 3 live DB nodes]",3,milestone-5-rebuild/00-ledger/rerun/run1_opt_e2_step3x/reconciliation.json
+s15_opt_e2_step3x,reconcile_acked_valid_unique_ids,73350,"[Measured, supplementary re-run, 2026-12-06, 3 live DB nodes]",3,milestone-5-rebuild/00-ledger/rerun/run1_opt_e2_step3x/reconciliation.json
+s15_opt_e2_step3x,reconcile_db_total_rows,73350,"[Measured, supplementary re-run, 2026-12-06, 3 live DB nodes]",3,milestone-5-rebuild/00-ledger/rerun/run1_opt_e2_step3x/reconciliation.json
+s15_opt_e2_step3x,reconcile_lost_acknowledged_ids,0,"[Measured, supplementary re-run, 2026-12-06, 3 live DB nodes]",3,milestone-5-rebuild/00-ledger/rerun/run1_opt_e2_step3x/reconciliation.json
+s15_opt_e2_step3x,reconcile_phantom_ids,0,"[Measured, supplementary re-run, 2026-12-06, 3 live DB nodes]",3,milestone-5-rebuild/00-ledger/rerun/run1_opt_e2_step3x/reconciliation.json
+s15_opt_e2_step3x,reconcile_logical_duplicate_record_ids,0,"[Measured, supplementary re-run, 2026-12-06, 3 live DB nodes]",3,milestone-5-rebuild/00-ledger/rerun/run1_opt_e2_step3x/reconciliation.json
+s15_opt_e2_step3x,reconcile_logical_duplicate_doses,0,"[Measured, supplementary re-run, 2026-12-06, 3 live DB nodes]",3,milestone-5-rebuild/00-ledger/rerun/run1_opt_e2_step3x/reconciliation.json
+s15_opt_e2_step3x,reconcile_expected_rejects_unaccounted,0,"[Measured, supplementary re-run, 2026-12-06, 3 live DB nodes]",3,milestone-5-rebuild/00-ledger/rerun/run1_opt_e2_step3x/reconciliation.json
+s15_opt_e2_step3x,max_vacc_lag,164,"[Measured, supplementary re-run, 2026-12-06, 3 live DB nodes]",3,milestone-5-rebuild/00-ledger/rerun/run1_opt_e2_step3x/kafka_lag.csv
+s15_opt_e2_step3x,end_vacc_lag,32,"[Measured, supplementary re-run, 2026-12-06, 3 live DB nodes]",3,milestone-5-rebuild/00-ledger/rerun/run1_opt_e2_step3x/kafka_lag.csv
+s15_opt_e2_step3x,max_sensor_lag,0,"[Measured, supplementary re-run, 2026-12-06, 3 live DB nodes]",3,milestone-5-rebuild/00-ledger/rerun/run1_opt_e2_step3x/kafka_lag.csv
+s15_opt_e2_step3x,end_sensor_lag,0,"[Measured, supplementary re-run, 2026-12-06, 3 live DB nodes]",3,milestone-5-rebuild/00-ledger/rerun/run1_opt_e2_step3x/kafka_lag.csv
+s15_opt_e2_step3x,min_live_db_nodes,3,"[Measured, supplementary re-run, 2026-12-06, 3 live DB nodes]",3,milestone-5-rebuild/00-ledger/rerun/run1_opt_e2_step3x/kafka_lag.csv
+s15_opt_e2_step3x,max_live_db_nodes,3,"[Measured, supplementary re-run, 2026-12-06, 3 live DB nodes]",3,milestone-5-rebuild/00-ledger/rerun/run1_opt_e2_step3x/kafka_lag.csv
+s15_opt_e2_step3x,samples,26,"[Measured, supplementary re-run, 2026-12-06, 3 live DB nodes]",3,milestone-5-rebuild/00-ledger/rerun/run1_opt_e2_step3x/docker_stats.csv
+s15_opt_e2_step3x,containers_seen,13,"[Measured, supplementary re-run, 2026-12-06, 3 live DB nodes]",3,milestone-5-rebuild/00-ledger/rerun/run1_opt_e2_step3x/docker_stats.csv
+s15_opt_e2_step3x,peak_total_mem_mib,4290.9,"[Measured, supplementary re-run, 2026-12-06, 3 live DB nodes]",3,milestone-5-rebuild/00-ledger/rerun/run1_opt_e2_step3x/docker_stats.csv
+s15_opt_e2_step3x,mean_total_mem_mib,4056.5,"[Measured, supplementary re-run, 2026-12-06, 3 live DB nodes]",3,milestone-5-rebuild/00-ledger/rerun/run1_opt_e2_step3x/docker_stats.csv
+s15_opt_e2_step3x,peak_total_cpu_pct,313.9,"[Measured, supplementary re-run, 2026-12-06, 3 live DB nodes]",3,milestone-5-rebuild/00-ledger/rerun/run1_opt_e2_step3x/docker_stats.csv
+s15_opt_e2_step3x,mean_total_cpu_pct,195.7,"[Measured, supplementary re-run, 2026-12-06, 3 live DB nodes]",3,milestone-5-rebuild/00-ledger/rerun/run1_opt_e2_step3x/docker_stats.csv
+s15_opt_e2_step3x,db1_max_cpu_pct,168.21,"[Measured, supplementary re-run, 2026-12-06, 3 live DB nodes]",3,milestone-5-rebuild/00-ledger/rerun/run1_opt_e2_step3x/docker_stats.csv
+s15_opt_e2_step3x,db2_max_cpu_pct,82.43,"[Measured, supplementary re-run, 2026-12-06, 3 live DB nodes]",3,milestone-5-rebuild/00-ledger/rerun/run1_opt_e2_step3x/docker_stats.csv
+s15_opt_e2_step3x,db3_max_cpu_pct,63.58,"[Measured, supplementary re-run, 2026-12-06, 3 live DB nodes]",3,milestone-5-rebuild/00-ledger/rerun/run1_opt_e2_step3x/docker_stats.csv
+s15_opt_e2_step3x,broker1_max_cpu_pct,131.23,"[Measured, supplementary re-run, 2026-12-06, 3 live DB nodes]",3,milestone-5-rebuild/00-ledger/rerun/run1_opt_e2_step3x/docker_stats.csv
+s15_opt_e2_step3x,read_api_max_cpu_pct,6.82,"[Measured, supplementary re-run, 2026-12-06, 3 live DB nodes]",3,milestone-5-rebuild/00-ledger/rerun/run1_opt_e2_step3x/docker_stats.csv
+s15_opt_e2_step3x,ingest2_max_cpu_pct,9.95,"[Measured, supplementary re-run, 2026-12-06, 3 live DB nodes]",3,milestone-5-rebuild/00-ledger/rerun/run1_opt_e2_step3x/docker_stats.csv
+s15_e4_F1,duration_sec,720.35,"[Measured, supplementary re-run, 2026-12-06, 2..3 live DB nodes]",2->3,milestone-5-rebuild/00-ledger/rerun/run2_e4_F1/summary.json
+s15_e4_F1,vacc_records_acked,44000,"[Measured, supplementary re-run, 2026-12-06, 2..3 live DB nodes]",2->3,milestone-5-rebuild/00-ledger/rerun/run2_e4_F1/summary.json
+s15_e4_F1,d001_share_pct,19.98,"[Measured, supplementary re-run, 2026-12-06, 2..3 live DB nodes]",2->3,milestone-5-rebuild/00-ledger/rerun/run2_e4_F1/summary.json
+s15_e4_F1,vacc_throughput_rec_s,61.08,"[Measured, supplementary re-run, 2026-12-06, 2..3 live DB nodes]",2->3,milestone-5-rebuild/00-ledger/rerun/run2_e4_F1/summary.json
+s15_e4_F1,vacc_batches_ok,880,"[Measured, supplementary re-run, 2026-12-06, 2..3 live DB nodes]",2->3,milestone-5-rebuild/00-ledger/rerun/run2_e4_F1/summary.json
+s15_e4_F1,vacc_batches_err,0,"[Measured, supplementary re-run, 2026-12-06, 2..3 live DB nodes]",2->3,milestone-5-rebuild/00-ledger/rerun/run2_e4_F1/summary.json
+s15_e4_F1,vacc_batches_429,0,"[Measured, supplementary re-run, 2026-12-06, 2..3 live DB nodes]",2->3,milestone-5-rebuild/00-ledger/rerun/run2_e4_F1/summary.json
+s15_e4_F1,vacc_total_retries,0,"[Measured, supplementary re-run, 2026-12-06, 2..3 live DB nodes]",2->3,milestone-5-rebuild/00-ledger/rerun/run2_e4_F1/summary.json
+s15_e4_F1,error_rate_pct,0.0,"[Measured, supplementary re-run, 2026-12-06, 2..3 live DB nodes]",2->3,milestone-5-rebuild/00-ledger/rerun/run2_e4_F1/summary.json
+s15_e4_F1,sensor_readings_acked,3590,"[Measured, supplementary re-run, 2026-12-06, 2..3 live DB nodes]",2->3,milestone-5-rebuild/00-ledger/rerun/run2_e4_F1/summary.json
+s15_e4_F1,sensor_errors,0,"[Measured, supplementary re-run, 2026-12-06, 2..3 live DB nodes]",2->3,milestone-5-rebuild/00-ledger/rerun/run2_e4_F1/summary.json
+s15_e4_F1,latency_p50_ms,33.46,"[Measured, supplementary re-run, 2026-12-06, 2..3 live DB nodes]",2->3,milestone-5-rebuild/00-ledger/rerun/run2_e4_F1/summary.json
+s15_e4_F1,latency_p95_ms,48.88,"[Measured, supplementary re-run, 2026-12-06, 2..3 live DB nodes]",2->3,milestone-5-rebuild/00-ledger/rerun/run2_e4_F1/summary.json
+s15_e4_F1,latency_p99_ms,70.85,"[Measured, supplementary re-run, 2026-12-06, 2..3 live DB nodes]",2->3,milestone-5-rebuild/00-ledger/rerun/run2_e4_F1/summary.json
+s15_e4_F1,latency_max_ms,303.47,"[Measured, supplementary re-run, 2026-12-06, 2..3 live DB nodes]",2->3,milestone-5-rebuild/00-ledger/rerun/run2_e4_F1/summary.json
+s15_e4_F1,reconcile_final_kafka_lag,0,"[Measured, supplementary re-run, 2026-12-06, 2..3 live DB nodes]",2->3,milestone-5-rebuild/00-ledger/rerun/run2_e4_F1/reconciliation.json
+s15_e4_F1,reconcile_sent_unique_ids,44000,"[Measured, supplementary re-run, 2026-12-06, 2..3 live DB nodes]",2->3,milestone-5-rebuild/00-ledger/rerun/run2_e4_F1/reconciliation.json
+s15_e4_F1,reconcile_acked_valid_unique_ids,44000,"[Measured, supplementary re-run, 2026-12-06, 2..3 live DB nodes]",2->3,milestone-5-rebuild/00-ledger/rerun/run2_e4_F1/reconciliation.json
+s15_e4_F1,reconcile_db_total_rows,44000,"[Measured, supplementary re-run, 2026-12-06, 2..3 live DB nodes]",2->3,milestone-5-rebuild/00-ledger/rerun/run2_e4_F1/reconciliation.json
+s15_e4_F1,reconcile_lost_acknowledged_ids,0,"[Measured, supplementary re-run, 2026-12-06, 2..3 live DB nodes]",2->3,milestone-5-rebuild/00-ledger/rerun/run2_e4_F1/reconciliation.json
+s15_e4_F1,reconcile_phantom_ids,0,"[Measured, supplementary re-run, 2026-12-06, 2..3 live DB nodes]",2->3,milestone-5-rebuild/00-ledger/rerun/run2_e4_F1/reconciliation.json
+s15_e4_F1,reconcile_logical_duplicate_record_ids,0,"[Measured, supplementary re-run, 2026-12-06, 2..3 live DB nodes]",2->3,milestone-5-rebuild/00-ledger/rerun/run2_e4_F1/reconciliation.json
+s15_e4_F1,reconcile_logical_duplicate_doses,0,"[Measured, supplementary re-run, 2026-12-06, 2..3 live DB nodes]",2->3,milestone-5-rebuild/00-ledger/rerun/run2_e4_F1/reconciliation.json
+s15_e4_F1,reconcile_expected_rejects_unaccounted,0,"[Measured, supplementary re-run, 2026-12-06, 2..3 live DB nodes]",2->3,milestone-5-rebuild/00-ledger/rerun/run2_e4_F1/reconciliation.json
+s15_e4_F1,max_vacc_lag,177,"[Measured, supplementary re-run, 2026-12-06, 2..3 live DB nodes]",2->3,milestone-5-rebuild/00-ledger/rerun/run2_e4_F1/kafka_lag.csv
+s15_e4_F1,end_vacc_lag,0,"[Measured, supplementary re-run, 2026-12-06, 2..3 live DB nodes]",2->3,milestone-5-rebuild/00-ledger/rerun/run2_e4_F1/kafka_lag.csv
+s15_e4_F1,max_sensor_lag,25,"[Measured, supplementary re-run, 2026-12-06, 2..3 live DB nodes]",2->3,milestone-5-rebuild/00-ledger/rerun/run2_e4_F1/kafka_lag.csv
+s15_e4_F1,end_sensor_lag,0,"[Measured, supplementary re-run, 2026-12-06, 2..3 live DB nodes]",2->3,milestone-5-rebuild/00-ledger/rerun/run2_e4_F1/kafka_lag.csv
+s15_e4_F1,min_live_db_nodes,2,"[Measured, supplementary re-run, 2026-12-06, 2..3 live DB nodes]",2->3,milestone-5-rebuild/00-ledger/rerun/run2_e4_F1/kafka_lag.csv
+s15_e4_F1,max_live_db_nodes,3,"[Measured, supplementary re-run, 2026-12-06, 2..3 live DB nodes]",2->3,milestone-5-rebuild/00-ledger/rerun/run2_e4_F1/kafka_lag.csv
+s15_e4_F1,samples,62,"[Measured, supplementary re-run, 2026-12-06, 2..3 live DB nodes]",2->3,milestone-5-rebuild/00-ledger/rerun/run2_e4_F1/docker_stats.csv
+s15_e4_F1,containers_seen,13,"[Measured, supplementary re-run, 2026-12-06, 2..3 live DB nodes]",2->3,milestone-5-rebuild/00-ledger/rerun/run2_e4_F1/docker_stats.csv
+s15_e4_F1,peak_total_mem_mib,4670.3,"[Measured, supplementary re-run, 2026-12-06, 2..3 live DB nodes]",2->3,milestone-5-rebuild/00-ledger/rerun/run2_e4_F1/docker_stats.csv
+s15_e4_F1,mean_total_mem_mib,4375.1,"[Measured, supplementary re-run, 2026-12-06, 2..3 live DB nodes]",2->3,milestone-5-rebuild/00-ledger/rerun/run2_e4_F1/docker_stats.csv
+s15_e4_F1,peak_total_cpu_pct,328.6,"[Measured, supplementary re-run, 2026-12-06, 2..3 live DB nodes]",2->3,milestone-5-rebuild/00-ledger/rerun/run2_e4_F1/docker_stats.csv
+s15_e4_F1,mean_total_cpu_pct,115.7,"[Measured, supplementary re-run, 2026-12-06, 2..3 live DB nodes]",2->3,milestone-5-rebuild/00-ledger/rerun/run2_e4_F1/docker_stats.csv
+s15_e4_F1,db1_max_cpu_pct,159.71,"[Measured, supplementary re-run, 2026-12-06, 2..3 live DB nodes]",2->3,milestone-5-rebuild/00-ledger/rerun/run2_e4_F1/docker_stats.csv
+s15_e4_F1,db2_max_cpu_pct,166.21,"[Measured, supplementary re-run, 2026-12-06, 2..3 live DB nodes]",2->3,milestone-5-rebuild/00-ledger/rerun/run2_e4_F1/docker_stats.csv
+s15_e4_F1,db3_max_cpu_pct,94.37,"[Measured, supplementary re-run, 2026-12-06, 2..3 live DB nodes]",2->3,milestone-5-rebuild/00-ledger/rerun/run2_e4_F1/docker_stats.csv
+s15_e4_F1,broker1_max_cpu_pct,28.51,"[Measured, supplementary re-run, 2026-12-06, 2..3 live DB nodes]",2->3,milestone-5-rebuild/00-ledger/rerun/run2_e4_F1/docker_stats.csv
+s15_e4_F1,read_api_max_cpu_pct,11.55,"[Measured, supplementary re-run, 2026-12-06, 2..3 live DB nodes]",2->3,milestone-5-rebuild/00-ledger/rerun/run2_e4_F1/docker_stats.csv
+s15_e4_F1,ingest2_max_cpu_pct,16.0,"[Measured, supplementary re-run, 2026-12-06, 2..3 live DB nodes]",2->3,milestone-5-rebuild/00-ledger/rerun/run2_e4_F1/docker_stats.csv
+s15_e4_F1,fault_id,F1,"[Measured, supplementary re-run, 2026-12-06, 2..3 live DB nodes]",2->3,milestone-5-rebuild/00-ledger/rerun/run2_e4_F1/fault_timeline.json
+s15_e4_F1,fault_hold_sec,120,"[Measured, supplementary re-run, 2026-12-06, 2..3 live DB nodes]",2->3,milestone-5-rebuild/00-ledger/rerun/run2_e4_F1/fault_timeline.json
+s15_e4_F5,duration_sec,720.64,"[Measured, supplementary re-run, 2026-12-06, 2..3 live DB nodes]",2->3,milestone-5-rebuild/00-ledger/rerun/run2_e4_F5/summary.json
+s15_e4_F5,vacc_records_acked,44000,"[Measured, supplementary re-run, 2026-12-06, 2..3 live DB nodes]",2->3,milestone-5-rebuild/00-ledger/rerun/run2_e4_F5/summary.json
+s15_e4_F5,d001_share_pct,20.02,"[Measured, supplementary re-run, 2026-12-06, 2..3 live DB nodes]",2->3,milestone-5-rebuild/00-ledger/rerun/run2_e4_F5/summary.json
+s15_e4_F5,vacc_throughput_rec_s,61.06,"[Measured, supplementary re-run, 2026-12-06, 2..3 live DB nodes]",2->3,milestone-5-rebuild/00-ledger/rerun/run2_e4_F5/summary.json
+s15_e4_F5,vacc_batches_ok,880,"[Measured, supplementary re-run, 2026-12-06, 2..3 live DB nodes]",2->3,milestone-5-rebuild/00-ledger/rerun/run2_e4_F5/summary.json
+s15_e4_F5,vacc_batches_err,0,"[Measured, supplementary re-run, 2026-12-06, 2..3 live DB nodes]",2->3,milestone-5-rebuild/00-ledger/rerun/run2_e4_F5/summary.json
+s15_e4_F5,vacc_batches_429,0,"[Measured, supplementary re-run, 2026-12-06, 2..3 live DB nodes]",2->3,milestone-5-rebuild/00-ledger/rerun/run2_e4_F5/summary.json
+s15_e4_F5,vacc_total_retries,0,"[Measured, supplementary re-run, 2026-12-06, 2..3 live DB nodes]",2->3,milestone-5-rebuild/00-ledger/rerun/run2_e4_F5/summary.json
+s15_e4_F5,error_rate_pct,0.0,"[Measured, supplementary re-run, 2026-12-06, 2..3 live DB nodes]",2->3,milestone-5-rebuild/00-ledger/rerun/run2_e4_F5/summary.json
+s15_e4_F5,sensor_readings_acked,3590,"[Measured, supplementary re-run, 2026-12-06, 2..3 live DB nodes]",2->3,milestone-5-rebuild/00-ledger/rerun/run2_e4_F5/summary.json
+s15_e4_F5,sensor_errors,0,"[Measured, supplementary re-run, 2026-12-06, 2..3 live DB nodes]",2->3,milestone-5-rebuild/00-ledger/rerun/run2_e4_F5/summary.json
+s15_e4_F5,latency_p50_ms,33.11,"[Measured, supplementary re-run, 2026-12-06, 2..3 live DB nodes]",2->3,milestone-5-rebuild/00-ledger/rerun/run2_e4_F5/summary.json
+s15_e4_F5,latency_p95_ms,45.43,"[Measured, supplementary re-run, 2026-12-06, 2..3 live DB nodes]",2->3,milestone-5-rebuild/00-ledger/rerun/run2_e4_F5/summary.json
+s15_e4_F5,latency_p99_ms,60.84,"[Measured, supplementary re-run, 2026-12-06, 2..3 live DB nodes]",2->3,milestone-5-rebuild/00-ledger/rerun/run2_e4_F5/summary.json
+s15_e4_F5,latency_max_ms,132.15,"[Measured, supplementary re-run, 2026-12-06, 2..3 live DB nodes]",2->3,milestone-5-rebuild/00-ledger/rerun/run2_e4_F5/summary.json
+s15_e4_F5,reconcile_final_kafka_lag,0,"[Measured, supplementary re-run, 2026-12-06, 2..3 live DB nodes]",2->3,milestone-5-rebuild/00-ledger/rerun/run2_e4_F5/reconciliation.json
+s15_e4_F5,reconcile_sent_unique_ids,44000,"[Measured, supplementary re-run, 2026-12-06, 2..3 live DB nodes]",2->3,milestone-5-rebuild/00-ledger/rerun/run2_e4_F5/reconciliation.json
+s15_e4_F5,reconcile_acked_valid_unique_ids,44000,"[Measured, supplementary re-run, 2026-12-06, 2..3 live DB nodes]",2->3,milestone-5-rebuild/00-ledger/rerun/run2_e4_F5/reconciliation.json
+s15_e4_F5,reconcile_db_total_rows,44000,"[Measured, supplementary re-run, 2026-12-06, 2..3 live DB nodes]",2->3,milestone-5-rebuild/00-ledger/rerun/run2_e4_F5/reconciliation.json
+s15_e4_F5,reconcile_lost_acknowledged_ids,0,"[Measured, supplementary re-run, 2026-12-06, 2..3 live DB nodes]",2->3,milestone-5-rebuild/00-ledger/rerun/run2_e4_F5/reconciliation.json
+s15_e4_F5,reconcile_phantom_ids,0,"[Measured, supplementary re-run, 2026-12-06, 2..3 live DB nodes]",2->3,milestone-5-rebuild/00-ledger/rerun/run2_e4_F5/reconciliation.json
+s15_e4_F5,reconcile_logical_duplicate_record_ids,0,"[Measured, supplementary re-run, 2026-12-06, 2..3 live DB nodes]",2->3,milestone-5-rebuild/00-ledger/rerun/run2_e4_F5/reconciliation.json
+s15_e4_F5,reconcile_logical_duplicate_doses,0,"[Measured, supplementary re-run, 2026-12-06, 2..3 live DB nodes]",2->3,milestone-5-rebuild/00-ledger/rerun/run2_e4_F5/reconciliation.json
+s15_e4_F5,reconcile_expected_rejects_unaccounted,0,"[Measured, supplementary re-run, 2026-12-06, 2..3 live DB nodes]",2->3,milestone-5-rebuild/00-ledger/rerun/run2_e4_F5/reconciliation.json
+s15_e4_F5,max_vacc_lag,260,"[Measured, supplementary re-run, 2026-12-06, 2..3 live DB nodes]",2->3,milestone-5-rebuild/00-ledger/rerun/run2_e4_F5/kafka_lag.csv
+s15_e4_F5,end_vacc_lag,0,"[Measured, supplementary re-run, 2026-12-06, 2..3 live DB nodes]",2->3,milestone-5-rebuild/00-ledger/rerun/run2_e4_F5/kafka_lag.csv
+s15_e4_F5,max_sensor_lag,34,"[Measured, supplementary re-run, 2026-12-06, 2..3 live DB nodes]",2->3,milestone-5-rebuild/00-ledger/rerun/run2_e4_F5/kafka_lag.csv
+s15_e4_F5,end_sensor_lag,0,"[Measured, supplementary re-run, 2026-12-06, 2..3 live DB nodes]",2->3,milestone-5-rebuild/00-ledger/rerun/run2_e4_F5/kafka_lag.csv
+s15_e4_F5,min_live_db_nodes,2,"[Measured, supplementary re-run, 2026-12-06, 2..3 live DB nodes]",2->3,milestone-5-rebuild/00-ledger/rerun/run2_e4_F5/kafka_lag.csv
+s15_e4_F5,max_live_db_nodes,3,"[Measured, supplementary re-run, 2026-12-06, 2..3 live DB nodes]",2->3,milestone-5-rebuild/00-ledger/rerun/run2_e4_F5/kafka_lag.csv
+s15_e4_F5,samples,62,"[Measured, supplementary re-run, 2026-12-06, 2..3 live DB nodes]",2->3,milestone-5-rebuild/00-ledger/rerun/run2_e4_F5/docker_stats.csv
+s15_e4_F5,containers_seen,13,"[Measured, supplementary re-run, 2026-12-06, 2..3 live DB nodes]",2->3,milestone-5-rebuild/00-ledger/rerun/run2_e4_F5/docker_stats.csv
+s15_e4_F5,peak_total_mem_mib,4166.3,"[Measured, supplementary re-run, 2026-12-06, 2..3 live DB nodes]",2->3,milestone-5-rebuild/00-ledger/rerun/run2_e4_F5/docker_stats.csv
+s15_e4_F5,mean_total_mem_mib,4086.4,"[Measured, supplementary re-run, 2026-12-06, 2..3 live DB nodes]",2->3,milestone-5-rebuild/00-ledger/rerun/run2_e4_F5/docker_stats.csv
+s15_e4_F5,peak_total_cpu_pct,283.2,"[Measured, supplementary re-run, 2026-12-06, 2..3 live DB nodes]",2->3,milestone-5-rebuild/00-ledger/rerun/run2_e4_F5/docker_stats.csv
+s15_e4_F5,mean_total_cpu_pct,112.2,"[Measured, supplementary re-run, 2026-12-06, 2..3 live DB nodes]",2->3,milestone-5-rebuild/00-ledger/rerun/run2_e4_F5/docker_stats.csv
+s15_e4_F5,db1_max_cpu_pct,60.12,"[Measured, supplementary re-run, 2026-12-06, 2..3 live DB nodes]",2->3,milestone-5-rebuild/00-ledger/rerun/run2_e4_F5/docker_stats.csv
+s15_e4_F5,db2_max_cpu_pct,130.14,"[Measured, supplementary re-run, 2026-12-06, 2..3 live DB nodes]",2->3,milestone-5-rebuild/00-ledger/rerun/run2_e4_F5/docker_stats.csv
+s15_e4_F5,db3_max_cpu_pct,79.3,"[Measured, supplementary re-run, 2026-12-06, 2..3 live DB nodes]",2->3,milestone-5-rebuild/00-ledger/rerun/run2_e4_F5/docker_stats.csv
+s15_e4_F5,broker1_max_cpu_pct,10.83,"[Measured, supplementary re-run, 2026-12-06, 2..3 live DB nodes]",2->3,milestone-5-rebuild/00-ledger/rerun/run2_e4_F5/docker_stats.csv
+s15_e4_F5,read_api_max_cpu_pct,8.2,"[Measured, supplementary re-run, 2026-12-06, 2..3 live DB nodes]",2->3,milestone-5-rebuild/00-ledger/rerun/run2_e4_F5/docker_stats.csv
+s15_e4_F5,ingest2_max_cpu_pct,9.29,"[Measured, supplementary re-run, 2026-12-06, 2..3 live DB nodes]",2->3,milestone-5-rebuild/00-ledger/rerun/run2_e4_F5/docker_stats.csv
+s15_e4_F5,fault_id,F5,"[Measured, supplementary re-run, 2026-12-06, 2..3 live DB nodes]",2->3,milestone-5-rebuild/00-ledger/rerun/run2_e4_F5/fault_timeline.json
+s15_e4_F5,fault_hold_sec,120,"[Measured, supplementary re-run, 2026-12-06, 2..3 live DB nodes]",2->3,milestone-5-rebuild/00-ledger/rerun/run2_e4_F5/fault_timeline.json
+s15_e4_F2,duration_sec,720.24,"[Measured, supplementary re-run, 2026-12-06, 3 live DB nodes]",3,milestone-5-rebuild/00-ledger/rerun/run2_e4_F2/summary.json
+s15_e4_F2,vacc_records_acked,44000,"[Measured, supplementary re-run, 2026-12-06, 3 live DB nodes]",3,milestone-5-rebuild/00-ledger/rerun/run2_e4_F2/summary.json
+s15_e4_F2,d001_share_pct,19.91,"[Measured, supplementary re-run, 2026-12-06, 3 live DB nodes]",3,milestone-5-rebuild/00-ledger/rerun/run2_e4_F2/summary.json
+s15_e4_F2,vacc_throughput_rec_s,61.09,"[Measured, supplementary re-run, 2026-12-06, 3 live DB nodes]",3,milestone-5-rebuild/00-ledger/rerun/run2_e4_F2/summary.json
+s15_e4_F2,vacc_batches_ok,880,"[Measured, supplementary re-run, 2026-12-06, 3 live DB nodes]",3,milestone-5-rebuild/00-ledger/rerun/run2_e4_F2/summary.json
+s15_e4_F2,vacc_batches_err,0,"[Measured, supplementary re-run, 2026-12-06, 3 live DB nodes]",3,milestone-5-rebuild/00-ledger/rerun/run2_e4_F2/summary.json
+s15_e4_F2,vacc_batches_429,0,"[Measured, supplementary re-run, 2026-12-06, 3 live DB nodes]",3,milestone-5-rebuild/00-ledger/rerun/run2_e4_F2/summary.json
+s15_e4_F2,vacc_total_retries,1,"[Measured, supplementary re-run, 2026-12-06, 3 live DB nodes]",3,milestone-5-rebuild/00-ledger/rerun/run2_e4_F2/summary.json
+s15_e4_F2,error_rate_pct,0.0,"[Measured, supplementary re-run, 2026-12-06, 3 live DB nodes]",3,milestone-5-rebuild/00-ledger/rerun/run2_e4_F2/summary.json
+s15_e4_F2,sensor_readings_acked,3530,"[Measured, supplementary re-run, 2026-12-06, 3 live DB nodes]",3,milestone-5-rebuild/00-ledger/rerun/run2_e4_F2/summary.json
+s15_e4_F2,sensor_errors,2,"[Measured, supplementary re-run, 2026-12-06, 3 live DB nodes]",3,milestone-5-rebuild/00-ledger/rerun/run2_e4_F2/summary.json
+s15_e4_F2,latency_p50_ms,33.95,"[Measured, supplementary re-run, 2026-12-06, 3 live DB nodes]",3,milestone-5-rebuild/00-ledger/rerun/run2_e4_F2/summary.json
+s15_e4_F2,latency_p95_ms,50.92,"[Measured, supplementary re-run, 2026-12-06, 3 live DB nodes]",3,milestone-5-rebuild/00-ledger/rerun/run2_e4_F2/summary.json
+s15_e4_F2,latency_p99_ms,4459.81,"[Measured, supplementary re-run, 2026-12-06, 3 live DB nodes]",3,milestone-5-rebuild/00-ledger/rerun/run2_e4_F2/summary.json
+s15_e4_F2,latency_max_ms,11802.63,"[Measured, supplementary re-run, 2026-12-06, 3 live DB nodes]",3,milestone-5-rebuild/00-ledger/rerun/run2_e4_F2/summary.json
+s15_e4_F2,reconcile_final_kafka_lag,0,"[Measured, supplementary re-run, 2026-12-06, 3 live DB nodes]",3,milestone-5-rebuild/00-ledger/rerun/run2_e4_F2/reconciliation.json
+s15_e4_F2,reconcile_sent_unique_ids,44000,"[Measured, supplementary re-run, 2026-12-06, 3 live DB nodes]",3,milestone-5-rebuild/00-ledger/rerun/run2_e4_F2/reconciliation.json
+s15_e4_F2,reconcile_acked_valid_unique_ids,44000,"[Measured, supplementary re-run, 2026-12-06, 3 live DB nodes]",3,milestone-5-rebuild/00-ledger/rerun/run2_e4_F2/reconciliation.json
+s15_e4_F2,reconcile_db_total_rows,44000,"[Measured, supplementary re-run, 2026-12-06, 3 live DB nodes]",3,milestone-5-rebuild/00-ledger/rerun/run2_e4_F2/reconciliation.json
+s15_e4_F2,reconcile_lost_acknowledged_ids,0,"[Measured, supplementary re-run, 2026-12-06, 3 live DB nodes]",3,milestone-5-rebuild/00-ledger/rerun/run2_e4_F2/reconciliation.json
+s15_e4_F2,reconcile_phantom_ids,0,"[Measured, supplementary re-run, 2026-12-06, 3 live DB nodes]",3,milestone-5-rebuild/00-ledger/rerun/run2_e4_F2/reconciliation.json
+s15_e4_F2,reconcile_logical_duplicate_record_ids,0,"[Measured, supplementary re-run, 2026-12-06, 3 live DB nodes]",3,milestone-5-rebuild/00-ledger/rerun/run2_e4_F2/reconciliation.json
+s15_e4_F2,reconcile_logical_duplicate_doses,0,"[Measured, supplementary re-run, 2026-12-06, 3 live DB nodes]",3,milestone-5-rebuild/00-ledger/rerun/run2_e4_F2/reconciliation.json
+s15_e4_F2,reconcile_expected_rejects_unaccounted,0,"[Measured, supplementary re-run, 2026-12-06, 3 live DB nodes]",3,milestone-5-rebuild/00-ledger/rerun/run2_e4_F2/reconciliation.json
+s15_e4_F2,max_vacc_lag,727,"[Measured, supplementary re-run, 2026-12-06, 3 live DB nodes]",3,milestone-5-rebuild/00-ledger/rerun/run2_e4_F2/kafka_lag.csv
+s15_e4_F2,end_vacc_lag,0,"[Measured, supplementary re-run, 2026-12-06, 3 live DB nodes]",3,milestone-5-rebuild/00-ledger/rerun/run2_e4_F2/kafka_lag.csv
+s15_e4_F2,max_sensor_lag,9,"[Measured, supplementary re-run, 2026-12-06, 3 live DB nodes]",3,milestone-5-rebuild/00-ledger/rerun/run2_e4_F2/kafka_lag.csv
+s15_e4_F2,end_sensor_lag,0,"[Measured, supplementary re-run, 2026-12-06, 3 live DB nodes]",3,milestone-5-rebuild/00-ledger/rerun/run2_e4_F2/kafka_lag.csv
+s15_e4_F2,min_live_db_nodes,3,"[Measured, supplementary re-run, 2026-12-06, 3 live DB nodes]",3,milestone-5-rebuild/00-ledger/rerun/run2_e4_F2/kafka_lag.csv
+s15_e4_F2,max_live_db_nodes,3,"[Measured, supplementary re-run, 2026-12-06, 3 live DB nodes]",3,milestone-5-rebuild/00-ledger/rerun/run2_e4_F2/kafka_lag.csv
+s15_e4_F2,samples,62,"[Measured, supplementary re-run, 2026-12-06, 3 live DB nodes]",3,milestone-5-rebuild/00-ledger/rerun/run2_e4_F2/docker_stats.csv
+s15_e4_F2,containers_seen,13,"[Measured, supplementary re-run, 2026-12-06, 3 live DB nodes]",3,milestone-5-rebuild/00-ledger/rerun/run2_e4_F2/docker_stats.csv
+s15_e4_F2,peak_total_mem_mib,4309.7,"[Measured, supplementary re-run, 2026-12-06, 3 live DB nodes]",3,milestone-5-rebuild/00-ledger/rerun/run2_e4_F2/docker_stats.csv
+s15_e4_F2,mean_total_mem_mib,4123.5,"[Measured, supplementary re-run, 2026-12-06, 3 live DB nodes]",3,milestone-5-rebuild/00-ledger/rerun/run2_e4_F2/docker_stats.csv
+s15_e4_F2,peak_total_cpu_pct,585.8,"[Measured, supplementary re-run, 2026-12-06, 3 live DB nodes]",3,milestone-5-rebuild/00-ledger/rerun/run2_e4_F2/docker_stats.csv
+s15_e4_F2,mean_total_cpu_pct,145.7,"[Measured, supplementary re-run, 2026-12-06, 3 live DB nodes]",3,milestone-5-rebuild/00-ledger/rerun/run2_e4_F2/docker_stats.csv
+s15_e4_F2,db1_max_cpu_pct,104.81,"[Measured, supplementary re-run, 2026-12-06, 3 live DB nodes]",3,milestone-5-rebuild/00-ledger/rerun/run2_e4_F2/docker_stats.csv
+s15_e4_F2,db2_max_cpu_pct,539.45,"[Measured, supplementary re-run, 2026-12-06, 3 live DB nodes]",3,milestone-5-rebuild/00-ledger/rerun/run2_e4_F2/docker_stats.csv
+s15_e4_F2,db3_max_cpu_pct,113.55,"[Measured, supplementary re-run, 2026-12-06, 3 live DB nodes]",3,milestone-5-rebuild/00-ledger/rerun/run2_e4_F2/docker_stats.csv
+s15_e4_F2,broker1_max_cpu_pct,73.08,"[Measured, supplementary re-run, 2026-12-06, 3 live DB nodes]",3,milestone-5-rebuild/00-ledger/rerun/run2_e4_F2/docker_stats.csv
+s15_e4_F2,read_api_max_cpu_pct,10.1,"[Measured, supplementary re-run, 2026-12-06, 3 live DB nodes]",3,milestone-5-rebuild/00-ledger/rerun/run2_e4_F2/docker_stats.csv
+s15_e4_F2,ingest2_max_cpu_pct,100.3,"[Measured, supplementary re-run, 2026-12-06, 3 live DB nodes]",3,milestone-5-rebuild/00-ledger/rerun/run2_e4_F2/docker_stats.csv
+s15_e4_F2,fault_id,F2,"[Measured, supplementary re-run, 2026-12-06, 3 live DB nodes]",3,milestone-5-rebuild/00-ledger/rerun/run2_e4_F2/fault_timeline.json
+s15_e4_F2,fault_hold_sec,120,"[Measured, supplementary re-run, 2026-12-06, 3 live DB nodes]",3,milestone-5-rebuild/00-ledger/rerun/run2_e4_F2/fault_timeline.json

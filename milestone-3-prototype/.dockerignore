@@ -1,0 +1,13 @@
+.env
+.env.*
+certs/
+logs/
+data/
+tests/
+scripts/
+monitoring/
+nginx/
+db/
+**/__pycache__/
+*.py[cod]
+.DS_Store

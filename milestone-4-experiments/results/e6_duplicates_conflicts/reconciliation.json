@@ -1,0 +1,17 @@
+{
+  "log_dir": "/Users/thegreatday21/Desktop/MY_STUFF/UNIVERSITY/Year_Three/Cloud_and_Distributed_computing/FINAL_EXAM/NIDH_DATA_PIPELINE/milestone-4-experiments/results/e6_duplicates_conflicts",
+  "final_kafka_lag": 0,
+  "sent_unique_ids": 2700,
+  "acked_valid_unique_ids": 2700,
+  "db_total_rows": 2700,
+  "lost_acknowledged_ids": 0,
+  "phantom_ids": 0,
+  "logical_duplicate_record_ids": 0,
+  "logical_duplicate_doses": 0,
+  "expected_rejects_unaccounted": 0,
+  "rejected_records_by_reason": {
+    "PROFILE_CONFLICT_SUPERSEDED": 100
+  },
+  "e6_conflicts_checked": 100,
+  "e6_conflicts_matched_policy": 100
+}

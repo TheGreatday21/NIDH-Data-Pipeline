@@ -1,0 +1,138 @@
+{
+  "annotations": { "list": [] },
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 1,
+  "id": null,
+  "links": [],
+  "liveNow": false,
+  "panels": [
+    {
+      "datasource": { "type": "prometheus", "uid": "PBFA97CFB590B2093" },
+      "fieldConfig": { "defaults": { "unit": "ops" }, "overrides": [] },
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 0 },
+      "id": 1,
+      "title": "Ingestion Throughput (Records Acked / sec by Stream)",
+      "type": "timeseries",
+      "targets": [
+        {
+          "expr": "sum by (stream) (rate(nidh_ingest_records_acked_total[30s]))",
+          "legendFormat": "{{stream}}",
+          "refId": "A"
+        }
+      ]
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "PBFA97CFB590B2093" },
+      "fieldConfig": { "defaults": { "unit": "s" }, "overrides": [] },
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 0 },
+      "id": 2,
+      "title": "Vaccination Ingestion Latency (p50 / p95 / p99 vs 0.5s SLA)",
+      "type": "timeseries",
+      "targets": [
+        {
+          "expr": "histogram_quantile(0.50, sum by (le) (rate(nidh_ingest_latency_seconds_bucket{stream=\"vaccination\"}[1m])))",
+          "legendFormat": "p50",
+          "refId": "A"
+        },
+        {
+          "expr": "histogram_quantile(0.95, sum by (le) (rate(nidh_ingest_latency_seconds_bucket{stream=\"vaccination\"}[1m])))",
+          "legendFormat": "p95 (SLA <= 0.5s)",
+          "refId": "B"
+        },
+        {
+          "expr": "histogram_quantile(0.99, sum by (le) (rate(nidh_ingest_latency_seconds_bucket{stream=\"vaccination\"}[1m])))",
+          "legendFormat": "p99",
+          "refId": "C"
+        }
+      ]
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "PBFA97CFB590B2093" },
+      "fieldConfig": { "defaults": { "unit": "short" }, "overrides": [] },
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 8 },
+      "id": 3,
+      "title": "Kafka Consumer Queue Lag (Isolated Topics)",
+      "type": "timeseries",
+      "targets": [
+        {
+          "expr": "sum by (topic) (nidh_kafka_total_lag)",
+          "legendFormat": "{{topic}} lag",
+          "refId": "A"
+        }
+      ]
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "PBFA97CFB590B2093" },
+      "fieldConfig": { "defaults": { "unit": "short" }, "overrides": [] },
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 8 },
+      "id": 4,
+      "title": "Error, Reject, Dedup & Conflict Counters",
+      "type": "timeseries",
+      "targets": [
+        {
+          "expr": "sum by (status) (rate(nidh_ingest_requests_total{status!~\"2..\"}[1m]))",
+          "legendFormat": "HTTP {{status}}/s",
+          "refId": "A"
+        },
+        {
+          "expr": "sum by (reason) (rate(nidh_processor_rejected_total[1m]))",
+          "legendFormat": "Reject: {{reason}}/s",
+          "refId": "B"
+        },
+        {
+          "expr": "rate(nidh_processor_idempotent_replays_total[1m])",
+          "legendFormat": "Idempotent replays/s",
+          "refId": "C"
+        }
+      ]
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "PBFA97CFB590B2093" },
+      "fieldConfig": { "defaults": { "unit": "s" }, "overrides": [] },
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 16 },
+      "id": 5,
+      "title": "Read API Query Latency (p95 vs 2.0s SLA) & Cache Hit Rate",
+      "type": "timeseries",
+      "targets": [
+        {
+          "expr": "histogram_quantile(0.95, sum by (le) (rate(nidh_read_latency_seconds_bucket[1m])))",
+          "legendFormat": "Read p95 (SLA <= 2s)",
+          "refId": "A"
+        },
+        {
+          "expr": "sum(rate(nidh_cache_hits_total[1m])) / clamp_min(sum(rate(nidh_cache_hits_total[1m])) + sum(rate(nidh_cache_misses_total[1m])), 0.001)",
+          "legendFormat": "Cache Hit Ratio (0-1)",
+          "refId": "B"
+        }
+      ]
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "PBFA97CFB590B2093" },
+      "fieldConfig": { "defaults": { "unit": "short" }, "overrides": [] },
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 16 },
+      "id": 6,
+      "title": "CockroachDB Live Nodes & Under-Replicated Ranges",
+      "type": "timeseries",
+      "targets": [
+        {
+          "expr": "max(liveness_livenodes)",
+          "legendFormat": "Live DB Nodes (Target: 3)",
+          "refId": "A"
+        },
+        {
+          "expr": "sum(ranges_underreplicated)",
+          "legendFormat": "Under-replicated Ranges",
+          "refId": "B"
+        }
+      ]
+    }
+  ],
+  "refresh": "5s",
+  "schemaVersion": 39,
+  "tags": ["nidh", "monitoring"],
+  "templating": { "list": [] },
+  "time": { "from": "now-15m", "to": "now" },
+  "title": "NIDH Pipeline Observability Overview",
+  "uid": "nidh-overview"
+}

@@ -1,0 +1,67 @@
+claim,value,label,source_path,where_used
+Facilities across Uganda,3200,[Assumed (Brief)],milestone-4-experiments/README.md,Slide 1
+Districts across Uganda,150,[Assumed (Brief)],milestone-4-experiments/README.md,Slide 1
+D001 share of write load (%),20,[Assumed (Brief)],milestone-4-experiments/README.md,Slide 1
+Live 2026-12-06 container RAM (MiB),4335.36,[Measured],00-ledger/inspection/docker_stats.txt,Slide 6
+Compose defined services post-opt,18,[Measured],milestone-3-prototype/docker-compose.yml,Slide 6
+CockroachDB cache flag (MiB),192,[Measured],00-ledger/inspection/docker_args.txt,Slide 6
+E1 mean throughput (rec/s),61.11,[Calculated],00-ledger/results.csv,Slide 7
+E1 mean write p95 (ms),52.92,[Calculated],00-ledger/results.csv,Slide 7
+E3 Valkey hit rate (%),99.82,[Measured],00-ledger/results.csv,Slide 7
+D1 post-ACK kills survived,20,[Measured],00-ledger/results.csv,Slide 8
+Stage 1.5 s15_e4_F5 post-alias heal (s),6,"[Measured, supplementary re-run, 2026-12-06, 2..3 live DB nodes]",00-ledger/rerun/RERUN_SUMMARY.md,Slide 8
+E2 peak lag (2 DB),23600,[Measured],00-ledger/results.csv,Slide 9
+opt_e2_step3x primary peak lag (3 DB),20868,[Measured],00-ledger/results.csv,Slide 9
+opt_e2_step3x db-2 peak CPU (%),331.34,[Measured],00-ledger/results.csv,Slide 9
+Production baseline subtotal (USD/mo),5921.36,[Calculated],00-ledger/COST.md,Slide 10
+Production budget total w/ 15% buffer (USD/mo),6809.56,[Calculated],00-ledger/COST.md,Slide 10
+16 vCPU total monthly budget (USD/mo),7548.32,[Calculated],00-ledger/COST.md,Slide 10
+24 vCPU total monthly budget (USD/mo),9025.84,[Calculated],00-ledger/COST.md,Slide 10
+National normal daily vaccination rate (rec/s),5.79,[Calculated],milestone-1-architecture/01-capacity-estimate.md,Slide 1
+National evening sync burst tablets,2240,[Assumed (Brief)],milestone-1-architecture/01-capacity-estimate.md,Slide 1
+National 30-min evening burst avg rate (rec/s),611.1,[Calculated],milestone-1-architecture/01-capacity-estimate.md,Slide 1
+National design burst plateau rate (rec/s),815,[Calculated],milestone-1-architecture/01-capacity-estimate.md,Slide 1
+National Cold-Chain Reading rate (/s across 3200 sensors),53.33,[Calculated],milestone-1-architecture/01-capacity-estimate.md,Slide 1
+Concurrent read users (national scale),20500,[Assumed (Brief)],milestone-4-experiments/README.md,Slide 1
+Prototype scale baseline rate (rec/s),61.1,[Calculated],milestone-4-experiments/README.md,Slide 1
+Prototype k=10 tablet / sensor fleet,224 / 320,[Calculated],milestone-1-architecture/01-capacity-estimate.md,Slide 1
+Write p95 SLA ceiling (ms),500,[Assumed (Brief)],milestone-1-architecture/03-ack-and-dr-summary.md,"Slide 1, 7"
+Read p95 SLA ceiling (ms),2000,[Assumed (Brief)],milestone-1-architecture/05-failure-scenarios.md,"Slide 1, 7"
+Monthly prod cost ceiling (USD/mo),8000,[Assumed (Brief)],milestone-2-tool-selection/04-monthly-cost-model.md,"Slide 1, 10"
+Local prototype spend (USD/mo),0.00,[Measured],milestone-5-rebuild/00-ledger/COST.md,"Slide 1, 5, 6, 10"
+Core-SQL tables count,11,[Measured],milestone-3-prototype/db/init.sql,"Slide 4, 6"
+Valkey cache TTL (s),20,[Measured],milestone-3-prototype/services/read-api/app.py,"Slide 2, 4, 5"
+Pre-opt steady-state containers (E1-E6),15,[Measured],milestone-5-rebuild/00-ledger/ARCHITECTURE.md,Slide 6
+Live 2026-12-06 stored vaccination_events,453854,[Measured],00-ledger/inspection/crdb_readonly.txt,Slide 6
+CockroachDB Enterprise Trial remaining days on Dec 6,20,[Assumed],Student confirmation + crdb_readonly.txt,Slide 6
+"M3 legacy narrative RAM (no raw log, MiB)",3472.5,[Measured (legacy M3 doc; raw log NOT FOUND)],docs/decision-log.md,"Slide 6, 11"
+E3 dashboard read throughput (req/s),241.47,[Measured],00-ledger/results.csv,Slide 7
+E3 dashboard read total OK requests,145230,[Measured],00-ledger/results.csv,Slide 7
+E3 dashboard read p95 latency (ms),75.6,[Measured],00-ledger/results.csv,Slide 7
+E3 concurrent write p95 latency (ms),104.03,[Measured],00-ledger/results.csv,Slide 7
+E5 rolling restart write p95 (ms),51.62,[Measured],00-ledger/results.csv,Slide 7
+Official unique Vaccination Events (E1-E6+D1),556070,[Calculated],milestone-5-rebuild/00-ledger/RESULTS.md,"Slide 8, 12"
+"Official Cold-Chain Readings (E1,E3,E4,E5)",25700,[Calculated],milestone-5-rebuild/00-ledger/RESULTS.md,Slide 8
+E6 Profile Conflicts matched policy,100,[Measured],00-ledger/results.csv,Slide 8
+"E4_F2 primary write p99 latency (ms, 2 DB)",1344.1,[Measured],00-ledger/results.csv,Slide 8
+E4_F2 primary sensor errors,1,[Measured],00-ledger/results.csv,Slide 8
+Stage 1.5 s15_e4_F5 p95 (ms),45.43,"[Measured, supplementary re-run, 2026-12-06, 2..3 live DB nodes]",00-ledger/results.csv,Slide 8
+Stage 1.5 s15_e4_F2 p95 (ms),50.92,"[Measured, supplementary re-run, 2026-12-06, 3 live DB nodes]",00-ledger/results.csv,Slide 8
+Stage 1.5 s15_e4_F2 p99 (ms),4459.81,"[Measured, supplementary re-run, 2026-12-06, 3 live DB nodes]",00-ledger/results.csv,Slide 8
+Stage 1.5 s15_e4_F2 sensor errors,2,"[Measured, supplementary re-run, 2026-12-06, 3 live DB nodes]",00-ledger/results.csv,Slide 8
+E2 step_3x rate (rec/s),244.5,[Measured],00-ledger/results.csv,Slide 9
+E2 step_3x sink drain rate (rec/s),165.83,[Calculated],00-ledger/results.csv,Slide 9
+E2 post-step drain duration (s),180,[Measured],e2_campaign_burst/kafka_lag.csv,Slide 9
+opt_e2_step3x primary lag reduction (%),-11.58,[Calculated],00-ledger/RESULTS.md,Slide 9
+opt_e2_step3x post-step drain (s),128,[Measured],opt_e2_step3x/kafka_lag.csv,Slide 9
+E2 db-2 peak CPU (%),292.91,[Measured],00-ledger/results.csv,Slide 9
+Stage 1.5 s15_opt_e2_step3x lag (fresh vols),164,"[Measured, supplementary re-run, 2026-12-06, 3 live DB nodes]",00-ledger/results.csv,Slide 9
+Stage 1.5 s15_opt_e2_step3x p95 (ms),38.62,"[Measured, supplementary re-run, 2026-12-06, 3 live DB nodes]",00-ledger/results.csv,Slide 9
+CockroachDB Cloud share of baseline (%),40.15,[Calculated],00-ledger/COST.md,Slide 10
+15% contingency buffer (USD/mo),888.20,[Calculated],00-ledger/COST.md,Slide 10
+"Headroom below $8,000 at 12 vCPU (USD/mo)",1190.44,[Calculated],00-ledger/COST.md,Slide 10
+16 vCPU headroom (USD/mo),451.68,[Calculated],00-ledger/COST.md,Slide 10
+EKS 12 vCPU per-pod share at 33 pods,0.364,[Calculated],00-ledger/COST.md,Slide 10
+14-day active campaign burst cost (USD),195.35,[Calculated],00-ledger/COST.md,Slide 10
+S3 Parquet unit-cost multiplier vs 3x SSD,11.54,[Calculated],00-ledger/COST.md,"Slide 10, 12"
+Dec 2 live_presentation summary acked,220000,[Measured],00-ledger/results.csv,Slide 11

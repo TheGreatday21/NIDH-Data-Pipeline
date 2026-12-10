@@ -1,0 +1,21 @@
+global:
+  scrape_interval: 5s
+  evaluation_interval: 5s
+
+scrape_configs:
+  - job_name: 'nidh-ingest'
+    static_configs:
+      - targets: ['ingest-1:8000', 'ingest-2:8000']
+
+  - job_name: 'nidh-processors'
+    static_configs:
+      - targets: ['vacc-processor:9101', 'vacc-processor-2:9103', 'sensor-processor:9102']
+
+  - job_name: 'nidh-read-api'
+    static_configs:
+      - targets: ['read-api:8001']
+
+  - job_name: 'cockroachdb'
+    metrics_path: '/_status/vars'
+    static_configs:
+      - targets: ['db-1:8080', 'db-2:8080', 'db-3:8080']

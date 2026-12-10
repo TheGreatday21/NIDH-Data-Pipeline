@@ -1,0 +1,6 @@
+{
+  "component": "ingest-api (nidh-ingest-1 then nidh-ingest-2)",
+  "restart_1_utc": "2026-11-29T18:09:02Z",
+  "restart_2_utc": "2026-11-29T18:12:03Z",
+  "duration_sec": 600
+}

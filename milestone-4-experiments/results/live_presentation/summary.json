@@ -1,0 +1,24 @@
+{
+  "mode": "e1",
+  "run_label": "LIVE",
+  "k": 10,
+  "target_vacc_rec_s": 61.1,
+  "target_sensor_rec_s": 5.3,
+  "duration_sec": 3600.94,
+  "vacc_records_acked": 220000,
+  "d001_share_pct": 19.94,
+  "vacc_throughput_rec_s": 61.1,
+  "vacc_batches_ok": 4400,
+  "vacc_batches_err": 0,
+  "vacc_batches_429": 0,
+  "vacc_total_retries": 0,
+  "error_rate_pct": 0.0,
+  "latency_ms": {
+    "p50": 35.38,
+    "p95": 61.84,
+    "p99": 148.26,
+    "max": 1280.78
+  },
+  "sensor_readings_acked": 17945,
+  "sensor_errors": 0
+}

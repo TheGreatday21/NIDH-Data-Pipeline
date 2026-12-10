@@ -1,0 +1,409 @@
+# NIDH Scaled Local Prototype (Milestone 3 — MacBook Pro M1 Pro ARM64, 16 GB RAM, k = 10)
+# Single start command: ./start.sh  (or `docker compose up -d --build` after generating TLS certs)
+
+services:
+  # 1. OPERATIONAL DISTRIBUTED DATABASE: 3-Node CockroachDB v24.1 (Raft RF=3)
+  db-1:
+    image: cockroachdb/cockroach:v24.1.7
+    container_name: nidh-db-1
+    command: start --insecure --join=db-1,db-2,db-3 --advertise-addr=db-1 --cache=192MiB --max-sql-memory=192MiB
+    ports:
+      - "26257:26257"
+      - "8080:8080"
+    volumes:
+      - db1_data:/cockroach/cockroach-data
+    networks:
+      - nidh-net
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost:8080/health || exit 1"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  db-2:
+    image: cockroachdb/cockroach:v24.1.7
+    container_name: nidh-db-2
+    command: start --insecure --join=db-1,db-2,db-3 --advertise-addr=db-2 --cache=192MiB --max-sql-memory=192MiB
+    ports:
+      - "26258:26257"
+      - "8081:8080"
+    volumes:
+      - db2_data:/cockroach/cockroach-data
+    networks:
+      - nidh-net
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost:8080/health || exit 1"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  db-3:
+    image: cockroachdb/cockroach:v24.1.7
+    container_name: nidh-db-3
+    command: start --insecure --join=db-1,db-2,db-3 --advertise-addr=db-3 --cache=192MiB --max-sql-memory=192MiB
+    ports:
+      - "26259:26257"
+    volumes:
+      - db3_data:/cockroach/cockroach-data
+    networks:
+      - nidh-net
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost:8080/health || exit 1"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  db-init:
+    image: cockroachdb/cockroach:v24.1.7
+    container_name: nidh-db-init
+    env_file: .env
+    depends_on:
+      - db-1
+      - db-2
+      - db-3
+    volumes:
+      - ./db/init.sql:/init.sql:ro
+    networks:
+      - nidh-net
+    entrypoint: ["/bin/bash", "-c"]
+    command:
+      - |
+        set -e
+        echo "[db-init] Waiting for db-1 to accept connections..."
+        sleep 4
+        /cockroach/cockroach init --insecure --host=db-1 || true
+        for i in $$(seq 1 30); do
+          if /cockroach/cockroach sql --insecure --host=db-1 -e "SELECT 1;" >/dev/null 2>&1; then
+            break
+          fi
+          sleep 2
+        done
+        echo "[db-init] Applying NIDH schema (hash-sharded by child_id, RF=3)..."
+        /cockroach/cockroach sql --insecure --host=db-1 < /init.sql
+        if [[ -n "$${CRDB_CLUSTER_ORG:-}" && -n "$${CRDB_ENTERPRISE_LICENSE:-}" ]]; then
+          echo "[db-init] Applying CockroachDB Enterprise Trial license for org: $${CRDB_CLUSTER_ORG}..."
+          if /cockroach/cockroach sql --insecure --host=db-1 -e "SET CLUSTER SETTING cluster.organization = '$${CRDB_CLUSTER_ORG}';" && \
+             /cockroach/cockroach sql --insecure --host=db-1 -e "SET CLUSTER SETTING enterprise.license = '$${CRDB_ENTERPRISE_LICENSE}';"; then
+            echo "[db-init] Enterprise license ACTIVATED successfully!"
+          else
+            echo "[db-init] WARNING: Enterprise license activation returned an error (verify exact org string); continuing in multi-node Core mode."
+          fi
+        fi
+        echo "[db-init] Schema initialized cleanly."
+
+  # 2. DURABLE EVENT STREAM: 3-Node Apache Kafka 3.9.1 KRaft (RF=3, minISR=2)
+  broker-1:
+    image: apache/kafka:3.9.1
+    container_name: nidh-broker-1
+    environment:
+      CLUSTER_ID: "MkU3OEVBNTcwNTJENDM2Qk"
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: "broker,controller"
+      KAFKA_CONTROLLER_QUORUM_VOTERS: "1@broker-1:9093,2@broker-2:9093,3@broker-3:9093"
+      KAFKA_LISTENERS: "INTERNAL://0.0.0.0:29092,CONTROLLER://0.0.0.0:9093"
+      KAFKA_ADVERTISED_LISTENERS: "INTERNAL://broker-1:29092"
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: "INTERNAL:PLAINTEXT,CONTROLLER:PLAINTEXT"
+      KAFKA_INTER_BROKER_LISTENER_NAME: "INTERNAL"
+      KAFKA_CONTROLLER_LISTENER_NAMES: "CONTROLLER"
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 3
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 3
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 2
+      KAFKA_DEFAULT_REPLICATION_FACTOR: 3
+      KAFKA_MIN_INSYNC_REPLICAS: 2
+      KAFKA_LOG_DIRS: "/var/lib/kafka/data"
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "false"
+      KAFKA_HEAP_OPTS: "-Xmx256m -Xms256m"
+    volumes:
+      - broker1_data:/var/lib/kafka/data
+    networks:
+      - nidh-net
+
+  broker-2:
+    image: apache/kafka:3.9.1
+    container_name: nidh-broker-2
+    environment:
+      CLUSTER_ID: "MkU3OEVBNTcwNTJENDM2Qk"
+      KAFKA_NODE_ID: 2
+      KAFKA_PROCESS_ROLES: "broker,controller"
+      KAFKA_CONTROLLER_QUORUM_VOTERS: "1@broker-1:9093,2@broker-2:9093,3@broker-3:9093"
+      KAFKA_LISTENERS: "INTERNAL://0.0.0.0:29092,CONTROLLER://0.0.0.0:9093"
+      KAFKA_ADVERTISED_LISTENERS: "INTERNAL://broker-2:29092"
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: "INTERNAL:PLAINTEXT,CONTROLLER:PLAINTEXT"
+      KAFKA_INTER_BROKER_LISTENER_NAME: "INTERNAL"
+      KAFKA_CONTROLLER_LISTENER_NAMES: "CONTROLLER"
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 3
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 3
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 2
+      KAFKA_DEFAULT_REPLICATION_FACTOR: 3
+      KAFKA_MIN_INSYNC_REPLICAS: 2
+      KAFKA_LOG_DIRS: "/var/lib/kafka/data"
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "false"
+      KAFKA_HEAP_OPTS: "-Xmx256m -Xms256m"
+    volumes:
+      - broker2_data:/var/lib/kafka/data
+    networks:
+      - nidh-net
+
+  broker-3:
+    image: apache/kafka:3.9.1
+    container_name: nidh-broker-3
+    environment:
+      CLUSTER_ID: "MkU3OEVBNTcwNTJENDM2Qk"
+      KAFKA_NODE_ID: 3
+      KAFKA_PROCESS_ROLES: "broker,controller"
+      KAFKA_CONTROLLER_QUORUM_VOTERS: "1@broker-1:9093,2@broker-2:9093,3@broker-3:9093"
+      KAFKA_LISTENERS: "INTERNAL://0.0.0.0:29092,CONTROLLER://0.0.0.0:9093"
+      KAFKA_ADVERTISED_LISTENERS: "INTERNAL://broker-3:29092"
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: "INTERNAL:PLAINTEXT,CONTROLLER:PLAINTEXT"
+      KAFKA_INTER_BROKER_LISTENER_NAME: "INTERNAL"
+      KAFKA_CONTROLLER_LISTENER_NAMES: "CONTROLLER"
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 3
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 3
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 2
+      KAFKA_DEFAULT_REPLICATION_FACTOR: 3
+      KAFKA_MIN_INSYNC_REPLICAS: 2
+      KAFKA_LOG_DIRS: "/var/lib/kafka/data"
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "false"
+      KAFKA_HEAP_OPTS: "-Xmx256m -Xms256m"
+    volumes:
+      - broker3_data:/var/lib/kafka/data
+    networks:
+      - nidh-net
+
+  kafka-init:
+    image: apache/kafka:3.9.1
+    container_name: nidh-kafka-init
+    depends_on:
+      - broker-1
+      - broker-2
+      - broker-3
+    networks:
+      - nidh-net
+    entrypoint: ["/bin/bash", "-c"]
+    command:
+      - |
+        set -e
+        echo "[kafka-init] Waiting for 3-node Kafka KRaft cluster..."
+        for i in $$(seq 1 40); do
+          if /opt/kafka/bin/kafka-topics.sh --bootstrap-server broker-1:29092 --list >/dev/null 2>&1; then
+            break
+          fi
+          sleep 2
+        done
+        /opt/kafka/bin/kafka-topics.sh --bootstrap-server broker-1:29092 --create --if-not-exists \
+          --topic vaccination-events --partitions 6 --replication-factor 3 \
+          --config min.insync.replicas=2 --config retention.ms=604800000
+        /opt/kafka/bin/kafka-topics.sh --bootstrap-server broker-1:29092 --create --if-not-exists \
+          --topic sensor-readings --partitions 3 --replication-factor 3 \
+          --config min.insync.replicas=2 --config retention.ms=259200000
+        echo "[kafka-init] Topics created:"
+        /opt/kafka/bin/kafka-topics.sh --bootstrap-server broker-1:29092 --describe
+
+  # 3. HOT-KEY CACHE: Valkey 8 (BSD 3-Clause Redis-compatible)
+  valkey:
+    image: valkey/valkey:8-alpine
+    container_name: nidh-valkey
+    command: valkey-server --maxmemory 128mb --maxmemory-policy allkeys-lru
+    networks:
+      - nidh-net
+    healthcheck:
+      test: ["CMD", "valkey-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # 4. STATELESS INGESTION TIER (2 Replicas -> supports E5 rolling restart & F6)
+  ingest-1:
+    build:
+      context: .
+      dockerfile: services/ingest-api/Dockerfile
+    container_name: nidh-ingest-1
+    env_file: .env
+    environment:
+      NODE_NAME: ingest-1
+    depends_on:
+      kafka-init:
+        condition: service_completed_successfully
+    networks:
+      - nidh-net
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://localhost:8000/healthz')\""]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  ingest-2:
+    build:
+      context: .
+      dockerfile: services/ingest-api/Dockerfile
+    container_name: nidh-ingest-2
+    env_file: .env
+    environment:
+      NODE_NAME: ingest-2
+    depends_on:
+      kafka-init:
+        condition: service_completed_successfully
+    networks:
+      - nidh-net
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://localhost:8000/healthz')\""]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # 5. ISOLATED STREAM PROCESSORS & MOCK SMS GATEWAY (File Logger)
+  vacc-processor:
+    image: milestone-3-prototype-vacc-processor:latest
+    build:
+      context: .
+      dockerfile: services/processor/Dockerfile
+    container_name: nidh-vacc-processor
+    command: ["python", "-u", "vacc_processor.py"]
+    env_file: .env
+    environment:
+      METRICS_PORT: "9101"
+      MOCK_SMS_LOG: "/var/log/nidh/mock_sms.log"
+    volumes:
+      - ./logs:/var/log/nidh
+    depends_on:
+      db-init:
+        condition: service_completed_successfully
+      kafka-init:
+        condition: service_completed_successfully
+    networks:
+      - nidh-net
+    restart: unless-stopped
+
+  vacc-processor-2:
+    image: milestone-3-prototype-vacc-processor:latest
+    build:
+      context: .
+      dockerfile: services/processor/Dockerfile
+    container_name: nidh-vacc-processor-2
+    command: ["python", "-u", "vacc_processor.py"]
+    env_file: .env
+    environment:
+      METRICS_PORT: "9103"
+      MOCK_SMS_LOG: "/var/log/nidh/mock_sms.log"
+    volumes:
+      - ./logs:/var/log/nidh
+    depends_on:
+      db-init:
+        condition: service_completed_successfully
+      kafka-init:
+        condition: service_completed_successfully
+    networks:
+      - nidh-net
+    restart: unless-stopped
+
+  sensor-processor:
+    build:
+      context: .
+      dockerfile: services/processor/Dockerfile
+    container_name: nidh-sensor-processor
+    command: ["python", "-u", "sensor_processor.py"]
+    env_file: .env
+    environment:
+      METRICS_PORT: "9102"
+      MOCK_SMS_LOG: "/var/log/nidh/mock_sms.log"
+    volumes:
+      - ./logs:/var/log/nidh
+    depends_on:
+      db-init:
+        condition: service_completed_successfully
+      kafka-init:
+        condition: service_completed_successfully
+    networks:
+      - nidh-net
+    restart: unless-stopped
+
+  # 6. ISOLATED CQRS READ API + MINIMAL DASHBOARD
+  read-api:
+    build:
+      context: .
+      dockerfile: services/read-api/Dockerfile
+    container_name: nidh-read-api
+    env_file: .env
+    depends_on:
+      db-init:
+        condition: service_completed_successfully
+      valkey:
+        condition: service_healthy
+    networks:
+      - nidh-net
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://localhost:8001/healthz')\""]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # 7. EDGE TLS 1.3 REVERSE PROXY & DUAL-POOL RATE LIMITER
+  nginx:
+    image: nginx:1.27-alpine
+    container_name: nidh-nginx
+    ports:
+      - "8443:8443"
+      - "8088:8088"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./certs:/etc/nginx/certs:ro
+    depends_on:
+      ingest-1:
+        condition: service_healthy
+      ingest-2:
+        condition: service_healthy
+      read-api:
+        condition: service_healthy
+    networks:
+      - nidh-net
+    restart: unless-stopped
+
+  # 8. MONITORING: PROMETHEUS + PRE-PROVISIONED GRAFANA
+  prometheus:
+    image: prom/prometheus:v2.54.1
+    container_name: nidh-prometheus
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prom_data:/prometheus
+    networks:
+      - nidh-net
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana:11.2.2
+    container_name: nidh-grafana
+    env_file: .env
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - grafana_data:/var/lib/grafana
+    depends_on:
+      - prometheus
+    networks:
+      - nidh-net
+    restart: unless-stopped
+
+networks:
+  nidh-net:
+    name: nidh-net
+    driver: bridge
+
+volumes:
+  db1_data:
+  db2_data:
+  db3_data:
+  broker1_data:
+  broker2_data:
+  broker3_data:
+  prom_data:
+  grafana_data:

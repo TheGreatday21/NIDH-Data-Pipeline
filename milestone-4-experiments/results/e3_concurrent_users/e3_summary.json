@@ -1,0 +1,17 @@
+{
+  "mode": "e3",
+  "vus": 200,
+  "duration_sec": 601.45,
+  "total_requests_ok": 145230,
+  "total_errors": 0,
+  "error_rate_pct": 0.0,
+  "throughput_req_s": 241.47,
+  "cache_hit_rate_pct": 99.82,
+  "overall_latency_ms": {
+    "p50": 11.12,
+    "p95": 75.6,
+    "p99": 315.88
+  },
+  "hot_summary_p95_ms": 69.61,
+  "facility_query_p95_ms": 88.62
+}

@@ -1,0 +1,13 @@
+{
+  "log_dir": "/Users/thegreatday21/Desktop/MY_STUFF/UNIVERSITY/Year_Three/Cloud_and_Distributed_computing/FINAL_EXAM/NIDH_DATA_PIPELINE/milestone-4-experiments/results/e4_F2",
+  "final_kafka_lag": 0,
+  "sent_unique_ids": 44000,
+  "acked_valid_unique_ids": 44000,
+  "db_total_rows": 44000,
+  "lost_acknowledged_ids": 0,
+  "phantom_ids": 0,
+  "logical_duplicate_record_ids": 0,
+  "logical_duplicate_doses": 0,
+  "expected_rejects_unaccounted": 0,
+  "rejected_records_by_reason": {}
+}

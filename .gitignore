@@ -1,0 +1,63 @@
+# Secrets and local environment files
+.env
+**/.env
+.env.*
+**/.env.*
+!.env.example
+!**/.env.example
+
+# TLS certificates and private keys
+milestone-3-prototype/certs/
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+
+# Prototype runtime state, logs, and raw synthetic JSONL dumps
+milestone-3-prototype/logs/
+milestone-3-prototype/data/
+*.log
+*.jsonl
+milestone-4-experiments/results/dry_run/
+
+# Large screen recordings (exceed GitHub 100 MB limit)
+VIDEOS/
+*.mov
+*.mp4
+
+# Python caches and virtual environments
+.venv/
+**/.venv/
+__pycache__/
+**/__pycache__/
+*.py[cod]
+**/.pytest_cache/
+**/.mypy_cache/
+**/.ruff_cache/
+
+# OS, editor, Office temp, and local scratch files
+.DS_Store
+**/.DS_Store
+Thumbs.db
+~$*.docx
+~$*.pptx
+~$*.xlsx
+.vscode/
+.idea/
+.scratch/
+
+#removing the agent readmes and skills files 
+LIVE-PRESENTATION-PLAYBOOK.md
+AGENTS.md
+context.md
+GLOSSARY.md
+skills-lock.json
+.agents/
+docs/
+
+# Superseded rebuild workspace & external university exam files
+milestone-5-rebuild/
+DSC3219 Cloud and Distributed Computing - Exam.pdf
+milestone-5-report-defense/PROJECT-BASED-EXAM-REPORT-Template-vAdvent2026-Computing&Technology (1).docx
+

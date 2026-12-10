@@ -1,0 +1,60 @@
+{
+  "summary": {
+    "mode": "opt_step_3x",
+    "target_rec_s": 244.5,
+    "duration_sec": 300.01,
+    "records_acked": 73350,
+    "achieved_rec_s": 244.49,
+    "p50_ms": 32.69,
+    "p95_ms": 69.64,
+    "p99_ms": 150.91,
+    "shed_429": 0,
+    "errors": 0
+  },
+  "reconciliation": {
+    "log_dir": "/Users/thegreatday21/Desktop/MY_STUFF/UNIVERSITY/Year_Three/Cloud_and_Distributed_computing/FINAL_EXAM/NIDH_DATA_PIPELINE/milestone-4-experiments/results/opt_e2_step3x",
+    "final_kafka_lag": 0,
+    "sent_unique_ids": 73350,
+    "acked_valid_unique_ids": 73350,
+    "db_total_rows": 73350,
+    "lost_acknowledged_ids": 0,
+    "phantom_ids": 0,
+    "logical_duplicate_record_ids": 0,
+    "logical_duplicate_doses": 0,
+    "expected_rejects_unaccounted": 0,
+    "rejected_records_by_reason": {}
+  },
+  "resources": {
+    "peak_total_mem_mib": 4880.9,
+    "mean_total_mem_mib": 4731.7,
+    "peak_total_cpu_pct": 614.0,
+    "mean_total_cpu_pct": 384.0,
+    "top_cpu_containers": [
+      [
+        "nidh-db-2",
+        331.34
+      ],
+      [
+        "nidh-db-1",
+        182.77
+      ],
+      [
+        "nidh-db-3",
+        153.57
+      ],
+      [
+        "nidh-broker-1",
+        121.34
+      ],
+      [
+        "nidh-ingest-2",
+        40.99
+      ]
+    ]
+  },
+  "lag_stats": {
+    "max_vacc_lag": 20868,
+    "max_sensor_lag": 0,
+    "min_live_db_nodes": 3
+  }
+}

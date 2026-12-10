@@ -1,0 +1,24 @@
+{
+  "mode": "e1",
+  "run_label": "E3W",
+  "k": 10,
+  "target_vacc_rec_s": 61.1,
+  "target_sensor_rec_s": 5.3,
+  "duration_sec": 600.3,
+  "vacc_records_acked": 36700,
+  "d001_share_pct": 20.12,
+  "vacc_throughput_rec_s": 61.14,
+  "vacc_batches_ok": 734,
+  "vacc_batches_err": 0,
+  "vacc_batches_429": 0,
+  "vacc_total_retries": 0,
+  "error_rate_pct": 0.0,
+  "latency_ms": {
+    "p50": 33.02,
+    "p95": 104.03,
+    "p99": 258.85,
+    "max": 580.46
+  },
+  "sensor_readings_acked": 2995,
+  "sensor_errors": 0
+}

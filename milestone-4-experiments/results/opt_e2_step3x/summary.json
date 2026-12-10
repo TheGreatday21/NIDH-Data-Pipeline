@@ -1,0 +1,12 @@
+{
+  "mode": "opt_step_3x",
+  "target_rec_s": 244.5,
+  "duration_sec": 300.01,
+  "records_acked": 73350,
+  "achieved_rec_s": 244.49,
+  "p50_ms": 32.69,
+  "p95_ms": 69.64,
+  "p99_ms": 150.91,
+  "shed_429": 0,
+  "errors": 0
+}

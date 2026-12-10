@@ -8,19 +8,19 @@ The Ingestion API returns **`HTTP 202 Accepted` (Acknowledged)** to a clinic tab
 
 ```text
 [Tablet Batch POST]
-   │  (1) Auth + schema + SYN- prefix check + stamp ingested_at_server (UTC)
+   │  (1) Auth + batch envelope check (≤500, valid device_send_ts) + stamp ingested_at_server & clock skew (UTC)
    ▼
 [Stateless Ingestion API]
    │  (2) Publish vaccination records keyed by child_id to Vaccination Stream Topic
    │      (Production: RF=3 across 3 AZs, min_insync_replicas=2, acks=all)
-   │      (Prototype:  RF=2 across 2 stoppable broker containers, min_insync=2, acks=all)
+   │      (Prototype:  RF=3 across 3 stoppable broker containers, min_insync=2, acks=all)
    ▼
 [Durable Partitioned Broker — Quorum / ISR Commit Barrier #1] ◄── ★ ACKNOWLEDGEMENT POINT ★
    │  (3) Return 202 Accepted {batch_id, acked_record_ids, server_utc} to Tablet
    ▼
-[Async Stream Processor] ──► Validate / Dedup / Clock Check ──► [Operational DB Quorum Commit Barrier #2]
-                                                                 (3 nodes, majority consensus commit)
-                                                                 └─► Commit broker consumer offset ONLY AFTER DB commit
+[Async Stream Processor] ──► Validate SYN-*/Schema, Clock Bounds, Dedup & Merge ──► [Operational DB Quorum Commit Barrier #2]
+                                 └─► Bad single rows -> Reject Store (DLQ)           (3 nodes, majority consensus commit)
+                                                                                     └─► Commit broker consumer offset ONLY AFTER DB commit
 ```
 
 ### Why This Exact Point Satisfies All Constraints
@@ -34,7 +34,7 @@ The Ingestion API returns **`HTTP 202 Accepted` (Acknowledged)** to a clinic tab
 | Dimension | Production Design | Scaled Local Prototype (M1 Pro, Docker) |
 | :--- | :--- | :--- |
 | **Failure domains** | 3 independent Availability Zones (separate power, network, cooling) | Separate containers on 1 laptop (simulates node/network faults, NOT host power loss) |
-| **Broker durability** | `RF=3`, `min_insync_replicas=2`, `acks=all`, multi-AZ EBS/NVMe + WAL flush | `RF=2` (2 independently stoppable brokers), `min_insync=2`, `acks=all`, persistent volumes |
+| **Broker durability** | `RF=3`, `min_insync_replicas=2`, `acks=all`, multi-AZ EBS/NVMe + WAL flush | `RF=3` (3 independently stoppable brokers), `min_insync=2`, `acks=all`, persistent volumes (3 nodes ensure `F2` single-broker kill keeps `2-of-3` write quorum live) |
 | **Operational DB durability** | 3-node consensus/synchronous quorum across 3 AZs (`2-of-3` write majority) | 3-node replicated cluster in Docker (`2-of-3` write majority); survives stopping/partitioning 1 node |
 | **What D1 proves** | Real multi-AZ survival of acknowledged records under single-node/zone crash | Reproducible survival of acknowledged records under single-container kill/restart (20/20 runs) |
 

@@ -1,0 +1,13 @@
+{
+  "fault_id": "F2",
+  "description": "Hard-stop one Apache Kafka KRaft broker (nidh-broker-1)",
+  "inject_cmd": "docker kill nidh-broker-1 >/dev/null",
+  "recover_cmd": "docker start nidh-broker-1 >/dev/null",
+  "t_start_utc": "2026-11-30T06:45:21Z",
+  "t_inject_utc": "2026-11-30T06:50:21Z",
+  "t_recover_utc": "2026-11-30T06:52:22Z",
+  "t_end_utc": "2026-11-30T06:57:22Z",
+  "steady_pre_sec": 300,
+  "fault_hold_sec": 120,
+  "observe_post_sec": 300
+}

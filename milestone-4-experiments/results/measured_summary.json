@@ -1,0 +1,836 @@
+{
+  "e1": {
+    "runs_completed": 3,
+    "throughput_mean_rec_s": 61.11,
+    "throughput_spread_rec_s": [
+      61.09,
+      61.15
+    ],
+    "p95_mean_ms": 52.92,
+    "p95_spread_ms": [
+      48.79,
+      56.37
+    ],
+    "runs": [
+      {
+        "mode": "e1",
+        "run_label": "E1R1",
+        "k": 10,
+        "target_vacc_rec_s": 61.1,
+        "target_sensor_rec_s": 5.3,
+        "duration_sec": 600.77,
+        "vacc_records_acked": 36700,
+        "d001_share_pct": 20.06,
+        "vacc_throughput_rec_s": 61.09,
+        "vacc_batches_ok": 734,
+        "vacc_batches_err": 0,
+        "vacc_batches_429": 0,
+        "vacc_total_retries": 0,
+        "error_rate_pct": 0.0,
+        "latency_ms": {
+          "p50": 35.73,
+          "p95": 56.37,
+          "p99": 101.28,
+          "max": 205.09
+        },
+        "sensor_readings_acked": 2995,
+        "sensor_errors": 0,
+        "reconciliation": {
+          "log_dir": "/Users/thegreatday21/Desktop/MY_STUFF/UNIVERSITY/Year_Three/Cloud_and_Distributed_computing/FINAL_EXAM/NIDH_DATA_PIPELINE/milestone-4-experiments/results/e1_run1",
+          "final_kafka_lag": 0,
+          "sent_unique_ids": 36700,
+          "acked_valid_unique_ids": 36700,
+          "db_total_rows": 36700,
+          "lost_acknowledged_ids": 0,
+          "phantom_ids": 0,
+          "logical_duplicate_record_ids": 0,
+          "logical_duplicate_doses": 0,
+          "expected_rejects_unaccounted": 0,
+          "rejected_records_by_reason": {}
+        },
+        "resources": {
+          "peak_total_mem_mib": 4752.7,
+          "mean_total_mem_mib": 4602.2,
+          "peak_total_cpu_pct": 329.4,
+          "mean_total_cpu_pct": 110.2,
+          "top_cpu_containers": [
+            [
+              "nidh-db-1",
+              155.54
+            ],
+            [
+              "nidh-broker-1",
+              135.0
+            ],
+            [
+              "nidh-db-2",
+              64.22
+            ],
+            [
+              "nidh-db-3",
+              44.33
+            ],
+            [
+              "nidh-broker-3",
+              33.0
+            ]
+          ]
+        },
+        "lag_stats": {
+          "max_vacc_lag": 98,
+          "max_sensor_lag": 7,
+          "min_live_db_nodes": 3
+        }
+      },
+      {
+        "mode": "e1",
+        "run_label": "E1R2",
+        "k": 10,
+        "target_vacc_rec_s": 61.1,
+        "target_sensor_rec_s": 5.3,
+        "duration_sec": 600.14,
+        "vacc_records_acked": 36700,
+        "d001_share_pct": 20.05,
+        "vacc_throughput_rec_s": 61.15,
+        "vacc_batches_ok": 734,
+        "vacc_batches_err": 0,
+        "vacc_batches_429": 0,
+        "vacc_total_retries": 0,
+        "error_rate_pct": 0.0,
+        "latency_ms": {
+          "p50": 34.5,
+          "p95": 48.79,
+          "p99": 78.77,
+          "max": 267.06
+        },
+        "sensor_readings_acked": 2990,
+        "sensor_errors": 0,
+        "reconciliation": {
+          "log_dir": "/Users/thegreatday21/Desktop/MY_STUFF/UNIVERSITY/Year_Three/Cloud_and_Distributed_computing/FINAL_EXAM/NIDH_DATA_PIPELINE/milestone-4-experiments/results/e1_run2",
+          "final_kafka_lag": 0,
+          "sent_unique_ids": 36700,
+          "acked_valid_unique_ids": 36700,
+          "db_total_rows": 36700,
+          "lost_acknowledged_ids": 0,
+          "phantom_ids": 0,
+          "logical_duplicate_record_ids": 0,
+          "logical_duplicate_doses": 0,
+          "expected_rejects_unaccounted": 0,
+          "rejected_records_by_reason": {}
+        },
+        "resources": {
+          "peak_total_mem_mib": 4874.7,
+          "mean_total_mem_mib": 4759.6,
+          "peak_total_cpu_pct": 441.5,
+          "mean_total_cpu_pct": 112.2,
+          "top_cpu_containers": [
+            [
+              "nidh-db-1",
+              190.57
+            ],
+            [
+              "nidh-db-3",
+              132.11
+            ],
+            [
+              "nidh-db-2",
+              112.91
+            ],
+            [
+              "nidh-broker-1",
+              33.4
+            ],
+            [
+              "nidh-broker-3",
+              31.69
+            ]
+          ]
+        },
+        "lag_stats": {
+          "max_vacc_lag": 95,
+          "max_sensor_lag": 9,
+          "min_live_db_nodes": 3
+        }
+      },
+      {
+        "mode": "e1",
+        "run_label": "E1R3",
+        "k": 10,
+        "target_vacc_rec_s": 61.1,
+        "target_sensor_rec_s": 5.3,
+        "duration_sec": 600.7,
+        "vacc_records_acked": 36700,
+        "d001_share_pct": 19.66,
+        "vacc_throughput_rec_s": 61.1,
+        "vacc_batches_ok": 734,
+        "vacc_batches_err": 0,
+        "vacc_batches_429": 0,
+        "vacc_total_retries": 0,
+        "error_rate_pct": 0.0,
+        "latency_ms": {
+          "p50": 35.3,
+          "p95": 53.59,
+          "p99": 84.54,
+          "max": 201.9
+        },
+        "sensor_readings_acked": 2995,
+        "sensor_errors": 0,
+        "reconciliation": {
+          "log_dir": "/Users/thegreatday21/Desktop/MY_STUFF/UNIVERSITY/Year_Three/Cloud_and_Distributed_computing/FINAL_EXAM/NIDH_DATA_PIPELINE/milestone-4-experiments/results/e1_run3",
+          "final_kafka_lag": 0,
+          "sent_unique_ids": 36700,
+          "acked_valid_unique_ids": 36700,
+          "db_total_rows": 36700,
+          "lost_acknowledged_ids": 0,
+          "phantom_ids": 0,
+          "logical_duplicate_record_ids": 0,
+          "logical_duplicate_doses": 0,
+          "expected_rejects_unaccounted": 0,
+          "rejected_records_by_reason": {}
+        },
+        "resources": {
+          "peak_total_mem_mib": 4963.8,
+          "mean_total_mem_mib": 4881.9,
+          "peak_total_cpu_pct": 344.4,
+          "mean_total_cpu_pct": 115.9,
+          "top_cpu_containers": [
+            [
+              "nidh-db-1",
+              172.58
+            ],
+            [
+              "nidh-db-2",
+              89.25
+            ],
+            [
+              "nidh-db-3",
+              74.46
+            ],
+            [
+              "nidh-broker-1",
+              68.22
+            ],
+            [
+              "nidh-broker-2",
+              22.18
+            ]
+          ]
+        },
+        "lag_stats": {
+          "max_vacc_lag": 101,
+          "max_sensor_lag": 8,
+          "min_live_db_nodes": 3
+        }
+      }
+    ]
+  },
+  "e2": {
+    "mode": "e2",
+    "k": 10,
+    "burst_30min_total_records": 115600,
+    "grand_total_records": 237850,
+    "phases": [
+      {
+        "phase": "ramp_up",
+        "duration_sec": 300.0,
+        "target_end_rec_s": 81.5,
+        "records_acked": 14050,
+        "achieved_rec_s": 46.83,
+        "p50_ms": 36.05,
+        "p95_ms": 48.94,
+        "p99_ms": 59.05,
+        "shed_429": 0,
+        "errors": 0
+      },
+      {
+        "phase": "plateau_1x",
+        "duration_sec": 900.0,
+        "target_end_rec_s": 81.5,
+        "records_acked": 73350,
+        "achieved_rec_s": 81.5,
+        "p50_ms": 34.06,
+        "p95_ms": 48.54,
+        "p99_ms": 66.06,
+        "shed_429": 0,
+        "errors": 0
+      },
+      {
+        "phase": "ramp_down",
+        "duration_sec": 600.0,
+        "target_end_rec_s": 12.2,
+        "records_acked": 28200,
+        "achieved_rec_s": 47.0,
+        "p50_ms": 35.3,
+        "p95_ms": 48.28,
+        "p99_ms": 61.66,
+        "shed_429": 0,
+        "errors": 0
+      },
+      {
+        "phase": "step_2x",
+        "duration_sec": 300.0,
+        "target_end_rec_s": 163.0,
+        "records_acked": 48900,
+        "achieved_rec_s": 163.0,
+        "p50_ms": 30.94,
+        "p95_ms": 44.97,
+        "p99_ms": 63.23,
+        "shed_429": 0,
+        "errors": 0
+      },
+      {
+        "phase": "step_3x",
+        "duration_sec": 300.0,
+        "target_end_rec_s": 244.5,
+        "records_acked": 73350,
+        "achieved_rec_s": 244.5,
+        "p50_ms": 31.21,
+        "p95_ms": 55.79,
+        "p99_ms": 99.85,
+        "shed_429": 0,
+        "errors": 0
+      }
+    ],
+    "reconciliation": {
+      "log_dir": "/Users/thegreatday21/Desktop/MY_STUFF/UNIVERSITY/Year_Three/Cloud_and_Distributed_computing/FINAL_EXAM/NIDH_DATA_PIPELINE/milestone-4-experiments/results/e2_campaign_burst",
+      "final_kafka_lag": 0,
+      "sent_unique_ids": 237850,
+      "acked_valid_unique_ids": 237850,
+      "db_total_rows": 237850,
+      "lost_acknowledged_ids": 0,
+      "phantom_ids": 0,
+      "logical_duplicate_record_ids": 0,
+      "logical_duplicate_doses": 0,
+      "expected_rejects_unaccounted": 0,
+      "rejected_records_by_reason": {}
+    },
+    "resources": {
+      "peak_total_mem_mib": 4791.3,
+      "mean_total_mem_mib": 4467.1,
+      "peak_total_cpu_pct": 451.6,
+      "mean_total_cpu_pct": 130.9,
+      "top_cpu_containers": [
+        [
+          "nidh-db-2",
+          292.91
+        ],
+        [
+          "nidh-db-3",
+          132.51
+        ],
+        [
+          "nidh-broker-1",
+          115.93
+        ],
+        [
+          "nidh-broker-3",
+          27.67
+        ],
+        [
+          "nidh-broker-2",
+          22.55
+        ]
+      ]
+    },
+    "lag_stats": {
+      "max_vacc_lag": 23600,
+      "max_sensor_lag": 0,
+      "min_live_db_nodes": 2
+    }
+  },
+  "e3": {
+    "writes": {
+      "mode": "e1",
+      "run_label": "E3W",
+      "k": 10,
+      "target_vacc_rec_s": 61.1,
+      "target_sensor_rec_s": 5.3,
+      "duration_sec": 600.3,
+      "vacc_records_acked": 36700,
+      "d001_share_pct": 20.12,
+      "vacc_throughput_rec_s": 61.14,
+      "vacc_batches_ok": 734,
+      "vacc_batches_err": 0,
+      "vacc_batches_429": 0,
+      "vacc_total_retries": 0,
+      "error_rate_pct": 0.0,
+      "latency_ms": {
+        "p50": 33.02,
+        "p95": 104.03,
+        "p99": 258.85,
+        "max": 580.46
+      },
+      "sensor_readings_acked": 2995,
+      "sensor_errors": 0
+    },
+    "reads": {
+      "mode": "e3",
+      "vus": 200,
+      "duration_sec": 601.45,
+      "total_requests_ok": 145230,
+      "total_errors": 0,
+      "error_rate_pct": 0.0,
+      "throughput_req_s": 241.47,
+      "cache_hit_rate_pct": 99.82,
+      "overall_latency_ms": {
+        "p50": 11.12,
+        "p95": 75.6,
+        "p99": 315.88
+      },
+      "hot_summary_p95_ms": 69.61,
+      "facility_query_p95_ms": 88.62
+    },
+    "reconciliation": {
+      "log_dir": "/Users/thegreatday21/Desktop/MY_STUFF/UNIVERSITY/Year_Three/Cloud_and_Distributed_computing/FINAL_EXAM/NIDH_DATA_PIPELINE/milestone-4-experiments/results/e3_concurrent_users",
+      "final_kafka_lag": 0,
+      "sent_unique_ids": 36700,
+      "acked_valid_unique_ids": 36700,
+      "db_total_rows": 36804,
+      "lost_acknowledged_ids": 0,
+      "phantom_ids": 0,
+      "logical_duplicate_record_ids": 0,
+      "logical_duplicate_doses": 0,
+      "expected_rejects_unaccounted": 0,
+      "rejected_records_by_reason": {
+        "PROFILE_CONFLICT_SUPERSEDED": 1,
+        "SCHEMA_INVALID": 1,
+        "LOGICAL_DUPLICATE_DOSE": 1
+      }
+    },
+    "resources": {
+      "peak_total_mem_mib": 5100.6,
+      "mean_total_mem_mib": 5003.1,
+      "peak_total_cpu_pct": 518.8,
+      "mean_total_cpu_pct": 350.3,
+      "top_cpu_containers": [
+        [
+          "nidh-db-1",
+          258.89
+        ],
+        [
+          "nidh-broker-1",
+          119.28
+        ],
+        [
+          "nidh-db-2",
+          95.02
+        ],
+        [
+          "nidh-nginx",
+          76.86
+        ],
+        [
+          "nidh-read-api",
+          76.77
+        ]
+      ]
+    }
+  },
+  "e4": {
+    "F1": {
+      "summary": {
+        "mode": "e1",
+        "run_label": "E4F1",
+        "k": 10,
+        "target_vacc_rec_s": 61.1,
+        "target_sensor_rec_s": 5.3,
+        "duration_sec": 720.1,
+        "vacc_records_acked": 44000,
+        "d001_share_pct": 19.98,
+        "vacc_throughput_rec_s": 61.1,
+        "vacc_batches_ok": 880,
+        "vacc_batches_err": 0,
+        "vacc_batches_429": 0,
+        "vacc_total_retries": 0,
+        "error_rate_pct": 0.0,
+        "latency_ms": {
+          "p50": 34.19,
+          "p95": 50.78,
+          "p99": 71.71,
+          "max": 130.41
+        },
+        "sensor_readings_acked": 3590,
+        "sensor_errors": 0
+      },
+      "timeline": {
+        "fault_id": "F1",
+        "description": "Hard-stop one CockroachDB node (nidh-db-1)",
+        "inject_cmd": "docker kill nidh-db-1 >/dev/null",
+        "recover_cmd": "docker start nidh-db-1 >/dev/null",
+        "t_start_utc": "2026-11-29T18:16:13Z",
+        "t_inject_utc": "2026-11-29T18:21:13Z",
+        "t_recover_utc": "2026-11-29T18:23:14Z",
+        "t_end_utc": "2026-11-29T18:28:14Z",
+        "steady_pre_sec": 300,
+        "fault_hold_sec": 120,
+        "observe_post_sec": 300
+      },
+      "reconciliation": {
+        "log_dir": "/Users/thegreatday21/Desktop/MY_STUFF/UNIVERSITY/Year_Three/Cloud_and_Distributed_computing/FINAL_EXAM/NIDH_DATA_PIPELINE/milestone-4-experiments/results/e4_F1",
+        "final_kafka_lag": 0,
+        "sent_unique_ids": 44000,
+        "acked_valid_unique_ids": 44000,
+        "db_total_rows": 44000,
+        "lost_acknowledged_ids": 0,
+        "phantom_ids": 0,
+        "logical_duplicate_record_ids": 0,
+        "logical_duplicate_doses": 0,
+        "expected_rejects_unaccounted": 0,
+        "rejected_records_by_reason": {}
+      },
+      "lag_stats": {
+        "max_vacc_lag": 694,
+        "max_sensor_lag": 30,
+        "min_live_db_nodes": 2
+      }
+    },
+    "F5": {
+      "summary": {
+        "mode": "e1",
+        "run_label": "E4F5",
+        "k": 10,
+        "target_vacc_rec_s": 61.1,
+        "target_sensor_rec_s": 5.3,
+        "duration_sec": 720.33,
+        "vacc_records_acked": 44000,
+        "d001_share_pct": 20.02,
+        "vacc_throughput_rec_s": 61.08,
+        "vacc_batches_ok": 880,
+        "vacc_batches_err": 0,
+        "vacc_batches_429": 0,
+        "vacc_total_retries": 0,
+        "error_rate_pct": 0.0,
+        "latency_ms": {
+          "p50": 33.33,
+          "p95": 46.97,
+          "p99": 59.71,
+          "max": 145.57
+        },
+        "sensor_readings_acked": 3590,
+        "sensor_errors": 0
+      },
+      "timeline": {
+        "fault_id": "F5",
+        "description": "Network-partition CockroachDB node (nidh-db-1) from nidh-net",
+        "inject_cmd": "docker network disconnect nidh-net nidh-db-1",
+        "recover_cmd": "docker network connect --alias db-1 nidh-net nidh-db-1",
+        "t_start_utc": "2026-11-30T06:31:42Z",
+        "t_inject_utc": "2026-11-30T06:36:42Z",
+        "t_recover_utc": "2026-11-30T06:38:42Z",
+        "t_end_utc": "2026-11-30T06:43:43Z",
+        "steady_pre_sec": 300,
+        "fault_hold_sec": 120,
+        "observe_post_sec": 300
+      },
+      "reconciliation": {
+        "log_dir": "/Users/thegreatday21/Desktop/MY_STUFF/UNIVERSITY/Year_Three/Cloud_and_Distributed_computing/FINAL_EXAM/NIDH_DATA_PIPELINE/milestone-4-experiments/results/e4_F5",
+        "final_kafka_lag": 0,
+        "sent_unique_ids": 44000,
+        "acked_valid_unique_ids": 44000,
+        "db_total_rows": 44000,
+        "lost_acknowledged_ids": 0,
+        "phantom_ids": 0,
+        "logical_duplicate_record_ids": 0,
+        "logical_duplicate_doses": 0,
+        "expected_rejects_unaccounted": 0,
+        "rejected_records_by_reason": {}
+      },
+      "lag_stats": {
+        "max_vacc_lag": 96,
+        "max_sensor_lag": 9,
+        "min_live_db_nodes": 2
+      }
+    },
+    "F2": {
+      "summary": {
+        "mode": "e1",
+        "run_label": "E4F2",
+        "k": 10,
+        "target_vacc_rec_s": 61.1,
+        "target_sensor_rec_s": 5.3,
+        "duration_sec": 720.26,
+        "vacc_records_acked": 44000,
+        "d001_share_pct": 19.91,
+        "vacc_throughput_rec_s": 61.09,
+        "vacc_batches_ok": 880,
+        "vacc_batches_err": 0,
+        "vacc_batches_429": 0,
+        "vacc_total_retries": 0,
+        "error_rate_pct": 0.0,
+        "latency_ms": {
+          "p50": 35.49,
+          "p95": 57.94,
+          "p99": 1344.1,
+          "max": 8705.95
+        },
+        "sensor_readings_acked": 3550,
+        "sensor_errors": 1
+      },
+      "timeline": {
+        "fault_id": "F2",
+        "description": "Hard-stop one Apache Kafka KRaft broker (nidh-broker-1)",
+        "inject_cmd": "docker kill nidh-broker-1 >/dev/null",
+        "recover_cmd": "docker start nidh-broker-1 >/dev/null",
+        "t_start_utc": "2026-11-30T06:45:21Z",
+        "t_inject_utc": "2026-11-30T06:50:21Z",
+        "t_recover_utc": "2026-11-30T06:52:22Z",
+        "t_end_utc": "2026-11-30T06:57:22Z",
+        "steady_pre_sec": 300,
+        "fault_hold_sec": 120,
+        "observe_post_sec": 300
+      },
+      "reconciliation": {
+        "log_dir": "/Users/thegreatday21/Desktop/MY_STUFF/UNIVERSITY/Year_Three/Cloud_and_Distributed_computing/FINAL_EXAM/NIDH_DATA_PIPELINE/milestone-4-experiments/results/e4_F2",
+        "final_kafka_lag": 0,
+        "sent_unique_ids": 44000,
+        "acked_valid_unique_ids": 44000,
+        "db_total_rows": 44000,
+        "lost_acknowledged_ids": 0,
+        "phantom_ids": 0,
+        "logical_duplicate_record_ids": 0,
+        "logical_duplicate_doses": 0,
+        "expected_rejects_unaccounted": 0,
+        "rejected_records_by_reason": {}
+      },
+      "lag_stats": {
+        "max_vacc_lag": 385,
+        "max_sensor_lag": 8,
+        "min_live_db_nodes": 2
+      }
+    }
+  },
+  "e5": {
+    "summary": {
+      "mode": "e1",
+      "run_label": "E5",
+      "k": 10,
+      "target_vacc_rec_s": 61.1,
+      "target_sensor_rec_s": 5.3,
+      "duration_sec": 600.77,
+      "vacc_records_acked": 36700,
+      "d001_share_pct": 20.01,
+      "vacc_throughput_rec_s": 61.09,
+      "vacc_batches_ok": 734,
+      "vacc_batches_err": 0,
+      "vacc_batches_429": 0,
+      "vacc_total_retries": 0,
+      "error_rate_pct": 0.0,
+      "latency_ms": {
+        "p50": 33.98,
+        "p95": 51.62,
+        "p99": 71.19,
+        "max": 1447.67
+      },
+      "sensor_readings_acked": 2995,
+      "sensor_errors": 0
+    },
+    "timeline": {
+      "component": "ingest-api (nidh-ingest-1 then nidh-ingest-2)",
+      "restart_1_utc": "2026-11-29T18:09:02Z",
+      "restart_2_utc": "2026-11-29T18:12:03Z",
+      "duration_sec": 600
+    },
+    "reconciliation": {
+      "log_dir": "/Users/thegreatday21/Desktop/MY_STUFF/UNIVERSITY/Year_Three/Cloud_and_Distributed_computing/FINAL_EXAM/NIDH_DATA_PIPELINE/milestone-4-experiments/results/e5_planned_downtime",
+      "final_kafka_lag": 0,
+      "sent_unique_ids": 36700,
+      "acked_valid_unique_ids": 36700,
+      "db_total_rows": 36700,
+      "lost_acknowledged_ids": 0,
+      "phantom_ids": 0,
+      "logical_duplicate_record_ids": 0,
+      "logical_duplicate_doses": 0,
+      "expected_rejects_unaccounted": 0,
+      "rejected_records_by_reason": {}
+    }
+  },
+  "e6": {
+    "summary": {
+      "mode": "e6",
+      "normal_batches": 100,
+      "resent_3pct": 3,
+      "replayed_500_times": 3,
+      "conflicting_children": 100
+    },
+    "reconciliation": {
+      "log_dir": "/Users/thegreatday21/Desktop/MY_STUFF/UNIVERSITY/Year_Three/Cloud_and_Distributed_computing/FINAL_EXAM/NIDH_DATA_PIPELINE/milestone-4-experiments/results/e6_duplicates_conflicts",
+      "final_kafka_lag": 0,
+      "sent_unique_ids": 2700,
+      "acked_valid_unique_ids": 2700,
+      "db_total_rows": 2700,
+      "lost_acknowledged_ids": 0,
+      "phantom_ids": 0,
+      "logical_duplicate_record_ids": 0,
+      "logical_duplicate_doses": 0,
+      "expected_rejects_unaccounted": 0,
+      "rejected_records_by_reason": {
+        "PROFILE_CONFLICT_SUPERSEDED": 100
+      },
+      "e6_conflicts_checked": 100,
+      "e6_conflicts_matched_policy": 100
+    }
+  },
+  "d1": {
+    "summary": {
+      "mode": "d1",
+      "target_container": "nidh-broker-1",
+      "iterations": 20,
+      "acked_count": 20,
+      "runs": [
+        {
+          "run": 1,
+          "record_id": "40bcf307-b940-4f1d-97fd-4f6dc6c294fe",
+          "acked": true,
+          "ack_latency_ms": 29.17,
+          "handled_by": "ingest-1"
+        },
+        {
+          "run": 2,
+          "record_id": "366c991f-7c9a-453b-bef7-39d7c6e96d41",
+          "acked": true,
+          "ack_latency_ms": 49.59,
+          "handled_by": "ingest-2"
+        },
+        {
+          "run": 3,
+          "record_id": "92752f05-b539-4249-82f7-21abf625f1f1",
+          "acked": true,
+          "ack_latency_ms": 77.76,
+          "handled_by": "ingest-1"
+        },
+        {
+          "run": 4,
+          "record_id": "b7d66c9d-9fee-43ac-8896-72b9c3ab82ec",
+          "acked": true,
+          "ack_latency_ms": 822.44,
+          "handled_by": "ingest-2"
+        },
+        {
+          "run": 5,
+          "record_id": "e3e97498-2608-48e4-ac46-9aeaa1501cd1",
+          "acked": true,
+          "ack_latency_ms": 36.36,
+          "handled_by": "ingest-1"
+        },
+        {
+          "run": 6,
+          "record_id": "e8bdc3c1-b8df-4597-909f-f9aafcd2cf86",
+          "acked": true,
+          "ack_latency_ms": 21.94,
+          "handled_by": "ingest-2"
+        },
+        {
+          "run": 7,
+          "record_id": "dea9c30c-fb46-4658-b632-3d189401d9a4",
+          "acked": true,
+          "ack_latency_ms": 149.67,
+          "handled_by": "ingest-1"
+        },
+        {
+          "run": 8,
+          "record_id": "5a2bb0f1-f062-4c58-94f9-3fa4f8728d9f",
+          "acked": true,
+          "ack_latency_ms": 26.19,
+          "handled_by": "ingest-2"
+        },
+        {
+          "run": 9,
+          "record_id": "fc81e633-4535-4811-9a59-b99d52a1f8a9",
+          "acked": true,
+          "ack_latency_ms": 50.15,
+          "handled_by": "ingest-1"
+        },
+        {
+          "run": 10,
+          "record_id": "1195d156-5b83-42dd-aef2-6f4ebbf80f29",
+          "acked": true,
+          "ack_latency_ms": 68.43,
+          "handled_by": "ingest-2"
+        },
+        {
+          "run": 11,
+          "record_id": "f13e28a3-fdf7-4e3b-9d56-86ef92a4ec3d",
+          "acked": true,
+          "ack_latency_ms": 43.52,
+          "handled_by": "ingest-1"
+        },
+        {
+          "run": 12,
+          "record_id": "3ec14b40-5d12-415d-b57b-6f33c9a83072",
+          "acked": true,
+          "ack_latency_ms": 38.27,
+          "handled_by": "ingest-2"
+        },
+        {
+          "run": 13,
+          "record_id": "19dfaa4c-8a19-487e-a29a-55c52ab59ab9",
+          "acked": true,
+          "ack_latency_ms": 30.46,
+          "handled_by": "ingest-1"
+        },
+        {
+          "run": 14,
+          "record_id": "87d11e59-09d2-41de-a945-f9c9d4caf923",
+          "acked": true,
+          "ack_latency_ms": 51.38,
+          "handled_by": "ingest-2"
+        },
+        {
+          "run": 15,
+          "record_id": "906df8c5-a115-43ca-8ebe-a35b43cebb3e",
+          "acked": true,
+          "ack_latency_ms": 60.61,
+          "handled_by": "ingest-1"
+        },
+        {
+          "run": 16,
+          "record_id": "f4e716c5-3427-4c54-8e68-e1d5d995a0b4",
+          "acked": true,
+          "ack_latency_ms": 34.73,
+          "handled_by": "ingest-2"
+        },
+        {
+          "run": 17,
+          "record_id": "e113543f-93d0-4153-b0b5-60b3b2390bfd",
+          "acked": true,
+          "ack_latency_ms": 36.96,
+          "handled_by": "ingest-1"
+        },
+        {
+          "run": 18,
+          "record_id": "a97ccd26-8ba6-4787-af66-631df1d67614",
+          "acked": true,
+          "ack_latency_ms": 46.56,
+          "handled_by": "ingest-2"
+        },
+        {
+          "run": 19,
+          "record_id": "79d48d90-f8e6-4a76-87e1-37220ecede50",
+          "acked": true,
+          "ack_latency_ms": 40.17,
+          "handled_by": "ingest-1"
+        },
+        {
+          "run": 20,
+          "record_id": "13c9fe99-7ece-4bfe-bd18-fb1b18b53fdf",
+          "acked": true,
+          "ack_latency_ms": 29.51,
+          "handled_by": "ingest-2"
+        }
+      ]
+    },
+    "reconciliation": {
+      "log_dir": "/Users/thegreatday21/Desktop/MY_STUFF/UNIVERSITY/Year_Three/Cloud_and_Distributed_computing/FINAL_EXAM/NIDH_DATA_PIPELINE/milestone-4-experiments/results/d1_durability",
+      "final_kafka_lag": 0,
+      "sent_unique_ids": 20,
+      "acked_valid_unique_ids": 20,
+      "db_total_rows": 20,
+      "lost_acknowledged_ids": 0,
+      "phantom_ids": 0,
+      "logical_duplicate_record_ids": 0,
+      "logical_duplicate_doses": 0,
+      "expected_rejects_unaccounted": 0,
+      "rejected_records_by_reason": {}
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "fault_id": "F5",
+  "description": "Network-partition CockroachDB node (nidh-db-1) from nidh-net",
+  "inject_cmd": "docker network disconnect nidh-net nidh-db-1",
+  "recover_cmd": "docker network connect --alias db-1 nidh-net nidh-db-1",
+  "t_start_utc": "2026-11-30T06:31:42Z",
+  "t_inject_utc": "2026-11-30T06:36:42Z",
+  "t_recover_utc": "2026-11-30T06:38:42Z",
+  "t_end_utc": "2026-11-30T06:43:43Z",
+  "steady_pre_sec": 300,
+  "fault_hold_sec": 120,
+  "observe_post_sec": 300
+}
